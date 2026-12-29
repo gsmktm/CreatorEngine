@@ -1,4 +1,6 @@
-[Read the four-source direction study first](DIRECTION.md). The 81 candidate windows are unclassified. Source-level verification is open.
+[Window review and outstanding source checks](REVIEW.md). All 81 windows have provisional decisions. Five are uncertain.
+
+[Read the four-source direction study first](DIRECTION.md). See the later review. Source-level verification is open.
 
 # Current direction
 

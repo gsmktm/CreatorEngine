@@ -5,7 +5,7 @@ import json, sys
 import av
 import numpy as np
 from movement import compare
-import cv2
+import cv2 as cv
 
 def decode(source):
     with av.open(str(source)) as media:
