@@ -183,6 +183,17 @@ def deliver():
         for a,b,line in s["cues"]:
             off=s["start"]/30
             srt.append(f"{len(srt)+1}\n{stamp(a+off)} --> {stamp(b+off)}\n{line}\n")
+    # Review the entry and release around each composition as well.
+    book=Image.new("RGB",(8*135,3*240),INK)
+    for i,s in enumerate(job["shots"]):
+        for j,u in enumerate((.09,.43,.82)):
+            t=(s["start"]+round(u*s["frames"]))/30
+            cmd("-loglevel","error","-ss",t,"-i",master,"-frames:v","1","-vf","scale=135:240",PART/"sample.png")
+            with Image.open(PART/"sample.png") as img:
+                book.paste(img,(i*135,j*240))
+    book.save(OUT/"Motion.jpg",quality=90)
+    import base64
+    print("MOTION",base64.b64encode((OUT/"Motion.jpg").read_bytes()).decode())
     sheet.save(OUT/"Storyboard.jpg",quality=92)
     (OUT/"Dialogue.srt").write_text("\n".join(srt))
     save(OUT/"QA.json",report)

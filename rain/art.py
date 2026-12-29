@@ -82,13 +82,23 @@ def carriage(u,last=False,cue=.65):
     drift=360*(1-move) if not last else 0
     im=view(plate(0),side,.50+drift/side,.5+.085*z)
     h=side*.715
-    x=540-.83*drift+40*sin(u*3)
-    if last: x=540-158*ease(u,cue-.18,cue+.06)
-    y=H/2+.062*side-.085*z*side
-    pin(im,canopy(False),x,y,h,-18+3*sin(u*2),18)
+    x=540-drift+side*.012
+    if last: x=540-.077*side
+    # Keep the ferrules on the seat as the whole set moves.
+    floor=H/2+(.425-.085*z)*side
+    y=floor-.451*h
+    def contact(x,y):
+        a=Image.new("L",(236,68))
+        ImageDraw.Draw(a).ellipse((27,23,209,46),205)
+        im.paste("#020607",(int(x-118),int(y-34),int(x-118)+236,int(y-34)+68),a.filter(ImageFilter.GaussianBlur(11)))
+    contact(x-.171*h,floor)
+    pin(im,canopy(False),x,y,h,-18,17)
     if last:
         t=out(u,cue-.035,cue+.088)
-        pin(im,canopy(True),1510-820*t,y+44+65*sin(t*pi),h*.93,23-8*t,16)
+        bx=540+.085*side+830*(1-t)
+        by=floor-.456*h+32*sin(t*pi)
+        contact(bx+.104*h,floor)
+        pin(im,canopy(True),bx,by,h*.93,15,16)
     else:
         pass_by(im,-290+4*360*move)
     return im
@@ -154,8 +164,12 @@ def frame(s,f,job):
     elif k=="clock":
         im=view(plate(6),2060+730*out(u,0,.85),.535,.50)
         x=round(540+58*(1-out(u,0,.38)))
-        ImageDraw.Draw(im).line((x-176,1528,x-176+round(352*ease(u,.08,.56)),1528),"#e74832",15)
-        word(im,x,1414,"8:10",175,WHITE,"anton")
+        # A ticking second hand shares the photographed pivot.
+        d=ImageDraw.Draw(im)
+        q=-1.98+.10472*int(f/18)
+        length=(2060+730*out(u,0,.85))*.209
+        d.line((540,960,540+length*cos(q),960+length*sin(q)),RED,7)
+        d.ellipse((520,940,560,980),INK,RED,4)
     elif k=="shelf": im=office(u,False)
     elif k=="book": im=ledger(u,s["title"])
     elif k=="clerk": im=office(u,True)

@@ -63,8 +63,8 @@ def compile_audio(job):
             hit(fx,s["cues"][1][0]+at+.18,128,.27,.14,'wood')
     t=np.arange(n)/SR
     wet=job["shots"][6]["start"]/30
-    bed=sosfilt(butter(2,[600,7200],btype="bandpass",fs=SR,output="sos"),rng.normal(size=n))
-    fx+=bed*(.005+.021*np.exp(-((t-wet-1.3)/1.7)**2)+.007*np.exp(-t/3))
+    bed=sosfilt(butter(2,[410,4450],btype="bandpass",fs=SR,output="sos"),rng.normal(size=n))
+    fx+=bed*(.002+.010*np.exp(-((t-wet-1.3)/1.7)**2)+.004*np.exp(-t/3))
     for at in list(rng.uniform(0,3,52))+list(rng.uniform(wet-.3,wet+2.7,94)):
         hit(fx,at,rng.uniform(2000,6300),.09,.026,"drop")
     tail=np.minimum(1,np.arange(n)[::-1]/SR)
