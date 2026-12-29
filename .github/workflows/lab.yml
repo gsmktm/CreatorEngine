@@ -44,6 +44,7 @@ jobs:
           path: |
             out/Review.html
             out/second/Comparison.jpg
+            out/second/Contact-1080p30.mp4
             out/second/analysis
             out/second/science/totality/*/*.jpg
             out/second/science/totality/*/preview-*.mp4

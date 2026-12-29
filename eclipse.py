@@ -91,7 +91,7 @@ def draw(s, f, w, h):
         # Last point of light follows the direction opposite the Moon's offset.
         phase = cam.roll-.1515
         fx,fy = x-sx-r*cos(phase),y-sy-r*sin(phase)
-        flash = exp(-((v-.978)/.027)**2)
+        flash = exp(-((v-.978)/.018)**2)*(1-slide(v,.979,1.))
         flare = np.exp(-np.hypot(fx,fy)/(.09*z))*1.7 + np.exp(-abs(fy)/(.002*z)-abs(fx)/(.19*z))
         base += (flash*flare)[:,:,None]*rgb("#fff4e5")
     img = Image.fromarray(np.clip(base+grain[:,:,None],0,255).astype("uint8"))

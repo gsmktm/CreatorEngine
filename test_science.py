@@ -33,6 +33,15 @@ class Science(unittest.TestCase):
         self.job["episode_settings"]["techniques"]=["action","accent"]
         self.assertNotEqual(pixels(s),pixels(resolve(self.job)[0]))
 
+    def test_end_of_flash(self):
+        import numpy as np
+        s=resolve(self.job)[0]
+        def peak(f):
+            _,(x,y,r),_,_=layout(s,f,180,320)
+            patch=np.asarray(draw(s,f,180,320))[round(y)-7:round(y)+2,round(x+.76*r):round(x+.94*r)]
+            return patch.mean()
+        self.assertGreater(peak(126),peak(179)+10)
+
     def test_guard(self):
         self.job["shots"][0]["parallax_ratio"]=99
         with self.assertRaises(ValueError):

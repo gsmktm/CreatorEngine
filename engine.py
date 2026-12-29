@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parent
 LIBRARY = {t["id"]: t for t in json.loads((ROOT/"library.json").read_text())}
 SIZES = {"portrait": (1080, 1920), "landscape": (1920, 1080), "square": (1080, 1080)}
 FPS = 30
-SCENES = {"tram": {"ease","depth","lag"}, "eclipse": {"ease","depth","light","accent","action"}}
+SCENES = {"layers": {"ease","depth"}, "tram": {"ease","depth","lag"}, "eclipse": {"ease","depth","light","accent","action"}}
 
 
 def digest(obj):
@@ -32,8 +32,12 @@ def resolve(job):
     result = []
     ids = set()
     for shot in job["shots"]:
-        require(not set(shot)-{"id","scene","frames","caption","sky","horizon","accent","seed","settings","parallax_ratio"},
-                "Unsupported shot field")
+        fields = {"id","scene","frames","caption","sky","settings"}
+        if shot["scene"] == "layers":
+            fields.update(("layers","camera_from","camera_to"))
+        else:
+            fields.update(("horizon","accent","seed","parallax_ratio"))
+        require(not set(shot)-fields, "Unsupported shot field")
         require(shot["scene"] in SCENES, "Scene needs a renderer before export")
         require(re.fullmatch(r"[a-z0-9-]+", shot["id"]) and shot["id"] not in ids, "Invalid or duplicate shot")
         if "parallax_ratio" in shot:
@@ -42,8 +46,9 @@ def resolve(job):
                     "Expected a near/far displacement ratio from 1 to 5 on the eclipse scene")
         ids.add(shot["id"])
         require(type(shot["frames"]) is int and shot["frames"] >= 2, "Expected at least two frames")
-        require(type(shot["seed"]) is int, "Integer seed required")
-        for field in ("sky", "horizon", "accent"):
+        if shot["scene"]!="layers":
+            require(type(shot["seed"]) is int, "Integer seed required")
+        for field in (("sky",) if shot["scene"]=="layers" else ("sky", "horizon", "accent")):
             require(re.fullmatch(r"#[0-9a-fA-F]{6}", shot[field]), "Explicit hex colours required")
         settings = {"captions": False, "techniques": []}
         for group in (job.get("project_defaults", {}), job.get("episode_settings", {}), shot.get("settings", {})):
@@ -52,12 +57,16 @@ def resolve(job):
         require(type(settings["captions"]) is bool, "Expected a caption switch")
         tech = settings["techniques"]
         require(isinstance(tech, list) and all(t in LIBRARY for t in tech), "Unknown technique")
+        settings["techniques"] = list(tech)
         require(set(tech) <= SCENES[shot["scene"]], "Study only. No tested renderer for this technique")
         row = {**shot, "settings": settings, "size": SIZES[job["format"]], "fps": FPS}
         if not settings["captions"]:
             row.pop("caption", None)
         else:
             require(isinstance(row.get("caption"), str) and row["caption"].strip(), "Missing caption")
+        if shot["scene"]=="layers":
+            from layers import prepare
+            row["layers"] = prepare(row)
         result.append(row)
     return result
 

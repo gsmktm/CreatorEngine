@@ -1,0 +1,89 @@
+"""Camera-facing artwork in world space. A layer has independent motion and a fixed Z."""
+import hashlib
+import math
+from functools import lru_cache
+from pathlib import Path
+from PIL import Image, ImageDraw, ImageFont
+from optics import Camera, slide
+
+MEDIA = Path("media")
+
+
+def asset(name):
+    path = (MEDIA / name).resolve(strict=True)
+    if not path.is_relative_to(MEDIA.resolve()) or path.suffix.lower() not in (".png",".jpg",".jpeg"):
+        raise ValueError("Choose a PNG or JPEG under media/")
+    return path
+
+
+def fingerprint(path):
+    with path.open("rb") as f:
+        return hashlib.file_digest(f, "sha256").hexdigest()
+
+
+def numbers(values, count):
+    return (isinstance(values,list) and len(values)==count and
+            all(type(x) in (int,float) and math.isfinite(x) for x in values))
+
+
+def prepare(s):
+    if not isinstance(s["layers"],list) or not s["layers"]:
+        raise ValueError("Provide at least one layer")
+    for key in ("camera_from","camera_to"):
+        if not numbers(s[key],4):
+            raise ValueError("Camera requires x, y, z and roll degrees")
+    items=[]
+    for p in s["layers"]:
+        if set(p) != {"file","z","width","from","to"}:
+            raise ValueError("Expected file, z, width, from and to")
+        if not numbers([p["z"],p["width"]],2) or p["width"]<=0:
+            raise ValueError("Check layer depth and positive width")
+        if not all(numbers(p[k],4) and 0<=p[k][3]<=1 for k in ("from","to")):
+            raise ValueError("Layer keys require x, y, rotation degrees, opacity 0 to 1")
+        if p["z"] <= max(s[k][2] for k in ("camera_from","camera_to")):
+            raise ValueError("Layer intersects camera plane")
+        items.append(dict(p,sha256=fingerprint(asset(p["file"]))))
+    return sorted(items,key=lambda p:-p["z"])
+
+
+@lru_cache(maxsize=12)
+def artwork(path, sha):
+    if fingerprint(path)!=sha:
+        raise ValueError("Artwork changed after planning")
+    with Image.open(path) as img:
+        return img.convert("RGBA")
+
+
+def mix(a,b,t):
+    return [v+(w-v)*t for v,w in zip(a,b)]
+
+
+def draw(s,f,w,h):
+    tech = s["settings"]["techniques"]
+    t = slide(f/(s["frames"]-1),ease="ease" in tech)
+    x,y,z,roll = mix(s["camera_from"],s["camera_to"],t if "depth" in tech else 0)
+    cam=Camera(w,h,x,y,z,math.radians(roll))
+    result=Image.new("RGBA",(w,h),s["sky"])
+    for p in s["layers"]:
+        a,b,angle,alpha = mix(p["from"],p["to"],t)
+        if alpha==0:
+            continue
+        u,v,width=cam.project(a,b,p["z"],p["width"])
+        img=artwork(asset(p["file"]),p["sha256"])
+        # Inverse affine sampling projects the original artwork directly into the viewport.
+        rad=math.radians(angle+roll)
+        c=math.cos(rad)*img.width/width
+        d=math.sin(rad)*img.width/width
+        mat=(c,d,img.width/2-c*u-d*v,-d,c,img.height/2+d*u-c*v)
+        tile=img.transform((w,h),Image.Transform.AFFINE,mat,Image.Resampling.BICUBIC)
+        if alpha!=1:
+            tile.putalpha(tile.getchannel("A").point(lambda k: k*alpha))
+        result.alpha_composite(tile)
+    if s["settings"]["captions"]:
+        d=ImageDraw.Draw(result)
+        font=ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",round(min(w,h)*.05))
+        if d.textlength(s["caption"],font=font)>.9*w:
+            raise ValueError("Caption overflows. Split the line.")
+        d.text((w/2,.86*h),s["caption"],font=font,anchor="mm",fill="white",
+               stroke_width=max(1,round(min(w,h)*.003)),stroke_fill="#051222")
+    return result.convert("RGB")
