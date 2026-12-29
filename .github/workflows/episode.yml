@@ -1,0 +1,35 @@
+name: Episode integration
+on:
+  push:
+    branches: [dev/reference-lab, main]
+    paths: ['film/**', 'episodes/**', '.github/workflows/episode.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: episode-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  OMP_NUM_THREADS: '2'
+  OPENBLAS_NUM_THREADS: '1'
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with: {persist-credentials: false}
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: .film-cache
+          key: speech-v1-${{ hashFiles('film/audio.py','episodes/shadow.json') }}
+          restore-keys: speech-v1-
+      - run: |
+          python -m pip install -q kokoro-onnx==0.4.9 'numpy<2.3' scipy soundfile
+          python film/prepare.py
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: edit
+          path: build/
+          retention-days: 3
+          if-no-files-found: error

@@ -1,0 +1,81 @@
+{
+  "project": "observatory",
+  "title": "A perfect fit",
+  "format": "portrait",
+  "fps": 30,
+  "voice": "af_heart",
+  "speed": 1.08,
+  "narration": true,
+  "music": true,
+  "effects": true,
+  "captions": true,
+  "mode": "review",
+  "seed": 317,
+  "source": "https://science.nasa.gov/eclipses/geometry/",
+  "shots": [
+    {
+      "id": "cover",
+      "title": "A perfect fit",
+      "lines": [
+        "How can a tiny Moon hide an entire star?",
+        "The answer is a trick of distance."
+      ]
+    },
+    {
+      "id": "size",
+      "title": "Size",
+      "lines": [
+        "The Sun is about four hundred times wider than the Moon.",
+        "Side by side, it would barely be a contest."
+      ]
+    },
+    {
+      "id": "distance",
+      "title": "Distance",
+      "lines": [
+        "But from Earth, the Sun is also about four hundred times farther away.",
+        "Those two ratios almost cancel out."
+      ]
+    },
+    {
+      "id": "angle",
+      "title": "Perspective",
+      "lines": [
+        "Hold a coin close to your eye.",
+        "It can hide a whole building. Move it away, and the building comes back."
+      ]
+    },
+    {
+      "id": "tilt",
+      "title": "A tilted orbit",
+      "lines": [
+        "So why isn't there an eclipse every month?",
+        "The Moon's orbit tilts about five degrees. Its shadow usually misses Earth."
+      ]
+    },
+    {
+      "id": "path",
+      "title": "In the shadow",
+      "lines": [
+        "When the alignment is right, a narrow shadow sweeps across Earth.",
+        "Inside that path, the sky can darken in minutes."
+      ]
+    },
+    {
+      "id": "ring",
+      "title": "A ring of fire",
+      "lines": [
+        "The Moon's distance changes too.",
+        "When it looks a little smaller, a bright ring of sunlight stays visible."
+      ]
+    },
+    {
+      "id": "corona",
+      "title": "Totality",
+      "lines": [
+        "But when the Moon covers the whole disk, something else appears.",
+        "The Sun's faint outer atmosphere. The corona."
+      ]
+    }
+  ]
+}
