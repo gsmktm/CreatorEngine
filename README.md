@@ -1,5 +1,7 @@
 # CreatorEngine
 
+**Reference study in progress. Both films were rejected.** [Read the findings and remaining work](ANALYSIS.md). Earlier renders below are archived tests.
+
 ## Watch The Eight Ten
 
 [Download the movie and review files](https://github.com/gsmktm/CreatorEngine/actions/runs/52550298903/artifacts/18157621640) · [Eight storyboard frames](studies/eight-ten.jpg) · [24 motion samples](studies/eight-motion.jpg) · [Cloud build](https://github.com/gsmktm/CreatorEngine/actions/runs/52550298903) · [See the four references mapped to the shots](PAPER.md)
@@ -8,7 +10,7 @@ Sign in to GitHub, extract **The-Eight-Ten** and open **The-Eight-Ten.mp4**. The
 
 ![The red umbrella, the ledger and the message on the luggage tag](studies/eight-ten.jpg)
 
-**30.2 seconds · 1080 × 1920 · 30 fps · 8 scenes**. A fictional railway story built with two original AI-generated still sheets, code-composited cutouts, generated narration and a new score. Creative review pending. No generated video or reference frames used.
+**30.2 seconds · 1080 × 1920 · 30 fps · 8 scenes**. A fictional railway story built with two original AI-generated still sheets, code-composited cutouts, generated narration and a new score. Rejected by the owner. No generated video or reference frames used.
 
 ## Start a different project
 

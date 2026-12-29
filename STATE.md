@@ -1,10 +1,14 @@
+# Current direction
+
+Both films rejected. Study the references before rendering again. [Evidence and open tasks](ANALYSIS.md). The agent must distinguish samples from decoded frames, camera movement from subject animation and engineering checks from creative approval.
+
 # CreatorEngine 04 • The Eight Ten
 
 The creator rejected the previous science film in full. Do not reuse the whoosh, font treatment or repeated layout. Keep the technical tests available separately. The four source films are the creative starting point.
 
 [New movie](https://github.com/gsmktm/CreatorEngine/actions/runs/52550298903/artifacts/18157621640) · [Build](https://github.com/gsmktm/CreatorEngine/actions/runs/52550298903) · [Storyboard](studies/eight-ten.jpg) · [Motion samples](studies/eight-motion.jpg) · [Source and cue notes](PAPER.md)
 
-This version is awaiting creative feedback. No merge, publishing or channel defaults. The first cut had redundant clock text, weak seat contact and loud rain. The revision uses a moving second hand, contact shadows and quieter filtered rainfall. The generated art is project-specific. No reference pixels were supplied to the generator. Preserve shot IDs and time ranges for revisions. Any new subject needs fresh composition and source planning.
+Rejected for still-image motion and voice. No merge, publishing or channel defaults. The first cut had redundant clock text, weak seat contact and loud rain. The revision uses a moving second hand, contact shadows and quieter filtered rainfall. The generated art is project-specific. No reference pixels were supplied to the generator. Preserve shot IDs and time ranges for revisions. Any new subject needs fresh composition and source planning.
 
 ## Archive of earlier tests
 
