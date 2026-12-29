@@ -31,6 +31,20 @@ def save(path,x):
         f.writeframes((np.clip(x,-.999,.999)*32767).astype("<i2").tobytes())
 
 
+class TypedSession:
+    """Match model-declared input types across Kokoro ONNX exports."""
+    def __init__(self,session):
+        self.base=session
+        self.types={i.name:i.type for i in session.get_inputs()}
+
+    def __getattr__(self,name):
+        return getattr(self.base,name)
+
+    def run(self,names,inputs):
+        types={"tensor(float)":np.float32,"tensor(int32)":np.int32,"tensor(int64)":np.int64}
+        return self.base.run(names,{k:np.asarray(v,dtype=types[self.types[k]]) for k,v in inputs.items()})
+
+
 def speak(job):
     model=None
     for s in job["shots"]:
@@ -46,6 +60,7 @@ def speak(job):
                     for name,sha in MODELS.items():
                         fetch(CACHE/name,"https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1/"+name,sha)
                     model=Kokoro(*(str(CACHE/name) for name in MODELS))
+                    model.sess=TypedSession(model.sess)
                 x,sr=model.create(line,voice=job["voice"],speed=job["speed"],lang="en-us")
                 assert sr==SR
                 voiced=np.flatnonzero(abs(x)>.004)
