@@ -55,9 +55,9 @@ def study(path, out):
         if proc.wait() or len(scores) != len(times):
             raise ValueError("Video decoding and timestamp counts disagree")
     median = statistics.median(scores)
-    threshold = max(.12, median + 6*statistics.median(abs(x-median) for x in scores))
+    threshold = max(.025, median + 8*statistics.median(abs(x-median) for x in scores))
     cuts = [i for i in range(1, len(scores)) if scores[i] >= threshold and
-            scores[i] == max(scores[max(0, i-2):i+3])]
+            scores[i] == max(scores[max(0, i-2):i+3]) and scores[i] > scores[i-1]]
     sections = []
     for a, b in zip([0]+cuts, cuts+[len(scores)]):
         mid = (a+b-1)//2

@@ -1,6 +1,7 @@
 name: Reference lab
 on:
   push:
+    paths-ignore: ['**.md']
     branches: [dev/reference-lab, main]
   workflow_dispatch:
 permissions:
@@ -28,6 +29,11 @@ jobs:
           /usr/bin/python3 studio.py projects/demo.json preview
           /usr/bin/python3 study.py out/alpine/last-crossing/*/preview-*.mp4 out/measurements
           /usr/bin/python3 review.py
+          /usr/bin/python3 - <<'PY'
+          import json
+          report = json.load(open('out/measurements/study.json'))
+          assert report['frames'] == 150 and report['candidate_cuts'] == [90], report
+          PY
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: reference-lab

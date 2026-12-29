@@ -23,6 +23,8 @@ def sheet(out):
             with Image.open(path) as img:
                 img.thumbnail((420,420))
                 img.save(buf,format="JPEG",quality=90)
+            if len(imgs) in (0,2,4):
+                print("FIXTURE_JPG",path.stem,data(buf.getvalue()))
             f = int(path.stem.split("-")[-1])
             imgs.append(f'<figure><img alt="Frame {f}" src="data:image/jpeg;base64,{data(buf.getvalue())}"><figcaption>Frame {f}</figcaption></figure>')
         rows.append(f'<h2>{escape(shot["id"].title())}</h2><div>{"".join(imgs)}</div>')
