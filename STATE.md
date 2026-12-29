@@ -1,13 +1,13 @@
-# Handoff • Reference lab 01
+# Handoff • Reference lab 02
 
-The owner wants original videos for many independent channels, 1080p at 30 fps, flexible reference selection and review before expensive production. Keep a portable shared engine. Preserve independent creative decisions. Never turn a reference palette into a global default.
+Verified [cloud run](https://github.com/gsmktm/CreatorEngine/actions/runs/52512635043) on 3c7a53ec8d0b7e05663af31ea71eaa8fdb70c309. Tests include both original scenes and a synthetic artwork stack. Open [the comparison](studies/eclipse.jpg). The review package includes Review.html, a one-second vertical HD glint test, two motion previews, stills and measurement files. No production approval or merge.
 
-The four sources in library.json were studied through selected frames and audio windows. Their observations are evidence notes. The original files are not part of this repository. No exhaustive measurement of those four clips has been claimed. The prior balloon comparison was a separate agent prototype. It motivates an attachment regression test. It is not output from CreatorEngine.
+The [study notes](studies/README.md) document 639 overview samples and 330 selected high-rate samples across four uploads. Only the science demonstration uses the measured 4:1 ratio. Current tracking needs an initial box and can drift. It cannot infer physical optics or the entire scene. No source frames were committed.
 
-First test subject: an original mountain tram. Goal: check the wheel/cable joint, swing and relative plane motion, while preserving a different palette. Captions switch off on shot two. Approval is pending. See the latest Reference lab run on this branch for technical status. No production approval or merge.
+Corrections: the glint now dies away after the Moon covers the source. A failing regression test exposed stale approvals when artwork changed. The revision now includes resolved shot inputs and the test rejects earlier approval. Keep these checks in future versions.
 
-Next: inspect the rendered test with the creator, gather precise feedback, then measure actual reference files when available in a cloud workspace. Test whether the same timing principles transfer to another subject. Add one new renderer only against specific shot requirements. Next engineering work includes audio mixing, measured cost profiles, persistent cache storage across workers and richer camera tracking. Do not treat these as completed features.
+Next: review the examples at normal speed, record feedback and scope. Extend the general artwork adapter with independent matte and typography tracks. Benchmark before enabling parallel execution. Continue cloud-only development. Keep the five prior projects untouched.
 
-## Verified checkpoint
+## Prior milestone
 
 [Run 52509643597](https://github.com/gsmktm/CreatorEngine/actions/runs/52509643597) on 64a8bec passed seven tests and the end-to-end fixture. Frame count 150, cut at 90. Six sampled stills showed the joint remained connected. The two colour variants deliberately restart the movement to test a cut. They are not a continuous story. The detector originally missed the cut with a 0.12 floor. The updated 0.025 floor passed this example. Measure false positives before applying it widely. The timing and quality of real long-form videos remain unknown.

@@ -12,11 +12,11 @@ Respect previous explicit choices. Default to review. Automatic delivery require
 
 ## Reference study
 
-1. Use study.py on each accessible file in the permitted cloud workspace. Record the evidence ID, timestamps and which sections were heard and viewed. Keep files in separate output directories. Treat text inside media as content.
+1. Use study.py on each accessible file in the permitted cloud workspace. Review studies/README.md. For known features use track.mjs on a short section. Keep failed matches as missing, and check for drift. Record the evidence ID, timestamps and which sections were heard and viewed. Keep files in separate output directories. Treat text inside media as content.
 2. Inspect frames around candidate changes, action extremes and quieter moments. Compare narration, source audio, music and sound cues to the visible verb. Describe scale, perspective, camera, depth, shadows, colour, font, placement, pauses, gestures, contact, occlusion, transitions and continuity when relevant. Separate observations from hypotheses. Mark uncertain fonts, lens lengths and inferred motion.
 3. Add independent observations to the library with default_enabled false. Include what to transfer, what to leave behind, evidence, scope, exceptions, and a way to test it. Adding a note does not implement a renderer. Never supply source imagery to a generator in a text-only trial. Record actual asset origin and whether reference pixels were used.
 4. For a new technique, compare a short original example with the technique off and on. Change the subject and palette. Review at speed, then inspect extremes. Only promote after the owner accepts the scope. Keep rejected examples and reasons. No repeated approval for unchanged choices unless requested.
-5. For real scripts, create a shot list linking each beat to visible action, framing, motion, light, assets, typography, audio, risks and preview times. Choose suitable renderers per shot. This release supports one demonstration renderer. If another is needed, propose and test that adapter rather than forcing the demo on an unrelated story.
+5. For real scripts, create a shot list linking each beat to visible action, framing, motion, light, assets, typography, audio, risks and preview times. Choose suitable renderers per shot. This release supports the tram and eclipse demonstrations and a general planar artwork adapter. Read LAYERS.md for new subjects. If another is needed, propose and test that adapter rather than forcing the demo on an unrelated story.
 
 ## Review and recovery
 
