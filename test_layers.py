@@ -5,7 +5,7 @@ import json
 import unittest
 from PIL import Image
 import layers
-from engine import ROOT, plan
+from engine import ROOT, plan, authorize
 from studio import make
 
 
@@ -29,6 +29,8 @@ class Layers(unittest.TestCase):
             self.assertTrue(make(job,"preview",root).exists())
             Image.new("RGB",(96,96),"green").save(bg)
             q=plan(job,"v")
+            with self.assertRaises(ValueError):
+                authorize(job,q["revision"],p["revision"])
             self.assertNotEqual(p["revision"],q["revision"])
             self.assertNotEqual(p["chunks"][0],q["chunks"][0])
             shot["camera_to"][2]=4

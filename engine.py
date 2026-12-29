@@ -79,7 +79,7 @@ def plan(job, build, block=30):
         for a in range(0, s["frames"], block):
             b = min(s["frames"], a+block)
             chunks.append(dict(shot=s["id"], start=a, end=b, key=digest([build, s, a, b])))
-    return dict(shots=shots, chunks=chunks, revision=digest([build, job]))
+    return dict(shots=shots, chunks=chunks, revision=digest([build, job, shots]))
 
 
 def authorize(job, revision, approval):
