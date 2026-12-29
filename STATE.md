@@ -1,3 +1,5 @@
+[Read the four-source direction study first](DIRECTION.md). The 81 candidate windows are unclassified. Source-level verification is open.
+
 # Current direction
 
 Both films rejected. Study the references before rendering again. [Evidence and open tasks](ANALYSIS.md). The agent must distinguish samples from decoded frames, camera movement from subject animation and engineering checks from creative approval.
