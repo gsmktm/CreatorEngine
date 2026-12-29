@@ -1,6 +1,6 @@
 # Working with CreatorEngine
 
-Read README.md, STATE.md, library.json and the selected project before starting. Use GitHub for source, tests and checkpoints. Keep other repositories and main unchanged unless the owner explicitly asks. Work on one development branch. Never ask the creator to write code. Never include account credentials in files, chat handoffs or logs.
+Read README.md, EDITING.md, STATE.md, library.json and the selected project before starting. Use GitHub for source, tests and checkpoints. Keep other repositories and main unchanged unless the owner explicitly asks. Work on one development branch. Never ask the creator to write code. Never include account credentials in files, chat handoffs or logs.
 
 ## Intake in one message
 
@@ -24,3 +24,7 @@ Respect previous explicit choices. Default to review. Automatic delivery require
 - When review is selected, show the actual stills or clip. Only pass the displayed revision as approved after the creator agrees to that version. The revision is a consistency check, not proof of identity.
 - Verify dimensions, frame count, audio sync, contacts, legibility, source continuity and final playback. Report what was measured separately from creative approval. Record approved and rejected decisions with the exact scope, reviewer feedback, affected frame interval and next action.
 - Before ending a session, update the project state on its own branch. Include the last good commit, run and artifact links, remaining defects and next step. Keep technical diagnostics compact. The next agent should be able to resume from GitHub alone when source media is available.
+
+## Cloud execution
+
+Use cut.py for mixed footage and sound. See EDITING.md for the approval sequence. Use film/ as a worked example for narration, procedural art, shot scheduling and quality checks. Keep its science art direction scoped to that example. Follow EPISODE.md for its test boundaries. Use one ordinary conversation for the creator. Write jobs, inspect outputs and diagnose failures yourself. Never ask for account passwords or exported agent memory. Save the exact source revision, a project-relative list of media and narrowly scoped decisions so another agent with access can resume.

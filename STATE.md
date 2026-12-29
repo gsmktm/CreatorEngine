@@ -1,4 +1,15 @@
-# Handoff • Reference lab 02
+# Handoff • CreatorEngine 03
+
+[Episode build](https://github.com/gsmktm/CreatorEngine/actions/runs/52545949839) at 9c76edc. [Film package](https://github.com/gsmktm/CreatorEngine/actions/runs/52545949839/artifacts/18154108192) and [permanent eight-shot review](studies/episode.jpg). Pending creative review. Keep main and older repositories unchanged.
+
+- 1,536 decoded frames, 1080 × 1920 at 30 fps, 51.2 seconds. Decoded duration difference 0.0000 seconds, audio peak −1.7 dB. The four workers measured 26.12, 27.96, 23.14 and 28.74 seconds. The full workflow took 121 seconds including setup. No guaranteed rate.
+- Verified the opening audio sample from the first build and eight decoded sample frames per build. The first version left the tower exposed behind the coin and showed a partial eclipse too late. Changed tower bounds, delayed coin travel and advanced alignment. Inspect timing at normal speed before approving. Never infer approval from a successful run.
+- The title replacement check reused seven shots. The [editor test](https://github.com/gsmktm/CreatorEngine/actions/runs/52546678177) uses synthetic source video, a generated insert, an extra sound track and subtitles. It checks review invalidation, picture reuse, a single changed visual, landscape and portrait exports.
+- Next production decision belongs to the creator. Record time-specific feedback. Keep the science example scoped to this episode. New projects should follow [EDITING.md](EDITING.md). For long-form work, first validate the cloud worker's availability, chapter joins, asset persistence and runtime. No production service is connected.
+
+## Historical record
+
+### Reference lab 02
 
 Verified [cloud run](https://github.com/gsmktm/CreatorEngine/actions/runs/52512635043) on 3c7a53ec8d0b7e05663af31ea71eaa8fdb70c309. Tests include both original scenes and a synthetic artwork stack. Open [the comparison](studies/eclipse.jpg). The review package includes Review.html, a one-second vertical HD glint test, two motion previews, stills and measurement files. No production approval or merge.
 
@@ -6,7 +17,7 @@ The [study notes](studies/README.md) document 639 overview samples and 330 selec
 
 Corrections: the glint now dies away after the Moon covers the source. A failing regression test exposed stale approvals when artwork changed. The revision now includes resolved shot inputs and the test rejects earlier approval. Keep these checks in future versions.
 
-Next: review the examples at normal speed, record feedback and scope. Extend the general artwork adapter with independent matte and typography tracks. Benchmark before enabling parallel execution. Continue cloud-only development. Keep the five prior projects untouched.
+Earlier plan — review the examples at normal speed, record feedback and scope. Extend the general artwork adapter with independent matte and typography tracks. Benchmark before enabling parallel execution. Continue cloud-only development. Keep the five prior projects untouched.
 
 ## Prior milestone
 
