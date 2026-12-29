@@ -1,0 +1,43 @@
+{
+  "project": "alpine",
+  "episode": "last-crossing",
+  "format": "landscape",
+  "mode": "review",
+  "project_defaults": {
+    "techniques": [],
+    "captions": false
+  },
+  "episode_settings": {
+    "techniques": [
+      "ease",
+      "depth",
+      "lag"
+    ],
+    "captions": true
+  },
+  "shots": [
+    {
+      "id": "pass",
+      "scene": "tram",
+      "frames": 90,
+      "caption": "The last crossing",
+      "sky": "#102144",
+      "horizon": "#568fba",
+      "accent": "#ff624f",
+      "seed": 5
+    },
+    {
+      "id": "ridge",
+      "scene": "tram",
+      "frames": 60,
+      "caption": "Above the treeline",
+      "sky": "#121d42",
+      "horizon": "#716baa",
+      "accent": "#28e7cd",
+      "seed": 11,
+      "settings": {
+        "captions": false
+      }
+    }
+  ]
+}

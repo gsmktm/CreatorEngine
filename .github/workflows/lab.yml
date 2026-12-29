@@ -25,3 +25,22 @@ jobs:
           fi
           ffmpeg -version | head -1
           ffprobe -version | head -1
+      - name: Install graphics dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y python3-pil fonts-dejavu-core
+      - name: Render original test fixture and analyze it
+        run: |
+          /usr/bin/python3 studio.py projects/demo.json stills
+          /usr/bin/python3 studio.py projects/demo.json preview
+          /usr/bin/python3 study.py out/alpine/last-crossing/*/preview-*.mp4 out/measurements
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reference-lab
+          path: |
+            out/measurements
+            out/alpine/last-crossing/*/*.jpg
+            out/alpine/last-crossing/*/plan.json
+            out/alpine/last-crossing/*/preview-*.mp4
+          retention-days: 7
+          if-no-files-found: error

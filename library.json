@@ -1,0 +1,74 @@
+[
+  {
+    "id": "ease",
+    "source": "Peak tutorial",
+    "seconds": [
+      27,
+      33
+    ],
+    "lesson": "Change speed before settling. Check the path for a visible jump at both ends.",
+    "limit": "Motion only. No source colours or scenery.",
+    "evidence": "sampled observation",
+    "default_enabled": false
+  },
+  {
+    "id": "depth",
+    "source": "Peak tutorial",
+    "seconds": [
+      36,
+      39
+    ],
+    "lesson": "Move nearby layers faster than distant layers. Keep the subject readable.",
+    "limit": "Keep foreground clear of key actions.",
+    "evidence": "sampled observation",
+    "default_enabled": false
+  },
+  {
+    "id": "lag",
+    "source": "Peak tutorial",
+    "seconds": [
+      34,
+      36
+    ],
+    "lesson": "Let a suspended part catch up after acceleration. Check both attachments on reversal.",
+    "limit": "Use the new object's weight and hinge.",
+    "evidence": "sampled observation",
+    "default_enabled": false
+  },
+  {
+    "id": "light",
+    "source": "Gallery",
+    "seconds": [
+      12.3,
+      16.9
+    ],
+    "lesson": "Motivate a light near the subject. Keep text clear of the focal point.",
+    "limit": "No gallery architecture or fixed hue.",
+    "evidence": "sampled observation",
+    "default_enabled": false
+  },
+  {
+    "id": "action",
+    "source": "Fastener history",
+    "seconds": [
+      19.9,
+      21.3
+    ],
+    "lesson": "Illustrate the narrated verb with an action on the object.",
+    "limit": "No period palette or costume.",
+    "evidence": "sampled observation",
+    "default_enabled": false
+  },
+  {
+    "id": "accent",
+    "source": "Money",
+    "seconds": [
+      4,
+      5.7
+    ],
+    "lesson": "Reserve a contrasting colour for the visual evidence.",
+    "limit": "Choose a new accent per scene.",
+    "evidence": "sampled observation",
+    "default_enabled": false
+  }
+]
