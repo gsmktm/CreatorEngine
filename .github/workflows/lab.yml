@@ -13,31 +13,26 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Verify runtime
+      - name: Install cloud test dependencies
         run: |
-          node --version
-          if ! command -v ffmpeg >/dev/null; then
-            sudo apt-get update -qq
-            sudo apt-get install -y ffmpeg
-          fi
-          ffmpeg -version | head -1
-          ffprobe -version | head -1
-      - name: Install graphics dependencies
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y python3-pil fonts-dejavu-core
+          sudo apt-get -o Acquire::Retries=1 -o Acquire::http::Timeout=15 update -qq
+          sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=20 install --no-install-recommends -y ffmpeg python3-pil fonts-dejavu-core
+      - name: Check project isolation, approvals, 1080p export and analysis
+        run: /usr/bin/python3 -m unittest -v
       - name: Render original test fixture and analyze it
         run: |
           /usr/bin/python3 studio.py projects/demo.json stills
           /usr/bin/python3 studio.py projects/demo.json preview
           /usr/bin/python3 study.py out/alpine/last-crossing/*/preview-*.mp4 out/measurements
-      - uses: actions/upload-artifact@v4
+          /usr/bin/python3 review.py
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: reference-lab
           path: |
+            out/Review.html
             out/measurements
             out/alpine/last-crossing/*/*.jpg
             out/alpine/last-crossing/*/plan.json
