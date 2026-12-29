@@ -1,0 +1,32 @@
+{
+  "project": "science",
+  "episode": "totality",
+  "format": "portrait",
+  "mode": "review",
+  "project_defaults": {
+    "captions": false,
+    "techniques": []
+  },
+  "episode_settings": {
+    "captions": true,
+    "techniques": [
+      "ease",
+      "depth",
+      "light",
+      "accent",
+      "action"
+    ]
+  },
+  "shots": [
+    {
+      "id": "alignment",
+      "scene": "eclipse",
+      "frames": 180,
+      "caption": "Totality",
+      "sky": "#020817",
+      "horizon": "#293c68",
+      "accent": "#fa7355",
+      "seed": 84
+    }
+  ]
+}

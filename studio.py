@@ -7,14 +7,20 @@ import tempfile
 from pathlib import Path
 from engine import ROOT, FPS, plan, authorize, digest, require
 from study import probe
-from tram import draw, FONT
+from tram import draw as tram, FONT
+from eclipse import draw as eclipse, SERIF, SANS
+import numpy as np
 import PIL
 
 
+def draw(s, f, w, h):
+    return {"tram": tram, "eclipse": eclipse}[s["scene"]](s, f, w, h)
+
+
 def build_id():
-    return digest([PIL.__version__, Path(FONT).read_bytes().hex(),
+    return digest([PIL.__version__, np.__version__, *[Path(font).read_bytes().hex() for font in (FONT,SERIF,SANS)],
                    sp.check_output(["ffmpeg","-version"],text=True).splitlines()[0],
-                   *[(ROOT/p).read_text() for p in ("engine.py","tram.py","studio.py")]])
+                   *[(ROOT/p).read_text() for p in ("engine.py","tram.py","studio.py","eclipse.py","optics.py")]])
 
 
 def verify(path, size, n):

@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parent
 LIBRARY = {t["id"]: t for t in json.loads((ROOT/"library.json").read_text())}
 SIZES = {"portrait": (1080, 1920), "landscape": (1920, 1080), "square": (1080, 1080)}
 FPS = 30
+SCENES = {"tram": {"ease","depth","lag"}, "eclipse": {"ease","depth","light","accent","action"}}
 
 
 def digest(obj):
@@ -33,7 +34,7 @@ def resolve(job):
     for shot in job["shots"]:
         require(not set(shot)-{"id","scene","frames","caption","sky","horizon","accent","seed","settings"},
                 "Unsupported shot field")
-        require(shot["scene"] == "tram", "Scene needs a renderer before export")
+        require(shot["scene"] in SCENES, "Scene needs a renderer before export")
         require(re.fullmatch(r"[a-z0-9-]+", shot["id"]) and shot["id"] not in ids, "Invalid or duplicate shot")
         ids.add(shot["id"])
         require(type(shot["frames"]) is int and shot["frames"] >= 2, "Expected at least two frames")
@@ -47,7 +48,7 @@ def resolve(job):
         require(type(settings["captions"]) is bool, "Expected a caption switch")
         tech = settings["techniques"]
         require(isinstance(tech, list) and all(t in LIBRARY for t in tech), "Unknown technique")
-        require(set(tech) <= {"ease", "depth", "lag"}, "Study only. No tested renderer for this technique")
+        require(set(tech) <= SCENES[shot["scene"]], "Study only. No tested renderer for this technique")
         row = {**shot, "settings": settings, "size": SIZES[job["format"]], "fps": FPS}
         if not settings["captions"]:
             row.pop("caption", None)
