@@ -19,25 +19,31 @@ jobs:
           persist-credentials: false
       - name: Install cloud test dependencies
         run: |
-          sudo timeout 45s apt-get -o Acquire::Retries=1 -o Acquire::http::Timeout=12 update -qq || echo "Using runner package indexes"
-          sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=20 install --no-install-recommends -y ffmpeg python3-pil python3-numpy fonts-dejavu-core
+          python -m pip install -q numpy==2.2.6 Pillow==11.3.0 imageio-ffmpeg==0.6.0
+          npm install --prefix "$RUNNER_TEMP/tools" --ignore-scripts --no-audit --no-fund @ffprobe-installer/linux-x64@5.2.0
+          ln -s "$(python -c 'import imageio_ffmpeg as f; print(f.get_ffmpeg_exe())')" "$RUNNER_TEMP/tools/ffmpeg"
+          install -m755 "$RUNNER_TEMP/tools/node_modules/@ffprobe-installer/linux-x64/ffprobe" "$RUNNER_TEMP/tools/ffprobe"
+          echo "$RUNNER_TEMP/tools" >> "$GITHUB_PATH"
+          if [ ! -f /usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf ]; then
+            sudo timeout 60s apt-get -o Acquire::Retries=1 install -y fonts-dejavu-core
+          fi
       - name: Check project isolation, approvals, 1080p export and analysis
         run: |
           node motion.test.mjs
-          /usr/bin/python3 -m unittest -v
+          python -m unittest -v
       - name: Render original test fixture and analyze it
         run: |
-          /usr/bin/python3 studio.py projects/demo.json stills
-          /usr/bin/python3 studio.py projects/demo.json preview
-          /usr/bin/python3 study.py out/alpine/last-crossing/*/preview-*.mp4 out/measurements
-          /usr/bin/python3 review.py
-          /usr/bin/python3 - <<'PY'
+          python studio.py projects/demo.json stills
+          python studio.py projects/demo.json preview
+          python study.py out/alpine/last-crossing/*/preview-*.mp4 out/measurements
+          python review.py
+          python - <<'PY'
           import json
           report = json.load(open('out/measurements/study.json'))
           assert report['frames'] == 150 and report['candidate_cuts'] == [90], report
           PY
       - name: Render and verify the second independent scene
-        run: /usr/bin/python3 proof.py
+        run: python proof.py
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: reference-lab

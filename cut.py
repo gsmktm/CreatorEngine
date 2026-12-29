@@ -1,6 +1,7 @@
 """Reusable cloud editor. Compose scene jobs or trimmed footage, preserve dialogue, mix optional audio."""
 import argparse
 import hashlib
+from functools import lru_cache
 import json
 import math
 import os
@@ -12,6 +13,11 @@ from engine import SIZES, authorize, digest, plan, require
 from study import probe
 
 FPS=30
+
+
+@lru_cache(maxsize=1)
+def renderer():
+    return studio.build_id()
 
 
 def media(name):
@@ -36,7 +42,7 @@ def validate(job):
     require(type(job.get("captions",False)) is bool,"Invalid caption switch")
     ids=set()
     records=[]
-    build=studio.build_id()
+    build=renderer()
     for c in job["clips"]:
         require(not set(c)-{"id","file","start","frames","original_audio","visual","origin"},"Unknown clip option")
         require(c["id"] not in ids and c["id"],"Each clip needs a unique ID")
@@ -108,7 +114,7 @@ def cut(job,out,mode,approval=None):
                     studio.draw(s,n//2,w,h).save(jpg,quality=94)
                 require(jpg.exists(),"Source is shorter than storyboard")
                 continue
-            token=digest([s,n,c.get("start",0),w,h,studio.build_id() if not src else "crop-v1",fingerprint(__file__)])
+            token=digest([s,n,c.get("start",0),w,h,renderer() if not src else "crop-v1",fingerprint(__file__)])
             target=cache/(token+".mp4")
             marker=target.with_suffix(".sha")
             if not (target.exists() and marker.exists() and marker.read_text()==fingerprint(target)):
