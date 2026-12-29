@@ -1,0 +1,82 @@
+source,first_index,category,observation
+money,6,uncertain,Market opening
+money,14,within_scene,Merchant grows in frame
+money,50,scene_candidate,Street replaces arcade
+money,95,scene_candidate,Street clears to paper
+money,128,scene_candidate,Hands and coins appear
+money,173,scene_candidate,Hands clear to pale field
+money,200,scene_candidate,Man appears
+money,230,within_scene,Coloured detail changes
+money,257,scene_candidate,Bed clears to type
+money,326,scene_candidate,Shop replaces type
+money,350,within_scene,Man appears in shop
+money,362,scene_candidate,Coin isolates on white
+money,443,scene_candidate,Digits replace paper
+money,455,scene_candidate,Coin over dark field
+money,482,within_scene,Exchange symbol and card
+money,539,scene_candidate,Phone on newsprint
+money,569,within_scene,Phone and card spread
+money,584,scene_candidate,Figure against data
+money,611,scene_candidate,Wallet stack
+money,635,interface_or_promo,Dark product insert
+money,647,interface_or_promo,Hand and phone
+money,668,interface_or_promo,Device foreground
+money,686,interface_or_promo,Editing logo
+money,740,interface_or_promo,Interface
+fastener,35,within_scene,Boot moves
+fastener,76,scene_candidate,Date carries into book
+fastener,114,within_scene,Book closes to duration
+fastener,143,scene_candidate,Portrait replaces book
+fastener,245,scene_candidate,Paper display
+fastener,294,within_scene,Paper layout changes
+fastener,360,scene_candidate,Fair arch
+fastener,449,within_scene,Figure advances
+fastener,463,uncertain,Arch detail
+fastener,473,scene_candidate,Wood and war typography
+fastener,494,within_scene,Object over wood
+fastener,516,uncertain,Foreground movement
+fastener,525,scene_candidate,Uniform enters
+fastener,554,within_scene,Figure shifts
+fastener,592,scene_candidate,Lit garment closeup
+fastener,646,scene_candidate,Paper illustration
+fastener,725,within_scene,Slanted text strip
+fastener,773,within_scene,Paper clears
+fastener,866,within_scene,Boots enter
+fastener,902,within_scene,Second boot joins
+fastener,937,scene_candidate,Pinned documents
+fastener,1025,within_scene,Name plaque
+fastener,1046,interface_or_promo,Book enters
+fastener,1052,interface_or_promo,Book opens
+fastener,1115,interface_or_promo,Phone on page
+fastener,1169,interface_or_promo,Page graphic
+gallery,5,within_scene,Smoke clears
+gallery,75,scene_candidate,Gallery wall
+gallery,177,within_scene,Artist crosses
+gallery,283,scene_candidate,Monochrome insert
+gallery,364,scene_candidate,Light on wall
+gallery,380,within_scene,Canvas enters
+gallery,427,within_scene,Canvas and light intensify
+gallery,550,scene_candidate,Grid interlude
+gallery,605,scene_candidate,White comparison field
+gallery,678,within_scene,Group reframes to pair
+gallery,714,within_scene,Cross to opposite pair
+gallery,767,within_scene,Frames regroup
+gallery,860,scene_candidate,Grid and inscription
+gallery,954,within_scene,Spotlight and frame
+gallery,1015,within_scene,Brief brightness pulse
+carriage,31,within_scene,Vehicle movement
+carriage,108,within_scene,Vehicle passes
+carriage,124,within_scene,Close approach
+carriage,158,scene_candidate,Tutorial starts
+carriage,333,interface_or_promo,Storyboard interface
+carriage,739,within_scene,Background layer appears
+carriage,795,within_scene,Comparison layout
+carriage,801,within_scene,Panel changes
+carriage,823,uncertain,Sky movement
+carriage,921,uncertain,Vehicle shift
+carriage,1009,scene_candidate,Harness detail
+carriage,1081,scene_candidate,Column comparison
+carriage,1311,scene_candidate,Cloud montage
+carriage,1369,within_scene,Fast approach
+carriage,1419,scene_candidate,Vehicle isolated
+carriage,1478,interface_or_promo,Blue ending

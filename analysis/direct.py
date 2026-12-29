@@ -35,6 +35,14 @@ def report():
         rows=read(name)
         assert len(rows)==n
         report[name]=events(rows)
+    decisions={(r["source"],int(r["first_index"])):r for r in read("decisions")}
+    assert len(decisions)==len(read("decisions"))==81
+    for name,events_found in report.items():
+        for event in events_found:
+            r=decisions.pop((name,event["changes"][0]))
+            event.update(review=r["category"],observation=r["observation"])
+    assert not decisions
+    report["manual"]=read("beats")
     roof=read('roof')
     for name in ['upper','lower']:
         report[name]=excursion([float(r[name]) for r in roof],146,116)
