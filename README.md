@@ -1,20 +1,20 @@
 # CreatorEngine
 
-## Watch A perfect fit
+## Watch The Eight Ten
 
-[Download the film and review files](https://github.com/gsmktm/CreatorEngine/actions/runs/52545949839/artifacts/18154108192) · [See the six cloud checks](https://github.com/gsmktm/CreatorEngine/actions/runs/52545949839) · [How it was made](EPISODE.md)
+[Download the movie and review files](https://github.com/gsmktm/CreatorEngine/actions/runs/52550298903/artifacts/18157621640) · [Eight storyboard frames](studies/eight-ten.jpg) · [24 motion samples](studies/eight-motion.jpg) · [Cloud build](https://github.com/gsmktm/CreatorEngine/actions/runs/52550298903) · [See the four references mapped to the shots](PAPER.md)
 
-Sign in to GitHub, extract **CreatorEngine-Episode** and open **A-perfect-fit.mp4**. The package also contains subtitles, a storyboard, the timeline and test results. GitHub retains this build through 12 January 2027 UTC. The contact sheet below stays in the repository.
+Sign in to GitHub, extract **The-Eight-Ten** and open **The-Eight-Ten.mp4**. The ZIP includes optional subtitles, a storyboard, timeline and QA report. The movie artifact is temporary. The source artwork and storyboard stay on this branch.
 
-![Eight frames from A perfect fit, from the opening eclipse through the coin demonstration to totality](studies/episode.jpg)
+![The red umbrella, the ledger and the message on the luggage tag](studies/eight-ten.jpg)
 
-**51.2 seconds · 1080 × 1920 · 30 fps · 8 scenes**. The render uses code, two sourced planetary textures, synthesized speech and an original procedural soundtrack. No generative video model. This is a software demonstration awaiting creative review.
+**30.2 seconds · 1080 × 1920 · 30 fps · 8 scenes**. A fictional railway story built with two original AI-generated still sheets, code-composited cutouts, generated narration and a new score. Creative review pending. No generated video or reference frames used.
 
 ## Start a different project
 
 Give your agent [the instructions](AGENTS.md) and [the editing guide](EDITING.md). It should read [the handoff](STATE.md) first. Keep one shared engine and separate each channel's assets, briefs and choices. Give the agent a subject or script, plus any reference excerpts and the specific techniques you like. It can ask about unresolved choices together. You can review stills or motion before authorizing an export.
 
-Use [cut.py](cut.py) for source clips, generated inserts, optional sound and subtitles. Use [studio.py](studio.py) for a selected preview interval or scene work. The [science film](film/) shows how to build and test bespoke scenes, schedule expensive shots and generate sound. Arbitrary subjects still require direction and sometimes new art or code. Automated trend discovery, a connected production host and unattended long-form delivery are outside the current build.
+Use [cut.py](cut.py) for source clips, generated inserts, optional sound and subtitles. Use [studio.py](studio.py) for a selected preview interval or scene work. The [paper theatre](PAPER.md) shows how to combine bespoke art, shot scheduling, narration and sound. The [earlier eclipse test](EPISODE.md) was rejected by the creator. Retain its engineering results only. Arbitrary subjects still require direction and sometimes new art or code. Automated trend discovery, a connected production host and unattended long-form delivery are outside the current build.
 
 **Reference lab 02 • Totality and The last crossing**
 

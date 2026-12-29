@@ -1,6 +1,16 @@
-# Handoff • CreatorEngine 03
+# CreatorEngine 04 • The Eight Ten
 
-[Episode build](https://github.com/gsmktm/CreatorEngine/actions/runs/52545949839) at 9c76edc. [Film package](https://github.com/gsmktm/CreatorEngine/actions/runs/52545949839/artifacts/18154108192) and [permanent eight-shot review](studies/episode.jpg). Pending creative review. Keep main and older repositories unchanged.
+The creator rejected the previous science film in full. Do not reuse the whoosh, font treatment or repeated layout. Keep the technical tests available separately. The four source films are the creative starting point.
+
+[New movie](https://github.com/gsmktm/CreatorEngine/actions/runs/52550298903/artifacts/18157621640) · [Build](https://github.com/gsmktm/CreatorEngine/actions/runs/52550298903) · [Storyboard](studies/eight-ten.jpg) · [Motion samples](studies/eight-motion.jpg) · [Source and cue notes](PAPER.md)
+
+This version is awaiting creative feedback. No merge, publishing or channel defaults. The first cut had redundant clock text, weak seat contact and loud rain. The revision uses a moving second hand, contact shadows and quieter filtered rainfall. The generated art is project-specific. No reference pixels were supplied to the generator. Preserve shot IDs and time ranges for revisions. Any new subject needs fresh composition and source planning.
+
+## Archive of earlier tests
+
+### CreatorEngine 03
+
+[Episode build](https://github.com/gsmktm/CreatorEngine/actions/runs/52545949839) at 9c76edc. [Film package](https://github.com/gsmktm/CreatorEngine/actions/runs/52545949839/artifacts/18154108192) and [permanent eight-shot review](studies/episode.jpg). Rejected by the owner. Keep main and older repositories unchanged.
 
 - 1,536 decoded frames, 1080 × 1920 at 30 fps, 51.2 seconds. Decoded duration difference 0.0000 seconds, audio peak −1.7 dB. The four workers measured 26.12, 27.96, 23.14 and 28.74 seconds. The full workflow took 121 seconds including setup. No guaranteed rate.
 - Verified the opening audio sample from the first build and eight decoded sample frames per build. The first version left the tower exposed behind the coin and showed a partial eclipse too late. Changed tower bounds, delayed coin travel and advanced alignment. Inspect timing at normal speed before approving. Never infer approval from a successful run.
