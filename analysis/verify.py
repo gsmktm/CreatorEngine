@@ -2,16 +2,8 @@ import tempfile
 from native import *
 from math import dist
 
-def grip(samples,tolerance):
-    """Positions must come from the same frame and coordinate system."""
-    if not samples or tolerance<0: raise ValueError("missing measurements")
-    return [i for i,(hand,handle) in enumerate(samples) if hand is None or handle is None
-            or not dist(hand,handle)<=tolerance]
-
-def relative_motion(samples):
-    delta=[np.subtract(a,b) for a,b in samples]
-    return max(dist(d,delta[0]) for d in delta)
-
+from contacts import grip,relative_motion,in_set_coordinates
+assert in_set_coordinates((1,1),(0,0),(2,0))==in_set_coordinates((3,7),(5,5),(5,9))
 assert grip([((8,3),(8,3)),((9,2),(12,2)),(None,(1,2))],1)==[1,2]
 assert relative_motion([((3,3),(1,2)),((10,5),(8,4))])==0
 assert relative_motion([((3,3),(1,2)),((10,8),(8,4))])==3

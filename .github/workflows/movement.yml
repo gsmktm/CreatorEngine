@@ -10,7 +10,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with: {persist-credentials: false}
-      - run: python -m pip install av==14.4.0 numpy==2.2.6 opencv-python-headless==4.12.0.88
+      - run: python -m pip install --only-binary=:all: av==16.0.1 numpy==2.2.6 opencv-python-headless==4.12.0.88
       - run: python analysis/verify.py
       - run: python analysis/check.py
       - run: python analysis/direct.py
