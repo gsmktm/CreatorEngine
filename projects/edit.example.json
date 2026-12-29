@@ -1,0 +1,54 @@
+{
+  "mode": "review",
+  "format": "landscape",
+  "clips": [
+    {
+      "id": "opening",
+      "frames": 15,
+      "visual": {
+        "scene": "tram",
+        "sky": "#102144",
+        "horizon": "#568fba",
+        "accent": "#ff624f",
+        "seed": 5,
+        "settings": {
+          "techniques": [
+            "ease",
+            "depth",
+            "lag"
+          ]
+        }
+      }
+    },
+    {
+      "id": "interview",
+      "file": "sample.mp4",
+      "origin": "Synthetic test clip",
+      "start": 6,
+      "frames": 15,
+      "original_audio": true
+    }
+  ],
+  "tracks": [
+    {
+      "file": "tone.wav",
+      "role": "effect",
+      "start": 3,
+      "gain": 0.2,
+      "origin": "Synthetic tone"
+    }
+  ],
+  "captions": true,
+  "subtitles": [
+    [
+      0,
+      15,
+      "Crossing"
+    ],
+    [
+      15,
+      30,
+      "Interview"
+    ]
+  ]
+}

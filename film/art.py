@@ -144,7 +144,7 @@ def eclipse(img,key,u):
     x,y=540,875
     ring=key=="ring"
     r=325+54*ramp(u)
-    travel=ramp(u,.01,.84)
+    travel=ramp(u,.01,.53 if ring else .84)
     p=1.58*(1-travel)
     if key=="corona":
         p=.18*(1-ramp(u,0,.43))
@@ -234,20 +234,20 @@ def city():
                 for j in range(y+12,1040,28):
                     if rng.random()<.4:
                         d.rectangle((i,j,i+7,j+13),rng.choice(["#688796","#ffa667","#bcd8e1"]).item())
-    for w,top in [(123,358),(99,246),(71,168),(37,101),(8,12)]:
-        d.rectangle((540-w,top,540+w,1150),"#526580","#91b1c7",3)
+    for w,top in [(123,358),(99,246),(71,197),(37,168),(8,132)]:
+        d.rectangle((540-w,top,540+w,991),"#526580","#91b1c7",3)
         for x in range(546-w,539+w,13):
-            d.line((x,top+5,x,1140),"#162331",6)
+            d.line((x,top+5,x,982),"#162331",6)
     return bg
 
 
 def coin(img,u):
     img.paste(city(),(0,352),city())
     d=ImageDraw.Draw(img)
-    t=ramp(u,.28,.93)
+    t=ramp(u,.61,.96)
     x=540-262*t
-    y=835+316*t
-    r=393-257*t
+    y=935+216*t
+    r=469-333*t
     disk(d,x,y+12,r,"#854123")
     disk(d,x,y,r,"#eea14b","#ffe7a3",6)
     disk(d,x,y,r*.88,"#b66025","#883a14",4)

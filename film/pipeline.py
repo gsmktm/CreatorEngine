@@ -176,7 +176,7 @@ def deliver():
     sheet=Image.new("RGB",(4*270,2*480),INK)
     srt=[]
     for i,s in enumerate(job["shots"]):
-        t=(s["start"]+round(.58*s["frames"]))/30
+        t=(s["start"]+round((.88 if s["id"]=="angle" else .58)*s["frames"]))/30
         cmd("-loglevel","error","-ss",t,"-i",master,"-frames:v","1","-vf","scale=270:480",PART/"sample.png")
         with Image.open(PART/"sample.png") as img:
             sheet.paste(img,((i%4)*270,(i//4)*480))
