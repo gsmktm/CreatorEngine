@@ -4,7 +4,7 @@ Read README.md, EDITING.md, STATE.md, library.json and the selected project befo
 
 ## Creative decisions from the owner
 
-The entire creative result of A perfect fit was rejected, including repeated whooshes, type and pacing. Keep the old eclipse film as a technical test only. Do not show another science demo as evidence of creative progress. Never assume a passing workflow means the story works. Start from the supplied examples. Review the actual movement, image choices, text and sound. Transfer selected ideas to a new script and record the shot-level connection in that project's notes. Treat The Eight Ten as an unapproved experiment until the owner reviews it. Never copy its palette or narrator to other projects by default.
+The entire creative result of A perfect fit was rejected, including repeated whooshes, type and pacing. Keep the old eclipse film as a technical test only. Do not show another science demo as evidence of creative progress. Never assume a passing workflow means the story works. Start from the supplied examples. Review the actual movement, image choices, text and sound. Transfer selected ideas to a new script and record the shot-level connection in that project's notes. The owner rejected The Eight Ten in full. Do not reuse its voice, camera-only movement or rigid character cutouts. Stop new renders during reference study. Check ANALYSIS.md before any future creative work. Never copy its palette or narrator to other projects by default.
 
 ## Intake in one message
 
