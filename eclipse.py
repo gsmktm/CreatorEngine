@@ -99,7 +99,8 @@ def draw(s, f, w, h):
     # Near silhouettes move farther across the frame than distant ridges.
     for k,colour in enumerate(("#182742","#101c33","#070e1d")):
         rng = np.random.default_rng(s["seed"]+k)
-        plane = 10-2*k if "depth" in tech else 10
+        ratio = s.get("parallax_ratio",1.65) if "depth" in tech else 1.
+        plane = cam.z + (10-cam.z)/(ratio**(k/2))
         shift = cam.project(0,0,plane)[0]-w/2
         pts = []
         for j in range(-80,185):

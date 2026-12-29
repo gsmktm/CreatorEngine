@@ -26,7 +26,8 @@
       "sky": "#020817",
       "horizon": "#293c68",
       "accent": "#fa7355",
-      "seed": 84
+      "seed": 84,
+      "parallax_ratio": 4
     }
   ]
 }

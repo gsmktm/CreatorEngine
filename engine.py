@@ -32,10 +32,14 @@ def resolve(job):
     result = []
     ids = set()
     for shot in job["shots"]:
-        require(not set(shot)-{"id","scene","frames","caption","sky","horizon","accent","seed","settings"},
+        require(not set(shot)-{"id","scene","frames","caption","sky","horizon","accent","seed","settings","parallax_ratio"},
                 "Unsupported shot field")
         require(shot["scene"] in SCENES, "Scene needs a renderer before export")
         require(re.fullmatch(r"[a-z0-9-]+", shot["id"]) and shot["id"] not in ids, "Invalid or duplicate shot")
+        if "parallax_ratio" in shot:
+            ratio = shot["parallax_ratio"]
+            require(shot["scene"]=="eclipse" and type(ratio) in (float,int) and 1<=ratio<=5,
+                    "Expected a near/far displacement ratio from 1 to 5 on the eclipse scene")
         ids.add(shot["id"])
         require(type(shot["frames"]) is int and shot["frames"] >= 2, "Expected at least two frames")
         require(type(shot["seed"]) is int, "Integer seed required")
