@@ -1,0 +1,88 @@
+{
+  "project": "lost-property",
+  "title": "The Eight Ten",
+  "format": "portrait",
+  "fps": 30,
+  "voice": "bm_george",
+  "speed": 1.04,
+  "narration": true,
+  "music": true,
+  "effects": true,
+  "captions": false,
+  "mode": "review",
+  "seed": 810,
+  "fonts": {
+    "caveat": [
+      "https://raw.githubusercontent.com/google/fonts/main/ofl/caveat/Caveat%5Bwght%5D.ttf",
+      "f84acf2ce2d1b3329b194749530dbaec047e6df6"
+    ],
+    "specialelite": [
+      "https://raw.githubusercontent.com/google/fonts/main/apache/specialelite/SpecialElite-Regular.ttf",
+      "6654876f95f11cb2b55c7c4254727ef68dbea74c"
+    ],
+    "anton": [
+      "https://raw.githubusercontent.com/google/fonts/main/ofl/anton/Anton-Regular.ttf",
+      "4d65707db9d8663ccfa99cd28cd3a4e0025be178"
+    ]
+  },
+  "shots": [
+    {
+      "id": "seat",
+      "title": "Every Monday",
+      "lines": [
+        "Every Monday, someone left this red umbrella on the train."
+      ]
+    },
+    {
+      "id": "clock",
+      "title": "8:10",
+      "lines": [
+        "Always the eight ten."
+      ]
+    },
+    {
+      "id": "shelf",
+      "title": "Lost property",
+      "lines": [
+        "By Friday, someone else had claimed it."
+      ]
+    },
+    {
+      "id": "book",
+      "title": "RED UMBRELLA",
+      "lines": [
+        "After six weeks, Arthur stopped writing it down."
+      ]
+    },
+    {
+      "id": "clerk",
+      "title": "Arthur",
+      "lines": [
+        "Then he spotted a tag tucked under the strap."
+      ]
+    },
+    {
+      "id": "note",
+      "title": "Pass it on",
+      "lines": [
+        "Caught in the rain?",
+        "Take me. Bring me back on Monday."
+      ]
+    },
+    {
+      "id": "rain",
+      "title": "Friday",
+      "lines": [
+        "That Friday, Arthur lent it to a stranger."
+      ]
+    },
+    {
+      "id": "return",
+      "title": "Monday",
+      "lines": [
+        "On Monday, she brought it back.",
+        "And left a spare."
+      ]
+    }
+  ]
+}
