@@ -44,3 +44,11 @@ In the money source the mixed track contains a transient candidate at 13.005 s w
 [Original-frame workflow](https://github.com/gsmktm/CreatorEngine/actions/runs/52692846332) · [Speech timing workflow](https://github.com/gsmktm/CreatorEngine/actions/runs/52693370244)
 
 The per-frame reports, type runs, speech estimates and selected native landmark traces belong under [studies/native](studies/native). Read landmark coordinates only while valid is True. Round-trip error catches some mismatches. Stable background texture can still capture a track meant for a moving feature.
+
+## Local measurements for animation planning
+
+In the money shot from 13.000 to 13.767 s, the upper finger landmark moved 54.3 native pixels downward while the palm landmark moved 53.6 upward. Their vertical gap contracted by about 108 px. The mark in the gap moved 26.5 px downward. Design three trajectories and compare the hand separation over time.
+
+In the gallery at 16.600–17.567 s, the lamp and frame landmarks shifted about three pixels vertically. The tracked right-label feature shifted about thirteen. Inspect its entrance in artwork coordinates. In the fastener shot at 29.000–29.933 s, the boot-rim feature rose about 331 px. The plaque and paper tracks lost confidence at 29.4 s. In the carriage detail, only the first two garland observations passed round-trip tracking. Use the earlier carriage roof measurements for body movement and manually mark the garland before fitting a secondary swing.
+
+[Verified archive job](https://github.com/gsmktm/CreatorEngine/actions/runs/52693725042). The archived carriage transcript came from the successful first PCM speech run, 52693180678. The remaining three came from 52693370244. Future archive runs read both workflow identifiers from analysis/archive-runs.json.

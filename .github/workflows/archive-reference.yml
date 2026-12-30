@@ -32,12 +32,6 @@ jobs:
           run-id: ${{ steps.runs.outputs.speech }}
           pattern: speech-*
           path: incoming
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
-        with:
-          github-token: ${{ github.token }}
-          run-id: 52693180678
-          name: speech-carriage
-          path: incoming/speech-carriage
       - run: |
           python -m pip install --only-binary=:all: av==16.0.1 numpy==2.2.6 opencv-python-headless==4.12.0.88
       - run: |
