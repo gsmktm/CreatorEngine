@@ -7,5 +7,6 @@
     "fastener",
     "carriage"
   ],
-  "speech": true
+  "speech": true,
+  "mode": "archive"
 }
