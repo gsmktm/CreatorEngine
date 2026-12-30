@@ -1,6 +1,7 @@
 """Camera-facing artwork in world space. A layer has independent motion and a fixed Z."""
 import json
 from bisect import bisect_right
+import stage_controls
 import hashlib
 import math
 from functools import lru_cache
@@ -47,7 +48,7 @@ def prepare(s):
             raise ValueError("Camera requires x, y, z and roll degrees")
     items=[]
     for p in s["layers"]:
-        if set(p)-{"position_curve"} != {"file","z","width","from","to"}:
+        if set(p)-{"position_curve","controls"} != {"file","z","width","from","to"}:
             raise ValueError("Expected file, z, width, from and to")
         if not numbers([p["z"],p["width"]],2) or p["width"]<=0:
             raise ValueError("Check layer depth and positive width")
@@ -56,6 +57,8 @@ def prepare(s):
         if p["z"] <= max(s[k][2] for k in ("camera_from","camera_to")):
             raise ValueError("Layer intersects camera plane")
         item=dict(p,sha256=fingerprint(asset(p["file"])))
+        if "controls" in p:
+            item["controls"]=stage_controls.prepare(p["controls"])
         if "position_curve" in p:
             name=p["position_curve"]
             if isinstance(name,str) and name in CURVES:
@@ -100,6 +103,8 @@ def draw(s,f,w,h):
             continue
         u,v,width=cam.project(a,b,p["z"],p["width"])
         img=artwork(asset(p["file"]),p["sha256"])
+        if p.get("controls"):
+            img=stage_controls.decorate(img,p["controls"],f)
         # Inverse affine sampling projects the original artwork directly into the viewport.
         rad=math.radians(angle+roll)
         c=math.cos(rad)*img.width/width

@@ -11,6 +11,9 @@ on:
       mode:
         type: string
         default: stills
+      editor:
+        type: string
+        default: studio
       approval:
         type: string
         default: ''
@@ -41,10 +44,15 @@ jobs:
       - name: Render the caller's project
         working-directory: project
         env:
+          EDITOR: ${{ inputs.editor }}
           JOB: ${{ inputs.job_file }}
           MODE: ${{ inputs.mode }}
           APPROVAL: ${{ inputs.approval }}
-        run: python ../engine/studio.py "$JOB" "$MODE" --approved "$APPROVAL" --out "$RUNNER_TEMP/delivery"
+        run: |
+          case "$EDITOR" in
+            studio|cut) python "../engine/$EDITOR.py" "$JOB" "$MODE" --approved "$APPROVAL" --out "$RUNNER_TEMP/delivery" ;;
+            *) exit 2 ;;
+          esac
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: creator-review
@@ -52,5 +60,7 @@ jobs:
             ${{ runner.temp }}/delivery/**/*.jpg
             ${{ runner.temp }}/delivery/**/plan.json
             ${{ runner.temp }}/delivery/**/preview-*.mp4
+            ${{ runner.temp }}/delivery/**/preview.mp4
             ${{ runner.temp }}/delivery/**/final.mp4
+            ${{ runner.temp }}/delivery/**/captions.srt
           if-no-files-found: error

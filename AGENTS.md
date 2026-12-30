@@ -1,5 +1,7 @@
 # Working with CreatorEngine
 
+For reference-directed projects read [.agents/skills/reference-direction/SKILL.md](.agents/skills/reference-direction/SKILL.md) and [STAGING.md](STAGING.md) before preparing the job.
+
 Read README.md, EDITING.md, STATE.md, library.json and the selected project before starting. Use GitHub for source, tests and checkpoints. Keep other repositories and main unchanged unless the owner explicitly asks. Work on one development branch. Never ask the creator to write code. Never include account credentials in files, chat handoffs or logs.
 
 ## Creative decisions from the owner

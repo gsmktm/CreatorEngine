@@ -12,6 +12,10 @@ import studio
 from engine import SIZES, authorize, digest, plan, require
 from study import probe
 
+def placed_audio(stream,gain,at,label):
+    return f"[{stream}:a:0]aresample=48000,volume={gain},adelay={at}S:all=1[{label}]"
+
+
 FPS=30
 
 
@@ -62,13 +66,15 @@ def validate(job):
     total=sum(c["frames"] for c in job["clips"])
     tracks=[]
     for t in job.get("tracks",[]):
-        require(not set(t)-{"file","role","start","gain","origin","enabled"} and t["role"] in
+        require(not set(t)-{"file","role","start","gain","origin","enabled","sample_offset"} and t["role"] in
                 ("voice","score","effect","ambience") and t["origin"],"Check audio source and role")
         require(type(t.get("enabled",True)) is bool,"Check track switch")
         if not t.get("enabled",True):
             continue
         require(type(t["start"]) is int and 0<=t["start"]<total and math.isfinite(t["gain"])
                 and 0<=t["gain"]<=3,"Invalid audio placement")
+        if type(t.get("sample_offset",0)) is not int or not 0<=t.get("sample_offset",0)<1600:
+            raise ValueError("At 30 fps choose a sample offset from 0 through 1599")
         tracks.append(dict(t,sha=fingerprint(media(t["file"]))))
     captions=job.get("subtitles",[]) if job.get("captions") else []
     last=0
@@ -131,19 +137,19 @@ def cut(job,out,mode,approval=None):
                 marker.write_text(fingerprint(target))
             segments.append(target)
             if c.get("original_audio"):
-                sources.append((src,c.get("start",0),n,start,1))
+                sources.append((src,c.get("start",0),n,start*1600,1))
             start+=n
         if mode=="stills":
             return rev,changed
         listing=tmp/"concat.txt"
         listing.write_text("".join(f"file '../{p.name}'\n" for p in segments))
         args=["-f","concat","-safe","0","-i",listing]
-        sources.extend((media(t["file"]),0,total-t["start"],t["start"],t["gain"]) for t in tracks)
+        sources.extend((media(t["file"]),0,total-t["start"],t["start"]*1600+t.get("sample_offset",0),t["gain"]) for t in tracks)
         if sources:
             filters=[]
             for i,(path,seek,length,at,gain) in enumerate(sources,1):
                 args+=["-ss",seconds(seek),"-t",seconds(length),"-i",path]
-                filters.append(f"[{i}:a:0]aresample=48000,volume={gain},adelay={at*1600}S:all=1[a{i}]")
+                filters.append(placed_audio(i,gain,at,f"a{i}"))
             labels="".join(f"[a{i}]" for i in range(1,len(sources)+1))
             filters.append(labels+f"amix=inputs={len(sources)}:normalize=0:duration=longest,apad,atrim=end_sample={total*1600},alimiter=limit=0.90:latency=1[a]")
             args+=["-filter_complex",";".join(filters),"-map","0:v","-map","[a]","-c:a","aac","-b:a","160k"]
