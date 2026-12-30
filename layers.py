@@ -1,4 +1,6 @@
 """Camera-facing artwork in world space. A layer has independent motion and a fixed Z."""
+import json
+from bisect import bisect_right
 import hashlib
 import math
 from functools import lru_cache
@@ -26,6 +28,17 @@ def numbers(values, count):
             all(type(x) in (int,float) and math.isfinite(x) for x in values))
 
 
+CURVES=json.loads(Path(__file__).with_name("motion-curves.json").read_text())
+
+
+def measured_progress(samples,t):
+    index=bisect_right(samples,[t,float("inf")])
+    if index==0: return samples[0][1]
+    if index==len(samples): return samples[-1][1]
+    a,b=samples[index-1:index+1]
+    return a[1]+(b[1]-a[1])*(t-a[0])/(b[0]-a[0])
+
+
 def prepare(s):
     if not isinstance(s["layers"],list) or not s["layers"]:
         raise ValueError("Provide at least one layer")
@@ -34,7 +47,7 @@ def prepare(s):
             raise ValueError("Camera requires x, y, z and roll degrees")
     items=[]
     for p in s["layers"]:
-        if set(p) != {"file","z","width","from","to"}:
+        if set(p)-{"position_curve"} != {"file","z","width","from","to"}:
             raise ValueError("Expected file, z, width, from and to")
         if not numbers([p["z"],p["width"]],2) or p["width"]<=0:
             raise ValueError("Check layer depth and positive width")
@@ -42,7 +55,12 @@ def prepare(s):
             raise ValueError("Layer keys require x, y, rotation degrees, opacity 0 to 1")
         if p["z"] <= max(s[k][2] for k in ("camera_from","camera_to")):
             raise ValueError("Layer intersects camera plane")
-        items.append(dict(p,sha256=fingerprint(asset(p["file"]))))
+        item=dict(p,sha256=fingerprint(asset(p["file"])))
+        if "position_curve" in p:
+            name=p["position_curve"]
+            if not isinstance(name,str) or name not in CURVES: raise ValueError("Unknown position curve")
+            item["samples"]=CURVES[name]["samples"]
+        items.append(item)
     return sorted(items,key=lambda p:-p["z"])
 
 
@@ -66,6 +84,9 @@ def draw(s,f,w,h):
     result=Image.new("RGBA",(w,h),s["sky"])
     for p in s["layers"]:
         a,b,angle,alpha = mix(p["from"],p["to"],t)
+        if "samples" in p:
+            position=measured_progress(p["samples"],f/(s["frames"]-1))
+            a,b=mix(p["from"][:2],p["to"][:2],position)
         if alpha==0:
             continue
         u,v,width=cam.project(a,b,p["z"],p["width"])
