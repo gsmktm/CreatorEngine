@@ -9,6 +9,9 @@ on:
       mode:
         type: choice
         options: [stills, preview, final]
+      editor:
+        type: choice
+        options: [studio, cut]
       approval:
         description: Reviewed revision for final delivery
         required: false
@@ -16,9 +19,10 @@ permissions:
   contents: read
 jobs:
   render:
-    uses: gsmktm/CreatorEngine/.github/workflows/shared-render.yml@443cb6b88128681a533b2d4d835faaaa13f33af9
+    uses: gsmktm/CreatorEngine/.github/workflows/shared-render.yml@89fd50a6e2137d390a5c0f94376cb9929c869029
     with:
-      engine_revision: 443cb6b88128681a533b2d4d835faaaa13f33af9
+      engine_revision: 89fd50a6e2137d390a5c0f94376cb9929c869029
+      editor: ${{ inputs.editor }}
       job_file: ${{ inputs.job_file }}
       mode: ${{ inputs.mode }}
       approval: ${{ inputs.approval }}

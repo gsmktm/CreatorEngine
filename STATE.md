@@ -1,3 +1,5 @@
+Start new reference-directed jobs with the [agent skill](.agents/skills/reference-direction/SKILL.md). The channel starter pins the shared workflow with planar rigs, fingertip targets, light and type cues, and sample offsets for audio editing.
+
 Channel projects can now call the [shared visual renderer](TRANSFER.md). Four measured layer movement curves are available. Both rejected films remain archived.
 
 The four original references now have a native-frame analysis workflow. Read [the results and production guide](SOURCE-STUDY.md) first.

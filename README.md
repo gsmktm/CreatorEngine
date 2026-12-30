@@ -1,5 +1,7 @@
 # CreatorEngine
 
+[Agent skill for reference-directed animation](.agents/skills/reference-direction/SKILL.md) · [Hand, lighting, typography and sound controls](STAGING.md)
+
 [Use the shared renderer from a channel repository](TRANSFER.md)
 
 [Four original films • native frame analysis and production guide](SOURCE-STUDY.md)
