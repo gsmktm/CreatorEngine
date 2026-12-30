@@ -1,5 +1,7 @@
 # CreatorEngine
 
+[Use the shared renderer from a channel repository](TRANSFER.md)
+
 [Four original films • native frame analysis and production guide](SOURCE-STUDY.md)
 
 [Direction study, sound and motion evidence, and development order](DIRECTION.md)

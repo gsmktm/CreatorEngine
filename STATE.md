@@ -1,3 +1,5 @@
+Channel projects can now call the [shared visual renderer](TRANSFER.md). Four measured layer movement curves are available. Both rejected films remain archived.
+
 The four original references now have a native-frame analysis workflow. Read [the results and production guide](SOURCE-STUDY.md) first.
 
 [Window review and outstanding source checks](REVIEW.md). All 81 windows have provisional decisions. Five are uncertain.

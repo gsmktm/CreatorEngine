@@ -1,0 +1,24 @@
+name: Review a channel project
+on:
+  workflow_dispatch:
+    inputs:
+      job_file:
+        description: Project JSON path
+        required: true
+        default: projects/episode.json
+      mode:
+        type: choice
+        options: [stills, preview, final]
+      approval:
+        description: Reviewed revision for final delivery
+        required: false
+permissions:
+  contents: read
+jobs:
+  render:
+    uses: gsmktm/CreatorEngine/.github/workflows/shared-render.yml@c4e826b5d4fce93f4157efaa4f6f1a970b217020
+    with:
+      engine_revision: c4e826b5d4fce93f4157efaa4f6f1a970b217020
+      job_file: ${{ inputs.job_file }}
+      mode: ${{ inputs.mode }}
+      approval: ${{ inputs.approval }}
