@@ -71,3 +71,10 @@ with tempfile.TemporaryDirectory() as tmp:
     masked=decorate(panel,{"window":[0,0,[[0,0],[10,20]],80]},10)
     assert masked.getbbox()==(10,10,20,30)
     print("Anchored follow-through, paper projection, directional blur, focus and timed matte passed")
+
+    # A camera or moving panel cannot drag its viewport over a fixed overlay.
+    shot["layers"][0]["screen_window"]=[0,0,.5,1]
+    cropped=plan(dict(project="other",episode="panel",mode="review",format="portrait",shots=[shot]),"check")["shots"][0]
+    for f in (0,22):
+        im=np.array(studio.draw(cropped,f,240,400))
+        assert im[:,:120].any() and not im[:,120:].any()

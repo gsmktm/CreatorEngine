@@ -48,7 +48,7 @@ def prepare(s):
             raise ValueError("Camera requires x, y, z and roll degrees")
     items=[]
     for p in s["layers"]:
-        if set(p)-{"position_curve","controls"} != {"file","z","width","from","to"}:
+        if set(p)-{"position_curve","controls","screen_window"} != {"file","z","width","from","to"}:
             raise ValueError("Expected file, z, width, from and to")
         if not numbers([p["z"],p["width"]],2) or p["width"]<=0:
             raise ValueError("Check layer depth and positive width")
@@ -113,7 +113,16 @@ def draw(s,f,w,h):
         tile=img.transform((w,h),Image.Transform.AFFINE,mat,Image.Resampling.BICUBIC)
         if alpha!=1:
             tile.putalpha(tile.getchannel("A").point(lambda k: k*alpha))
-        result.alpha_composite(tile)
+        if "screen_window" in p:
+            bounds=[stage_controls.track(value,f) for value in p["screen_window"]]
+            if len(bounds)!=4 or not all(math.isfinite(v) for v in bounds):
+                raise ValueError("Screen window needs four finite normalized bounds")
+            left,top,right,bottom=[max(0,min(1,v)) for v in bounds]
+            box=(round(left*w),round(top*h),round(right*w),round(bottom*h))
+            if box[2]>box[0] and box[3]>box[1]:
+                result.alpha_composite(tile.crop(box),dest=box[:2])
+        else:
+            result.alpha_composite(tile)
     if s["settings"]["captions"]:
         d=ImageDraw.Draw(result)
         font=ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",round(min(w,h)*.05))
