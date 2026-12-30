@@ -1,6 +1,6 @@
 # Direct a new project
 
-The agent owns the brief and file setup. Start with the channel's new evidence. Name source files references/a.mp4, references/b.mp4 and so on. Use short letters, digits, underscores or hyphens. A source can supply only one property. Keep every project's selection local.
+Copy [the pinned caller](../examples/channel-study.yml) to the channel repository under .github/workflows/channel-study.yml. The agent owns the brief and file setup. Start with the channel's new evidence. Name source files references/a.mp4, references/b.mp4 and so on. Use short letters, digits, underscores or hyphens. A source can supply only one property. Keep every project's selection local.
 
 First pass example:
 

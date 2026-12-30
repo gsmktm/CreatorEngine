@@ -1,0 +1,16 @@
+name: Channel direction
+on:
+  workflow_dispatch:
+    inputs:
+      brief:
+        description: Channel brief path
+        default: brief.json
+        required: true
+permissions:
+  contents: read
+jobs:
+  direction:
+    uses: gsmktm/CreatorEngine/.github/workflows/direction.yml@10a94f99aecbfc03bc9b8838be0f93029ad58a7b
+    with:
+      revision: 10a94f99aecbfc03bc9b8838be0f93029ad58a7b
+      brief: ${{ inputs.brief }}
