@@ -4,7 +4,7 @@ from math import cos, sin, radians, atan2, hypot, acos
 from pathlib import Path
 import hashlib
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont, ImageColor
+from PIL import Image, ImageDraw, ImageFont, ImageColor, ImageFilter, ImageChops
 
 def track(keys,frame):
     if isinstance(keys,(float,int)): return keys
@@ -75,9 +75,76 @@ def font(name,digest,size):
     if font_digest(name)!=digest: raise ValueError("Project font changed")
     return ImageFont.truetype(str(font_path(name)),size)
 
+def xy(pair,frame):
+    return tuple(track(channel,frame) for channel in pair)
+
+
+def cord_points(cue,frame):
+    """Analytic damped impulse, evaluated independently at any frame."""
+    left,right=(np.array(xy(cue[key],frame)) for key in ("left","right"))
+    offset=np.array([0.,track(cue["sag"],frame)])
+    for hit in cue.get("impulses",[]):
+        age=(frame-hit["frame"])/30
+        if age>=0:
+            offset+=np.array(hit["amplitude"])*np.exp(-age*hit["decay"])*np.sin(2*np.pi*hit["hz"]*age)
+    return [tuple((1-u)*left+u*right+4*u*(1-u)*offset) for u in np.linspace(0,1,cue["links"]+1)]
+
+
+def perspective(image,corners,frame):
+    """Map the plane boundaries to clockwise destination corners."""
+    dest=np.array([xy(pair,frame) for pair in corners],dtype=float)
+    if dest.shape!=(4,2): raise ValueError("Four corners required")
+    edges=np.roll(dest,-1,axis=0)-dest
+    following=np.roll(edges,-1,axis=0)
+    if np.any(edges[:,0]*following[:,1]-edges[:,1]*following[:,0]<=1e-6):
+        raise ValueError("Corner pin folded or edge-on")
+    w,h=image.size
+    system=[]
+    target=[]
+    for (x,y),(u,v) in zip(dest,[(0,0),(w,0),(w,h),(0,h)]):
+        system.extend(([x,y,1,0,0,0,-x*u,-y*u],[0,0,0,x,y,1,-x*v,-y*v]))
+        target.extend((u,v))
+    inverse=np.linalg.solve(system,target)
+    return image.transform(image.size,Image.Transform.PERSPECTIVE,inverse,Image.Resampling.BICUBIC)
+
+
+def finish_plane(image,spec,frame):
+    if "corners" in spec:
+        image=perspective(image,spec["corners"],frame)
+    if "focus_radius" in spec:
+        radius=track(spec["focus_radius"],frame)
+        if radius<0: raise ValueError("Focus radius must be nonnegative")
+        if radius:
+            image=image.convert("RGBa").filter(ImageFilter.GaussianBlur(radius)).convert("RGBA")
+    if "streak" in spec:
+        dx,dy=xy(spec["streak"],frame)
+        if dx or dy:
+            source=image.convert("RGBa")
+            total=np.zeros((image.height,image.width,4),np.float32)
+            for fraction in np.linspace(-.5,.5,9):
+                sampling=(1,0,dx*fraction,0,1,dy*fraction)
+                total+=np.asarray(source.transform(image.size,Image.Transform.AFFINE,sampling,Image.Resampling.BILINEAR))
+            image=Image.fromarray(np.uint8(np.rint(total/9)),"RGBa").convert("RGBA")
+    if "window" in spec:
+        x0,y0,x1,y1=[track(v,frame) for v in spec["window"]]
+        mask=Image.new("L",image.size)
+        if x1>x0 and y1>y0:
+            ImageDraw.Draw(mask).rectangle((x0,y0,x1-1,y1-1),fill=255)
+        image.putalpha(ImageChops.multiply(image.getchannel("A"),mask))
+    return image
+
+
 def decorate(image,spec,frame):
     if "rig" in spec: image=rig(image,spec["rig"],frame)
     else: image=image.copy()
+    for cord in spec.get("cords",[]):
+        coords=cord_points(cord,frame)
+        pen=ImageDraw.Draw(image)
+        pen.line(coords,fill=cord["color"],width=cord.get("width",2))
+        radius=cord.get("bead_radius",0)
+        if radius:
+            for x,y in coords:
+                pen.ellipse((x-radius,y-radius,x+radius,y+radius),fill=cord.get("bead_color",cord["color"]))
     for cue in spec.get("type",[]):
         if not cue["in"]<=frame<cue["out"]: continue
         face=font(cue["font"],cue["font_sha"],cue["size"])
@@ -105,10 +172,12 @@ def decorate(image,spec,frame):
         result=data.copy()
         result[:,:,:3]=np.clip(data[:,:,:3]*gain,0,255)
         image=Image.fromarray(result)
-    return image
+    return finish_plane(image,spec,frame)
 
 def prepare(spec):
-    if set(spec)-{"rig","type","lights","ambient"}: raise ValueError("Unknown layer control")
+    if set(spec)-{"rig","type","lights","ambient","cords","corners","focus_radius","streak","window"}: raise ValueError("Unknown layer control")
+    for cord in spec.get("cords",[]):
+        if not 2<=cord["links"]<=256 or any(h["decay"]<=0 or h["hz"]<=0 for h in cord.get("impulses",[])): raise ValueError("Invalid cord sampling or damping")
     result=dict(spec)
     if "type" in spec:
         result["type"]=[dict(c,font_sha=font_digest(c["font"])) for c in spec["type"]]

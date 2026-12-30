@@ -44,3 +44,30 @@ with tempfile.TemporaryDirectory() as tmp:
         "-filter_complex",placed_audio(0,1,1840,"out"),"-map","[out]","-f","s16le","pipe:1"],input=pulse.tobytes())
     assert np.flatnonzero(np.frombuffer(out,dtype="<i2")).tolist()==[1840]
     print("Five digit chains and 15 joints, rendered pose return, type dwell, light falloff and sample 1840 passed")
+
+    from stage_controls import cord_points
+    cord=dict(left=[12,18],right=[108,18],sag=20,links=8,color="#ffbc50",
+              impulses=[dict(frame=9,amplitude=[20,0],decay=3,hz=1.25)])
+    for tick in (0,9,15,75):
+        pts=cord_points(cord,tick)
+        assert pts[0]==(12,18) and pts[-1]==(108,18)
+    assert cord_points(cord,15)[4][0]>65
+    assert abs(cord_points(cord,75)[4][0]-60)<.05
+    panel=Image.new("RGBA",(120,80))
+    from PIL import ImageDraw
+    ImageDraw.Draw(panel).rectangle((10,10,29,29),fill="red")
+    identity=[[0,0],[120,0],[120,80],[0,80]]
+    assert decorate(panel,{"corners":identity},0).getpixel((15,15))==(255,0,0,255)
+    tilt=[[20,10],[105,3],[118,76],[4,68]]
+    moved=decorate(panel,{"corners":tilt},0)
+    assert moved.getpixel((12,12))[3]==0 and moved.getbbox()!=panel.getbbox()
+    try: decorate(panel,{"corners":tilt[::-1]},0)
+    except ValueError: pass
+    else: raise AssertionError("folded paper accepted")
+    blur=decorate(panel,{"streak":[18,0]},0)
+    assert blur.getbbox()[0]<10 and blur.getbbox()[1]==10
+    rack=decorate(panel,{"focus_radius":[[0,0],[12,3]]},12)
+    assert rack.getpixel((8,20))[3]>0 and rack.getpixel((8,20))[0]>240
+    masked=decorate(panel,{"window":[0,0,[[0,0],[10,20]],80]},10)
+    assert masked.getbbox()==(10,10,20,30)
+    print("Anchored follow-through, paper projection, directional blur, focus and timed matte passed")
