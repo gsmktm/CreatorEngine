@@ -5,6 +5,9 @@ from contextlib import chdir
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"analysis"))
 from original import run
+from observe import measure
+import subprocess, av
+speech=Path(__file__).resolve().parents[1]/"analysis/speech.py"
 
 brief=json.loads(Path(sys.argv[1]).read_text())
 root=Path(sys.argv[2]).resolve()
@@ -17,5 +20,11 @@ for name in sorted(set(brief.get("sources",[])) | {c["source"] for c in brief.ge
     work.mkdir(parents=True,exist_ok=True)
     with chdir(work):
         run(str(source))
+        folder=Path("measurements")
+        measure(source,folder)
+        with av.open(str(source)) as media:
+            has_audio=bool(media.streams.audio)
+        if brief.get("speech",True) and has_audio:
+            subprocess.run([sys.executable,str(speech),str(source)],check=True)
         with source.open("rb") as stream:
             Path("measurements/source.sha256").write_text(hashlib.file_digest(stream,"sha256").hexdigest())

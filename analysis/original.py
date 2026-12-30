@@ -44,10 +44,12 @@ class Reader:
 def audio(src):
     chunks=[]
     with av.open(src) as media:
+        if not media.streams.audio: return 0,np.zeros(0)
         res=av.AudioResampler(format="fltp",layout="mono",rate=24000)
         for f in media.decode(audio=0):
             chunks.extend((round(float(x.pts*x.time_base)*24000),x.to_ndarray().ravel()) for x in res.resample(f))
         chunks.extend((round(float(x.pts*x.time_base)*24000),x.to_ndarray().ravel()) for x in res.resample(None))
+    if not chunks: return 0,np.zeros(0)
     start=min(i for i,x in chunks)
     track=np.zeros(max(i+len(x) for i,x in chunks)-start)
     for i,x in chunks: track[i-start:i-start+len(x)]=x

@@ -20,6 +20,7 @@ def compare(a,b):
     residual=np.linalg.norm(y-x@m[:,:2].T-m[:,2],axis=1)
     moving=residual>2
     return dict(result,status='estimated',features=len(x),support=float(inliers.mean()),
+        roll_deg=float(np.degrees(np.arctan2(m[1,0],m[0,0]))),
         scale=float(np.linalg.norm(m[:,0])),translation=m[:,2].tolist(),
         local_fraction=float(moving.mean()),local_regions=x[moving].round().astype(int).tolist())
 

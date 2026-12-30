@@ -1,5 +1,8 @@
 name: Study and plan
 on:
+  push:
+    branches: [dev/reference-lab]
+    paths: ['launch/request.json']
   workflow_call:
     inputs:
       revision: {type: string, required: true}
@@ -17,14 +20,15 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: gsmktm/CreatorEngine
-          ref: ${{ inputs.revision }}
+          ref: ${{ inputs.revision || github.sha }}
           path: engine
           persist-credentials: false
       - run: |
-          python -m pip install --only-binary=:all: av==16.0.1 numpy==2.2.6 opencv-python-headless==4.12.0.88
+          python -m pip install -r engine/direction/requirements.txt
+          python -m pip check
           sudo apt-get install -y tesseract-ocr-eng libtesseract5
       - env:
-          BRIEF: ${{ inputs.brief }}
+          BRIEF: ${{ inputs.brief || 'launch/request.json' }}
         run: |
           python engine/direction/study.py "channel/$BRIEF" channel/references reports
           node engine/direction/run.mjs "channel/$BRIEF" reports reports

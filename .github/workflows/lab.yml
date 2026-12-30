@@ -1,7 +1,7 @@
 name: Reference lab
 on:
   push:
-    paths-ignore: ['direction/**','.github/workflows/direction*.yml','equine/**','.github/workflows/pose.yml','.github/workflows/staging.yml','**.md','analysis/**','.github/workflows/movement.yml','rain/**','.github/workflows/paper.yml','film/**','episodes/**','.github/workflows/episode.yml']
+    paths-ignore: ['launch/**','direction/**','.github/workflows/direction*.yml','equine/**','.github/workflows/pose.yml','.github/workflows/staging.yml','**.md','analysis/**','.github/workflows/movement.yml','rain/**','.github/workflows/paper.yml','film/**','episodes/**','.github/workflows/episode.yml']
     branches: [dev/reference-lab, main]
   workflow_dispatch:
 permissions:
