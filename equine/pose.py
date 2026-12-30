@@ -1,7 +1,7 @@
 """Side-view equine rig. Positions use atlas pixels. All poses support random access."""
 from pathlib import Path
 from functools import lru_cache
-from math import sin,cos,radians,tau
+from math import sin,cos,radians,tau,pi
 import numpy as np
 from PIL import Image, ImageDraw, ImageEnhance
 
@@ -79,6 +79,12 @@ def rig(phase):
     wheel=cut((1144,605,1528,990))
     for point,scale in [((187,554),.56),((684,542),1.03)]:
         attach(surface,wheel,anchor+point,(192,192),-360*phase,scale)
+    # Flower strand shares the moving roof anchors.
+    d=ImageDraw.Draw(surface)
+    for i in range(27):
+        u=i/26
+        x,y=anchor+[236+347*u+17*sin(tau*phase)*sin(pi*u),94+87*sin(pi*u)+10*cos(tau*phase)*sin(pi*u)]
+        d.ellipse((x-10,y-10,x+10,y+10),fill=("#ce531f" if i%2 else "#ffbf49"),outline="#844618",width=2)
     hand=anchor+np.array([277,239])
     for offset,depth,lag in [(0,.88,.18),(280,1,0)]:
         cycle=phase+lag
@@ -101,6 +107,13 @@ if __name__=="__main__":
         scene=rig(i/8)
         scene.thumbnail((675,270),Image.Resampling.LANCZOS)
         board.paste(scene,(i%2*675+80,i//2*270),scene)
+    sky=Image.open(Path(__file__).with_name("sky.png")).convert("RGB").resize((720,1280))
+    group=rig(.03)
+    group.thumbnail((765,440),Image.Resampling.LANCZOS)
+    sky.paste(group,(-24,345),group)
+    detail=io.BytesIO()
+    sky.save(detail,"JPEG",quality=91)
+    print("DETAIL",base64.b64encode(detail.getvalue()).decode())
     buffer=io.BytesIO()
     board.save(buffer,"JPEG",quality=87)
     print("POSES",base64.b64encode(buffer.getvalue()).decode())
