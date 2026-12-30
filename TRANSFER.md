@@ -17,3 +17,7 @@ The resolved plan includes every selected sample so edits invalidate the relevan
 ## GitHub channel setup
 
 Copy [the caller workflow](examples/channel-workflow.yml) to .github/workflows/review.yml in the channel repository. Keep the channel's job in projects/episode.json and art under media/. The agent can perform this setup once when that repository is authorized. The workflow checks out both repositories into distinct directories on the runner. It returns the requested stills, preview or final from the caller's Actions run. Both engine references pin the tested revision. Update the two pins together when adopting a newer engine. The shared entry point runs studio.py visual projects. Audio editing and documentary assembly still use the separate cut.py path.
+
+## Learn a new movement
+
+Run `python compile_curve.py measurements.csv y_native 553.71 608.01 --feature upper-finger --start 13 --end 13.77` on a selected trace. Use measured start and desired resting values in the chosen axis. Give the resulting JSON object as a layer's position_curve. Keep the source path, timing interval and observed uncertainty with the project. This accepts new channel-local traces without changing the shared catalogue. It transfers one axis of movement per layer along that layer's chosen start-to-end path.

@@ -58,8 +58,17 @@ def prepare(s):
         item=dict(p,sha256=fingerprint(asset(p["file"])))
         if "position_curve" in p:
             name=p["position_curve"]
-            if not isinstance(name,str) or name not in CURVES: raise ValueError("Unknown position curve")
-            item["samples"]=CURVES[name]["samples"]
+            if isinstance(name,str) and name in CURVES:
+                samples=CURVES[name]["samples"]
+            elif isinstance(name,dict) and name.get("source"):
+                samples=name.get("samples")
+            else:
+                raise ValueError("Choose a known curve or include a sourced curve")
+            if (not isinstance(samples,list) or len(samples)<2 or
+                not all(numbers(pair,2) for pair in samples) or samples[0][0]!=0 or
+                samples[-1][0]!=1 or any(a[0]>=b[0] for a,b in zip(samples,samples[1:]))):
+                raise ValueError("Curve times must increase from zero to one")
+            item["samples"]=samples
         items.append(item)
     return sorted(items,key=lambda p:-p["z"])
 
