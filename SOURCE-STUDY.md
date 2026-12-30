@@ -21,3 +21,26 @@ Each artifact contains frames.jsonl, type-runs.json and summary.json. Frame rows
 2. Allocate separate tracks for subject poses, contacts, props, camera, lights, type and sound. Specify coordinate space, parent and timing relation. For a handoff identify who supports the weight before and after release. For a paper reveal specify masking, baseline, shadow and readable duration.
 3. Align the reference and proposed action by event anchors. Compare shape of the movement curve, delay until secondary movement settles, maximum contact error, text position relative to its parent, dwell, and audible transient relative to the visible event. Choose tolerances appropriate to the shot.
 4. Review the actual exported action at normal speed, muted and with camera motion removed. Save corrections at the requested scope. Keep this evidence attached to the decision when a new agent takes over.
+
+## Native results
+
+| Source | Decoded pictures | Picture end, seconds | Frames with motion estimates | Stable OCR runs |
+|---|---:|---:|---:|---:|
+| carriage | 1524 | 50.8 | 1133 | 404 |
+| gallery | 1265 | 42.1667 | 1159 | 94 |
+| fastener | 1206 | 40.2 | 617 | 240 |
+| money | 785 | 26.1667 | 390 | 72 |
+
+The carriage container was reported at 50.921 s by the upload viewer. Its decoded picture ends at 50.800 s. The report uses the video stream clock. Four thousand seven hundred eighty decoded pictures have an individual observation row. A motion fit requires enough consistent features. Repetitions and false positives contribute to OCR counts.
+
+The gallery word “Pastel” was tracked from 24.667 through 25.467 s, initially at x 45, y 553, width 160, height 64 native pixels. Estimated speech for the matching word spans 24.42–24.90 s. The stable label appears about 0.25 s after estimated speech onset and persists for about 0.57 s after its end. A recognition dropout or an animated entrance can shift the apparent onset.
+
+In the fastener clip, a stable word on the boot strip appears around 28.60 s. The recognizer places spoken “boots” at 29.32–29.56 s. Showing the phrase in advance gives the incoming object a verbal context. At 29.77 s the mixed audio has a strong spectral rise close to the estimated start of the spoken year at 29.82 s. The measurement alone cannot identify the sound source.
+
+In the carriage, the lower caption refers to the flowers while the garland moves. Around 34.70 s the camera estimate is close to stationary while about 18% of accepted features move independently. The spoken flower reference is estimated at 34.68–34.84 s. Use the local landmark traces for specific objects.
+
+In the money source the mixed track contains a transient candidate at 13.005 s while the question mark is visible between the hands. Sparse lettering gives OCR few anchors in this shot. Both speech passes returned zero words. Keep its spoken alignment unresolved. Silence cannot be inferred from an empty transcript.
+
+[Original-frame workflow](https://github.com/gsmktm/CreatorEngine/actions/runs/52692846332) · [Speech timing workflow](https://github.com/gsmktm/CreatorEngine/actions/runs/52693370244)
+
+The per-frame reports, type runs, speech estimates and selected native landmark traces belong under [studies/native](studies/native). Read landmark coordinates only while valid is True. Round-trip error catches some mismatches. Stable background texture can still capture a track meant for a moving feature.

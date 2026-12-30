@@ -1,0 +1,68 @@
+name: Preserve reference measurements
+on:
+  push:
+    branches: [dev/reference-lab]
+    paths: ['analysis/archive-runs.json']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - id: runs
+        run: |
+          python - <<'PY'
+          import json,os
+          runs=json.load(open("analysis/archive-runs.json"))
+          with open(os.environ["GITHUB_OUTPUT"],"a") as f:
+              for name in ("pictures","speech"):
+                  print(f"{name}={int(runs[name])}",file=f)
+          PY
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ steps.runs.outputs.pictures }}
+          pattern: study-*
+          path: incoming
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ steps.runs.outputs.speech }}
+          pattern: speech-*
+          path: incoming
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          github-token: ${{ github.token }}
+          run-id: 52693180678
+          name: speech-carriage
+          path: incoming/speech-carriage
+      - run: python -m pip install --only-binary=:all: av==16.0.1 numpy==2.2.6 opencv-python-headless==4.12.0.88
+      - run: |
+          python - <<'PY'
+          import gzip,json
+          from pathlib import Path
+          for sheet in sorted(Path("incoming").glob("study-*")):
+              name=sheet.name.removeprefix("study-")
+              assert Path("references",name+".mp4").is_file()
+              out=Path("studies/native",name)
+              out.mkdir(parents=True,exist_ok=True)
+              frames=(sheet/"frames.jsonl").read_bytes()
+              summary=json.loads((sheet/"summary.json").read_bytes())
+              assert len(frames.splitlines())==summary["frames"]
+              (out/"frames.jsonl.gz").write_bytes(gzip.compress(frames,mtime=0))
+              for path in [sheet/"summary.json",sheet/"type-runs.json",Path("incoming","speech-"+name,"speech.json")]:
+                  (out/path.name).write_bytes(path.read_bytes())
+          expected={p.stem for p in Path("references").glob("*.mp4")}
+          actual={p.name.removeprefix("study-") for p in Path("incoming").glob("study-*")}
+          assert actual==expected,(actual,expected)
+          PY
+          python analysis/landmarks.py
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add studies/native
+          if ! git diff --cached --quiet; then
+            git commit -m "Preserve native per-frame reference measurements and word timing"
+            git push origin HEAD:refs/heads/dev/reference-lab
+          fi

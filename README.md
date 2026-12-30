@@ -1,5 +1,7 @@
 # CreatorEngine
 
+[Four original films • native frame analysis and production guide](SOURCE-STUDY.md)
+
 [Direction study, sound and motion evidence, and development order](DIRECTION.md)
 
 **Reference study in progress. Both films were rejected.** [Read the findings and remaining work](ANALYSIS.md). Earlier renders below are archived tests.
