@@ -7,9 +7,19 @@ from faster_whisper import WhisperModel
 src=sys.argv[1]
 with av.open(src) as media:
     stream=media.streams.audio[0]
-    origin=float(next(media.decode(stream)).time)
+    import numpy as np
+    res=av.AudioResampler(format="fltp",layout="mono",rate=16000)
+    parts=[]
+    for f in media.decode(stream):
+        parts.extend(res.resample(f))
+    parts.extend(res.resample(None))
+    origin=float(parts[0].time)
+    samples=np.zeros(round((float(parts[-1].time)-origin)*16000)+parts[-1].samples,dtype=np.float32)
+    for part in parts:
+        pos=round((float(part.time)-origin)*16000)
+        samples[pos:pos+part.samples]=part.to_ndarray().ravel()
 model=WhisperModel("base.en",device="cpu",compute_type="int8",cpu_threads=3)
-segments,_=model.transcribe(src,language="en",word_timestamps=True,beam_size=4,condition_on_previous_text=False)
+segments,_=model.transcribe(samples,language="en",word_timestamps=True,beam_size=4,condition_on_previous_text=False)
 words=[dict(text=w.word.strip(),start=round(origin+w.start,3),end=round(origin+w.end,3),
             confidence=round(w.probability,3)) for s in segments for w in (s.words or [])]
 if not words: raise ValueError("No speech timing returned")
