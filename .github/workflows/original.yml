@@ -1,0 +1,32 @@
+name: Study original references
+on:
+  push:
+    paths: ['analysis/original.py','references/*.mp4','.github/workflows/original.yml']
+permissions:
+  contents: read
+jobs:
+  sources:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        source: [carriage, gallery, fastener, money]
+    env:
+      OMP_THREAD_LIMIT: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with: {persist-credentials: false}
+      - run: |
+          python -m pip install --only-binary=:all: av==16.0.1 numpy==2.2.6 opencv-python-headless==4.12.0.88
+          if ! test -f /usr/share/tesseract-ocr/5/tessdata/eng.traineddata; then
+            sudo apt-get install -y tesseract-ocr-eng libtesseract5
+          fi
+      - run: python analysis/original.py references/${{ matrix.source }}.mp4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: study-${{ matrix.source }}
+          path: measurements/
+          retention-days: 14
+          if-no-files-found: error

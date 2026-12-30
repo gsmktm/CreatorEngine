@@ -1,0 +1,23 @@
+# Study a source and transfer a technique
+
+Use the per-source JSON to inspect measured action. Pictures, text and sound share the original presentation clock. Keep the four creative studies independent. Choose a technique at shot level or promote a reviewed choice to the project.
+
+| Source | Visual evidence | Reusable staging decision |
+|---|---|---|
+| Carriage, 34.5 s | The garland hangs between points on the green body. In the moving comparison its centre continues to travel. The lime caption stays legible over the harness. | Animate the body first, constrain the garland endpoints to it, then animate the interior points with lag. Put explanatory type in screen space. Inspect the stop and rebound with the camera locked. |
+| Gallery, 16.6 s | White sans lettering sits on opposite sides inside the illuminated frame. The first word remains while the second becomes readable. | Stage each stressed idea at a distinct location on the artwork. Preserve dwell across the next entrance. Test contrast where the gallery light is brightest. |
+| Fastener, 29 s | Three strips and a dark nameplate have distinct type sizes and edges. Their projected size falls together as the view opens up for the boot. | Compose paper, type and shadow as one object. Reframe the group to reveal the next object. A subtitle overlay cannot reproduce the same spatial relationship. |
+| Money, 13 s | The upper fingers move closer to the question mark and the receiving palm lifts. The symbol gains definition between them. | Anchor the substitution between two independently posed hands. Preserve the gap through the emphasis. Decide explicitly when contact serves the story. |
+
+## Reproduce the analysis
+
+The workflow installs PyAV, OpenCV, NumPy and the English Tesseract engine. Each cloud job reads one original MP4 in references/. For another source use the same program with its file path. Extend the matrix for a new set. Keep results under the source's name. English OCR data and thresholds are explicit choices for these examples.
+
+Each artifact contains frames.jsonl, type-runs.json and summary.json. Frame rows include original PTS, time base, seconds, movement estimates, OCR words and bounding boxes at decoded resolution, audio RMS and spectral change. Transient candidates use 5 ms bins in mono audio at 24 kHz. Texture tracking uses 360-pixel-wide frames and gives coordinates in that space. OCR uses native grayscale frames, including uncertain scenes. A minimum word confidence of 45 and four consecutive matches admit stable type runs. A dropout splits the run. Stylized, small or obscured text often needs visual inspection. The end of a run is exclusive. Font identity, exact kerning, a speaker's intention and the source of a mixed sound require separate evidence.
+
+## Apply a choice in a different project
+
+1. Specify the spoken idea, visible action, emotional emphasis and intended viewer attention. Cite the source time interval and the property to carry over.
+2. Allocate separate tracks for subject poses, contacts, props, camera, lights, type and sound. Specify coordinate space, parent and timing relation. For a handoff identify who supports the weight before and after release. For a paper reveal specify masking, baseline, shadow and readable duration.
+3. Align the reference and proposed action by event anchors. Compare shape of the movement curve, delay until secondary movement settles, maximum contact error, text position relative to its parent, dwell, and audible transient relative to the visible event. Choose tolerances appropriate to the shot.
+4. Review the actual exported action at normal speed, muted and with camera motion removed. Save corrections at the requested scope. Keep this evidence attached to the decision when a new agent takes over.
