@@ -14,6 +14,13 @@ with tempfile.TemporaryDirectory() as tmp:
     rig=build("media")
     atlas=Image.open("media/hand-atlas.png")
     assert len(points(rig["parts"],0))==16
+    from math import cos,sin,dist
+    chain=[dict(id="a",anchor=[0,0],angle=0),dict(id="b",parent="a",anchor=[10,0],angle=0)]
+    contact=dict(first="a",second="b",tip=[10,0],x=[[1,10],[3,14]],y=8,**{"in":1,"out":4})
+    for frame in (1,2,3):
+        x,y,angle=points(chain,frame,[contact])["b"]
+        assert dist((x+10*cos(angle),y+10*sin(angle)),(8+frame*2,8))<1e-6
+    assert points(chain,4,[contact])==points(chain,4)
     first=points(rig["parts"],0)
     last=points(rig["parts"],22)
     for name in ("thumb","index","middle","ring","little"):

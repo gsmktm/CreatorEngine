@@ -13,3 +13,7 @@ Example controls for a sign lit after its entrance:
 ```json
 {"ambient":0.6,"lights":[{"x":[[0,24],[18,130]],"y":45,"radius":70,"strength":0.8,"color":"#ffe5c0"}],"type":[{"in":9,"out":46,"text":"Platform four","font":"sign.ttf","size":24,"baseline":[18,54],"color":"#ffffff","tracking":1,"reveal_frames":7}]}
 ```
+
+### Holding and releasing a prop
+
+A rig may include contacts, such as `[{"first":"index1","second":"index2","tip":[15,0],"x":66,"y":100,"in":12,"out":23,"bend":1}]`. Choose reachable coordinates in the rig canvas. x and y accept animated keys. During this interval the two adjacent bones solve for the tip position. The elbow branch is selected with bend equal to 1 or -1. Multiple independent fingers can constrain different points of the same prop. The solver raises an error for unreachable targets. Set the free pose at release to match the final constrained pose for continuity. Every part also accepts in and out for timed visibility, including prop pieces. Use real grip landmarks and inspect fingers on both sides of the prop.

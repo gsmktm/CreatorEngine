@@ -1,6 +1,6 @@
 """Animate a layer in its own pixel coordinates before projecting it through the camera."""
 from functools import lru_cache
-from math import cos, sin, radians, isfinite
+from math import cos, sin, radians, atan2, hypot, acos
 from pathlib import Path
 import hashlib
 import numpy as np
@@ -16,8 +16,11 @@ def track(keys,frame):
             return x+(y-x)*t
     return keys[-1][1]
 
-def points(parts,frame):
+def points(parts,frame,contacts=()):
     joints={}
+    overrides={}
+    active={c["first"]:c for c in contacts if c["in"]<=frame<c["out"]}
+    by_id={p["id"]:p for p in parts}
     for piece in parts:
         name=piece["id"]
         if name in joints: raise ValueError("Duplicate joint")
@@ -25,13 +28,30 @@ def points(parts,frame):
         dx,dy=piece["anchor"]
         x=px+cos(rotation)*dx-sin(rotation)*dy
         y=py+sin(rotation)*dx+cos(rotation)*dy
-        joints[name]=(x,y,rotation+radians(track(piece["angle"],frame)))
+        angle=overrides.get(name,radians(track(piece["angle"],frame)))
+        if name in active:
+            cue=active[name]
+            child=by_id[cue["second"]]
+            if child["parent"]!=name: raise ValueError("Contact requires adjacent joints")
+            dx,dy=child["anchor"]
+            ex,ey=cue["tip"]
+            a,b=hypot(dx,dy),hypot(ex,ey)
+            tx,ty=track(cue["x"],frame)-x,track(cue["y"],frame)-y
+            distance=hypot(tx,ty)
+            if min(a,b,distance)<=0 or distance>a+b+1e-7 or distance<abs(a-b)-1e-7:
+                raise ValueError("Contact target outside the chain's reach")
+            bend=acos(max(-1,min(1,(distance**2-a*a-b*b)/(2*a*b))))*cue.get("bend",1)
+            heading=atan2(ty,tx)-atan2(b*sin(bend),a+b*cos(bend))
+            angle=heading-atan2(dy,dx)-rotation
+            overrides[child["id"]]=heading+bend-atan2(ey,ex)-(rotation+angle)
+        joints[name]=(x,y,rotation+angle)
     return joints
 
 def rig(atlas,spec,frame):
     result=Image.new("RGBA",tuple(spec["canvas"]))
-    joints=points(spec["parts"],frame)
+    joints=points(spec["parts"],frame,spec.get("contacts",[]))
     for part in spec["parts"]:
+        if not part.get("in",0)<=frame<part.get("out",float("inf")): continue
         x,y,a=joints[part["id"]]
         sprite=atlas.crop(tuple(part["crop"]))
         ox,oy=part["pivot"]
