@@ -1,0 +1,13 @@
+name: Shared renderer integration
+on:
+  push:
+    paths: ['.github/workflows/shared-render.yml','.github/workflows/shared-check.yml']
+permissions:
+  contents: read
+jobs:
+  stills:
+    uses: ./.github/workflows/shared-render.yml
+    with:
+      engine_revision: ${{ github.sha }}
+      job_file: projects/demo.json
+      mode: stills

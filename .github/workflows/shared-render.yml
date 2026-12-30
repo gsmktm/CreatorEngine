@@ -1,0 +1,56 @@
+name: Shared CreatorEngine renderer
+on:
+  workflow_call:
+    inputs:
+      engine_revision:
+        type: string
+        required: true
+      job_file:
+        type: string
+        required: true
+      mode:
+        type: string
+        default: stills
+      approval:
+        type: string
+        default: ''
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with: {path: project, persist-credentials: false}
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: gsmktm/CreatorEngine
+          ref: ${{ inputs.engine_revision }}
+          path: engine
+          persist-credentials: false
+      - name: Install renderer dependencies
+        run: |
+          python -m pip install -q numpy==2.2.6 Pillow==11.3.0 imageio-ffmpeg==0.6.0
+          npm install --prefix "$RUNNER_TEMP/tools" --ignore-scripts --no-audit --no-fund @ffprobe-installer/linux-x64@5.2.0
+          ln -s "$(python -c 'import imageio_ffmpeg as f; print(f.get_ffmpeg_exe())')" "$RUNNER_TEMP/tools/ffmpeg"
+          install -m755 "$RUNNER_TEMP/tools/node_modules/@ffprobe-installer/linux-x64/ffprobe" "$RUNNER_TEMP/tools/ffprobe"
+          echo "$RUNNER_TEMP/tools" >> "$GITHUB_PATH"
+          if [ ! -f /usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf ]; then
+            sudo timeout 60s apt-get -o Acquire::Retries=1 install -y fonts-dejavu-core
+          fi
+      - name: Render the caller's project
+        working-directory: project
+        env:
+          JOB: ${{ inputs.job_file }}
+          MODE: ${{ inputs.mode }}
+          APPROVAL: ${{ inputs.approval }}
+        run: python ../engine/studio.py "$JOB" "$MODE" --approved "$APPROVAL" --out "$RUNNER_TEMP/delivery"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: creator-review
+          path: |
+            ${{ runner.temp }}/delivery/**/*.jpg
+            ${{ runner.temp }}/delivery/**/plan.json
+            ${{ runner.temp }}/delivery/**/preview-*.mp4
+            ${{ runner.temp }}/delivery/**/final.mp4
+          if-no-files-found: error
