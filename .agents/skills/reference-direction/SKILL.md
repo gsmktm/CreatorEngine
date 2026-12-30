@@ -13,3 +13,7 @@ Read REFERENCE-CONTROLS.md for the four-source capability map, parameter example
 6. Compare the rendered stills at anticipation, contact, reversal, release and settle. Measure positions in the same coordinate system. Check label contrast, light falloff, hold duration and first audible sample. Record misses and the scope of each approved choice. Produce a video when the creator requests it.
 
 For an unfamiliar niche, write the intended viewer-visible event, then select the smallest combination of appropriate controls from REFERENCE-CONTROLS.md. Set the parent surface for type and masks. Keep text that should stay readable outside a blurred plane. For a hanging object mark both attachments, impulse time, displacement peak and settle. Store inferred settings with the shot and test still samples through the shared renderer before proposing a full production.
+
+## Flying horse study
+
+Read equine/README.md for the phase rig, anchors and readiness checks. Use the source comparison at 30–41 s to distinguish carriage travel, limb cycle, secondary motion and shot transition. Keep all inferred joint keys experimental until inspected.
