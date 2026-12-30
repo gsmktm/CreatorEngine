@@ -1,3 +1,5 @@
+[Reference control map and recipes](REFERENCE-CONTROLS.md) covers anchored strands, planar perspective, focus, directional streak, local reveals and fixed panel windows. These capabilities have no automatic style defaults.
+
 Start new reference-directed jobs with the [agent skill](.agents/skills/reference-direction/SKILL.md). The channel starter pins the shared workflow with planar rigs, fingertip targets, light and type cues, and sample offsets for audio editing.
 
 Channel projects can now call the [shared visual renderer](TRANSFER.md). Four measured layer movement curves are available. Both rejected films remain archived.

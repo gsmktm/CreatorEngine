@@ -37,3 +37,5 @@ The second example assumes a 120 × 80 layer. Corners list top left, top right, 
 ## Agent commissioning a new niche
 
 Choose a passage that solves the new script's specific problem. A cooking demonstration might borrow the two-hand separation and label dwell. A sports graphic might use the follow-through on a net and preserve the score text through a fast pan. Specify your own dimensions, assets, timing and palette. Record which parameters came from the source and which are inferred. Compare entrance, maximum displacement, release, text hold and settle. For unclear features, save the uncertainty. New anatomy, simulations, surface curvature or effects outside these controls require a dedicated adapter and a relevant fixture.
+
+For a fixed comparison panel use screen_window on the layer itself. The normalized bounds [0,0.5,1,1] clip it to the lower half after camera projection. Use the same bounds for each moving layer in that panel. Give sharp captions a separate layer. The window field inside controls travels with the artwork and is appropriate for an attached reveal.
