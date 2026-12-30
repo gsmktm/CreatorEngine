@@ -1,6 +1,8 @@
 # Launch a reference study
 
-On dev/reference-lab commit each source as references/NAME.mp4 and list its stem in [launch/request.json](launch/request.json). The agent handles this setup. A change to the request launches [Study and plan](.github/workflows/direction.yml). Change an optional request_id to repeat. For a separate channel use [the pinned caller](examples/channel-study.yml).
+[Open the four saved studies](launch/ready/README.md) for immediate inspection. To run an existing study again, use [the archive request](launch/archived.json) as launch/request.json. Archive mode resolves names in the engine's own stored studies only. For new sources use mode "fresh" or omit mode. The workflow validates the request, assigns one matrix job per source (up to eight concurrently), then assembles measurements and review files. Set require_speech true to block on missing words during fresh analysis. Otherwise an unavailable transcript is flagged. Never use another source's transcript.
+
+On launch/v1 or dev/reference-lab commit each source as references/NAME.mp4 and list its stem in [launch/request.json](launch/request.json). The agent handles this setup. A change to the request launches [Study and plan](.github/workflows/direction.yml). Change an optional request_id to repeat. For a separate channel use [the pinned caller](examples/channel-study.yml).
 
 1. Start with study_only true. Set speech false when transcription is unnecessary. Recognition currently targets English.
 2. Match the workflow run to the commit. If runner_id is null and no steps have started, check the GitHub job page for scheduling or account notices. Keep the existing request. If a step fails, inspect its first error.

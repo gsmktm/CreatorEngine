@@ -12,3 +12,16 @@ jobs:
         with: {persist-credentials: false}
       - run: node direction/run.mjs direction/example.json studies/native review
       - run: node -e 'const p=require("./review/direction.json");require("node:assert")(p.frames===150 && p.shots[1].cues[0].start===108 && p.shots[0].cues[0].sample_offset===240)'
+      - run: node direction/run.mjs launch/archived.json studies/native audit
+      - run: |
+          node --input-type=module <<'JS'
+          import {readFileSync} from 'node:fs'
+          import assert from 'node:assert/strict'
+          for(const name of ['money','carriage','gallery','fastener']){
+            const get=dir=>JSON.parse(readFileSync(dir+'/'+name+'.review.json'))
+            const a=get('audit'),b=get('launch/ready')
+            assert.equal(a.frames,b.frames)
+            assert.deepEqual(a.matches,b.matches)
+            assert.equal(a.windows.reduce((n,w)=>n+w.last-w.first+1,0),a.frames)
+          }
+          JS

@@ -1,7 +1,7 @@
 name: Study and plan
 on:
   push:
-    branches: [dev/reference-lab]
+    branches: [dev/reference-lab, launch/v1]
     paths: ['launch/request.json']
   workflow_call:
     inputs:
@@ -9,11 +9,48 @@ on:
       brief: {type: string, required: true}
 permissions:
   contents: read
+env:
+  BRIEF: ${{ inputs.brief || 'launch/request.json' }}
 jobs:
-  study:
+  intake:
+    runs-on: ubuntu-24.04
+    outputs:
+      archive: ${{ steps.route.outputs.archive }}
+      names: ${{ steps.route.outputs.names }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          path: channel
+          persist-credentials: false
+          sparse-checkout: |
+            /*
+            !/references/
+            !/studies/
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: gsmktm/CreatorEngine
+          ref: ${{ inputs.revision || github.sha }}
+          path: engine
+          sparse-checkout: |
+            analysis
+            direction
+            studies/native
+          persist-credentials: false
+      - id: route
+        run: node engine/direction/intake.mjs channel "$BRIEF"
+  measure:
+    needs: intake
+    if: needs.intake.outputs.archive == 'false'
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        source: ${{ fromJSON(needs.intake.outputs.names) }}
     runs-on: ubuntu-24.04
     env:
       OMP_THREAD_LIMIT: '1'
+      SOURCE: ${{ matrix.source }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with: {path: channel, persist-credentials: false}
@@ -22,16 +59,61 @@ jobs:
           repository: gsmktm/CreatorEngine
           ref: ${{ inputs.revision || github.sha }}
           path: engine
+          sparse-checkout: |
+            analysis
+            direction
           persist-credentials: false
       - run: |
-          python -m pip install -r engine/direction/requirements.txt
-          python -m pip check
+          python3 -m venv .study
+          .study/bin/pip install -r engine/direction/requirements.txt
+          .study/bin/pip check
+          sudo apt-get update -qq
           sudo apt-get install -y tesseract-ocr-eng libtesseract5
+          .study/bin/python engine/direction/study.py "channel/$BRIEF" channel/references reports "$SOURCE"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: measurement-${{ matrix.source }}
+          path: reports/
+          if-no-files-found: error
+          retention-days: 3
+  assemble:
+    needs: [intake, measure]
+    if: >-
+      always() && !cancelled() && needs.intake.result == 'success' &&
+      (needs.intake.outputs.archive == 'true' || needs.measure.result == 'success')
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          path: channel
+          persist-credentials: false
+          sparse-checkout: |
+            /*
+            !/references/
+            !/studies/
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: gsmktm/CreatorEngine
+          ref: ${{ inputs.revision || github.sha }}
+          path: engine
+          sparse-checkout: |
+            analysis
+            direction
+            studies/native
+          persist-credentials: false
+      - if: needs.intake.outputs.archive == 'false'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          pattern: measurement-*
+          merge-multiple: true
+          path: reports
       - env:
-          BRIEF: ${{ inputs.brief || 'launch/request.json' }}
+          ARCHIVE: ${{ needs.intake.outputs.archive }}
         run: |
-          python engine/direction/study.py "channel/$BRIEF" channel/references reports
-          node engine/direction/run.mjs "channel/$BRIEF" reports reports
+          root=reports
+          if [ "$ARCHIVE" = true ]; then root=engine/studies/native; fi
+          node engine/direction/run.mjs "channel/$BRIEF" "$root" reports
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: direction

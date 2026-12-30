@@ -1,5 +1,7 @@
 # Working with CreatorEngine
 
+[Open the four timing reports and worked transfer](launch/ready/README.md) · [Launch on this branch](LAUNCH.md)
+
 Begin each project with [the direction workflow](direction/README.md) and the current reference selection. The four studies are optional evidence. Keep channel decisions scoped to that project.
 
 Start with [AGENT-RUNBOOK.md](AGENT-RUNBOOK.md) for agent responsibilities, GitHub jobs, release pins and recovery.

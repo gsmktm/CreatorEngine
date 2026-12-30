@@ -1,3 +1,4 @@
+import {review} from './review.mjs'
 import {readFileSync,writeFileSync,mkdirSync,existsSync} from 'node:fs'
 import {join} from 'node:path'
 import {gunzipSync} from 'node:zlib'
@@ -34,5 +35,8 @@ for (const shot of plan.shots??[]) {
   }
 }
 mkdirSync(output,{recursive:true})
+for(const [name,study] of sources) {
+  writeFileSync(join(output,name+".review.json"),JSON.stringify(review(name,study),null,2))
+}
 writeFileSync(join(output,"direction.json"),JSON.stringify(plan,null,2))
 if (!brief.study_only) console.log(plan.project,plan.frames,"frames",plan.shots.map(s=>[s.id,s.selected.map(c=>c.measured.frames)]))

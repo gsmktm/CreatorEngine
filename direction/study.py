@@ -13,6 +13,7 @@ brief=json.loads(Path(sys.argv[1]).read_text())
 root=Path(sys.argv[2]).resolve()
 output=Path(sys.argv[3]).resolve()
 for name in sorted(set(brief.get("sources",[])) | {c["source"] for c in brief.get("choices",[])}):
+    if len(sys.argv)>4 and name!=sys.argv[4]: continue
     if not re.fullmatch(r"[a-zA-Z0-9_-]+",name): raise ValueError(name)
     source=(root/(name+".mp4")).resolve(strict=True)
     if not source.is_relative_to(root): raise ValueError(name)
@@ -25,6 +26,12 @@ for name in sorted(set(brief.get("sources",[])) | {c["source"] for c in brief.ge
         with av.open(str(source)) as media:
             has_audio=bool(media.streams.audio)
         if brief.get("speech",True) and has_audio:
-            subprocess.run([sys.executable,str(speech),str(source)],check=True)
+            try:
+                subprocess.run([sys.executable,str(speech),str(source)],check=True,timeout=900)
+            except (subprocess.CalledProcessError,subprocess.TimeoutExpired):
+                if brief.get("require_speech"): raise
+                print("::warning::No transcript for "+name)
+        if brief.get("require_speech") and not (folder.joinpath("speech.json").exists() and json.loads(folder.joinpath("speech.json").read_text())):
+            raise ValueError("Speech required for "+name)
         with source.open("rb") as stream:
             Path("measurements/source.sha256").write_text(hashlib.file_digest(stream,"sha256").hexdigest())

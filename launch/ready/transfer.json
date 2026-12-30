@@ -1,0 +1,248 @@
+{
+  "project": "print-shop",
+  "fps": 30,
+  "frames": 150,
+  "assets": {
+    "paper": [
+      {
+        "shot": "offset",
+        "role": "base",
+        "motion": "fixed"
+      }
+    ],
+    "cyan": [
+      {
+        "shot": "offset",
+        "role": "printed separation",
+        "motion": "mask reveals upwards"
+      },
+      {
+        "shot": "register",
+        "role": "colour plate",
+        "motion": "slide left to centre"
+      }
+    ],
+    "black": [
+      {
+        "shot": "register",
+        "role": "registration mark",
+        "motion": "slide right to centre"
+      }
+    ]
+  },
+  "shots": [
+    {
+      "id": "offset",
+      "line": "a",
+      "frames": 66,
+      "apply": [
+        "persistent-label"
+      ],
+      "visual": "Macro view of a doubled letter on a sheet.",
+      "action": "Ink lifts from the press and exposes a cyan edge.",
+      "camera": "Locked overhead",
+      "lighting": "Soft side light across paper grain",
+      "typography": "Attach the colour name to the margin and hold through the lift.",
+      "sound": "Quiet room and a single paper peel",
+      "transition": "Match cut on the doubled edge",
+      "continuity": "Keep the cyan edge on the right.",
+      "review": "Both edges visible before the reveal ends.",
+      "parts": [
+        {
+          "asset": "paper",
+          "role": "base",
+          "motion": "fixed"
+        },
+        {
+          "asset": "cyan",
+          "role": "printed separation",
+          "motion": "mask reveals upwards"
+        }
+      ],
+      "cues": [
+        {
+          "event": "paper peel",
+          "ms": 405,
+          "start": 12,
+          "sample_offset": 240
+        }
+      ],
+      "script": "The second colour lands a hair too far to the right.",
+      "start": 0,
+      "endExclusive": 66,
+      "selected": [
+        {
+          "id": "persistent-label",
+          "source": "gallery",
+          "start": 24.4,
+          "end": 25.5,
+          "observation": "The material label stays visible as the spoken word ends.",
+          "principle": "Keep the label through the next visible action.",
+          "exclude": "Gallery setting, paintings, font, palette and narrator.",
+          "sourceHash": "d5894084cb5b616a31bff8e800c6bbcaf3be73e7",
+          "measured": {
+            "frames": 33,
+            "tracked": 33,
+            "meanLocalFraction": 0.00719552418847845,
+            "meanScale": 1.000026910650105,
+            "transients": [
+              24.47,
+              25.22,
+              25.305,
+              25.335,
+              25.36,
+              25.42,
+              25.435,
+              25.445,
+              25.465
+            ],
+            "type": [
+              {
+                "word": "\\",
+                "start": 24.333333333333332,
+                "first": 730,
+                "first_box": [
+                  221,
+                  416,
+                  42,
+                  127
+                ],
+                "last": 734,
+                "end": 24.5,
+                "last_box": [
+                  248,
+                  418,
+                  43,
+                  127
+                ]
+              },
+              {
+                "word": "—",
+                "start": 24.533333333333335,
+                "first": 736,
+                "first_box": [
+                  22,
+                  1126,
+                  50,
+                  2
+                ],
+                "last": 739,
+                "end": 24.666666666666668,
+                "last_box": [
+                  0,
+                  1126,
+                  58,
+                  3
+                ]
+              },
+              {
+                "word": "Pastel",
+                "start": 24.666666666666668,
+                "first": 740,
+                "first_box": [
+                  45,
+                  553,
+                  160,
+                  64
+                ],
+                "last": 763,
+                "end": 25.466666666666665,
+                "last_box": [
+                  4,
+                  565,
+                  161,
+                  53
+                ]
+              },
+              {
+                "word": "—",
+                "start": 24.866666666666667,
+                "first": 746,
+                "first_box": [
+                  0,
+                  1210,
+                  17,
+                  4
+                ],
+                "last": 749,
+                "end": 25,
+                "last_box": [
+                  0,
+                  1210,
+                  17,
+                  4
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "register",
+      "line": "b",
+      "frames": 84,
+      "apply": [
+        "gap"
+      ],
+      "visual": "Two registration crosses converge above the letter.",
+      "action": "Opposing crosses meet and the offset colour plate aligns.",
+      "camera": "Locked until alignment",
+      "lighting": "Same side light",
+      "typography": "Keep type fixed to paper.",
+      "sound": "One mechanical click on contact",
+      "transition": "Hold the result",
+      "continuity": "Start with the prior cyan offset.",
+      "review": "Crosses coincide on frame 42 and stay together.",
+      "parts": [
+        {
+          "asset": "cyan",
+          "role": "colour plate",
+          "motion": "slide left to centre"
+        },
+        {
+          "asset": "black",
+          "role": "registration mark",
+          "motion": "slide right to centre"
+        }
+      ],
+      "cues": [
+        {
+          "event": "contact",
+          "ms": 1400,
+          "start": 108,
+          "sample_offset": 0
+        }
+      ],
+      "script": "Line up the two crosses and the print snaps into focus.",
+      "start": 66,
+      "endExclusive": 150,
+      "selected": [
+        {
+          "id": "gap",
+          "source": "money",
+          "start": 13,
+          "end": 13.77,
+          "observation": "Opposing hands narrow a gap around a mark.",
+          "principle": "Make alignment readable by closing the distance from two sides.",
+          "exclude": "Hands, coins, question mark and historical setting.",
+          "sourceHash": "5d94ed1090355f6b5c07e693d4340ccd6ef71da9",
+          "measured": {
+            "frames": 24,
+            "tracked": 17,
+            "meanLocalFraction": 0.06768349746855265,
+            "meanScale": 0.9994429843122561,
+            "transients": [
+              13.005,
+              13.18,
+              13.415,
+              13.665
+            ],
+            "type": []
+          }
+        }
+      ]
+    }
+  ],
+  "hash_format": "Git source MP4 blob SHA-1 for this archived example"
+}

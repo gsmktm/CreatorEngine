@@ -1,0 +1,657 @@
+{
+  "source": "money",
+  "frames": 785,
+  "duration": 26.1667,
+  "window_kind": "one second bins",
+  "transcript": "unavailable",
+  "matches": [],
+  "windows": [
+    {
+      "start": 0,
+      "end": 1,
+      "first": 0,
+      "last": 29,
+      "pairs": 14,
+      "median_local": 0.124,
+      "scale": null,
+      "peak_db": -6.29,
+      "rise_frame": 1,
+      "onsets": [
+        0.005,
+        0.04,
+        0.055,
+        0.09,
+        0.415,
+        0.745
+      ],
+      "speech": "",
+      "text_entries": [
+        "4",
+        "of,",
+        ">",
+        "*"
+      ]
+    },
+    {
+      "start": 1,
+      "end": 2,
+      "first": 30,
+      "last": 59,
+      "pairs": 13,
+      "median_local": 0.178,
+      "scale": null,
+      "peak_db": -10.08,
+      "rise_frame": 47,
+      "onsets": [
+        1.505,
+        1.645,
+        1.785,
+        1.795,
+        1.95
+      ],
+      "speech": "",
+      "text_entries": []
+    },
+    {
+      "start": 2,
+      "end": 3,
+      "first": 60,
+      "last": 89,
+      "pairs": 13,
+      "median_local": 0.106,
+      "scale": null,
+      "peak_db": -8.75,
+      "rise_frame": 77,
+      "onsets": [
+        2.065,
+        2.08,
+        2.455,
+        2.555,
+        2.6,
+        2.64
+      ],
+      "speech": "",
+      "text_entries": [
+        "ih"
+      ]
+    },
+    {
+      "start": 3,
+      "end": 4,
+      "first": 90,
+      "last": 119,
+      "pairs": 14,
+      "median_local": 0,
+      "scale": null,
+      "peak_db": -9.6,
+      "rise_frame": 113,
+      "onsets": [
+        3.085,
+        3.325,
+        3.51,
+        3.645,
+        3.78,
+        3.79,
+        3.81
+      ],
+      "speech": "",
+      "text_entries": [
+        "=",
+        "SSS",
+        "=",
+        "=",
+        "Sr",
+        "=",
+        "SS",
+        "Se",
+        "=",
+        "=",
+        "&",
+        "=",
+        "=",
+        "ae",
+        "ere",
+        "a=",
+        "—",
+        "a",
+        "ss",
+        "="
+      ]
+    },
+    {
+      "start": 4,
+      "end": 5,
+      "first": 120,
+      "last": 149,
+      "pairs": 21,
+      "median_local": 0,
+      "scale": null,
+      "peak_db": -9.6,
+      "rise_frame": 134,
+      "onsets": [
+        4.4,
+        4.46,
+        4.505,
+        4.795
+      ],
+      "speech": "",
+      "text_entries": [
+        ")",
+        "bem",
+        "=",
+        "="
+      ]
+    },
+    {
+      "start": 5,
+      "end": 6,
+      "first": 150,
+      "last": 179,
+      "pairs": 13,
+      "median_local": 0,
+      "scale": null,
+      "peak_db": -11.39,
+      "rise_frame": 161,
+      "onsets": [
+        5.115,
+        5.195,
+        5.22,
+        5.335,
+        5.345,
+        5.495,
+        5.625,
+        5.64,
+        5.655,
+        5.88,
+        5.89,
+        5.9,
+        5.91
+      ],
+      "speech": "",
+      "text_entries": [
+        "fy",
+        "eae",
+        ";"
+      ]
+    },
+    {
+      "start": 6,
+      "end": 7,
+      "first": 180,
+      "last": 209,
+      "pairs": 11,
+      "median_local": 0,
+      "scale": null,
+      "peak_db": -8.84,
+      "rise_frame": 205,
+      "onsets": [
+        6.37,
+        6.6,
+        6.94
+      ],
+      "speech": "",
+      "text_entries": []
+    },
+    {
+      "start": 7,
+      "end": 8,
+      "first": 210,
+      "last": 239,
+      "pairs": 16,
+      "median_local": 0.05,
+      "scale": null,
+      "peak_db": -7.49,
+      "rise_frame": 214,
+      "onsets": [
+        7.065,
+        7.16,
+        7.285,
+        7.565
+      ],
+      "speech": "",
+      "text_entries": []
+    },
+    {
+      "start": 8,
+      "end": 9,
+      "first": 240,
+      "last": 269,
+      "pairs": 14,
+      "median_local": 0.011,
+      "scale": null,
+      "peak_db": -12.21,
+      "rise_frame": 268,
+      "onsets": [
+        8.085,
+        8.175,
+        8.36,
+        8.385,
+        8.645,
+        8.935,
+        8.96,
+        8.975
+      ],
+      "speech": "",
+      "text_entries": []
+    },
+    {
+      "start": 9,
+      "end": 10,
+      "first": 270,
+      "last": 299,
+      "pairs": 7,
+      "median_local": 0,
+      "scale": null,
+      "peak_db": -11.65,
+      "rise_frame": 293,
+      "onsets": [
+        9.14,
+        9.16,
+        9.24,
+        9.45,
+        9.755,
+        9.795
+      ],
+      "speech": "",
+      "text_entries": [
+        "ry",
+        "aleva",
+        "LIT)",
+        "CU",
+        "OU"
+      ]
+    },
+    {
+      "start": 10,
+      "end": 11,
+      "first": 300,
+      "last": 329,
+      "pairs": 15,
+      "median_local": 0,
+      "scale": null,
+      "peak_db": -8.49,
+      "rise_frame": 328,
+      "onsets": [
+        10.425,
+        10.5,
+        10.93,
+        10.955
+      ],
+      "speech": "",
+      "text_entries": [
+        "impossible",
+        "GENERAL",
+        "OTORE"
+      ]
+    },
+    {
+      "start": 11,
+      "end": 12,
+      "first": 330,
+      "last": 359,
+      "pairs": 15,
+      "median_local": 0.002,
+      "scale": null,
+      "peak_db": -8.89,
+      "rise_frame": 345,
+      "onsets": [
+        11.205,
+        11.24,
+        11.365,
+        11.63,
+        11.645,
+        11.935
+      ],
+      "speech": "",
+      "text_entries": [
+        "HECA",
+        "THE",
+        "HOW",
+        "YOU",
+        "PAY",
+        "COULD",
+        "S",
+        "\\",
+        "THE",
+        "4",
+        "ay"
+      ]
+    },
+    {
+      "start": 12,
+      "end": 13,
+      "first": 360,
+      "last": 389,
+      "pairs": 14,
+      "median_local": 0,
+      "scale": null,
+      "peak_db": -7.76,
+      "rise_frame": 367,
+      "onsets": [
+        12.37,
+        12.665,
+        12.825
+      ],
+      "speech": "",
+      "text_entries": []
+    },
+    {
+      "start": 13,
+      "end": 14,
+      "first": 390,
+      "last": 419,
+      "pairs": 18,
+      "median_local": 0,
+      "scale": null,
+      "peak_db": -10.04,
+      "rise_frame": 392,
+      "onsets": [
+        13.005,
+        13.18,
+        13.415,
+        13.665,
+        13.825
+      ],
+      "speech": "",
+      "text_entries": []
+    },
+    {
+      "start": 14,
+      "end": 15,
+      "first": 420,
+      "last": 449,
+      "pairs": 10,
+      "median_local": 0,
+      "scale": null,
+      "peak_db": -8.41,
+      "rise_frame": 445,
+      "onsets": [
+        14.14,
+        14.15,
+        14.49,
+        14.505,
+        14.52,
+        14.535,
+        14.73,
+        14.75,
+        14.825,
+        14.92
+      ],
+      "speech": "",
+      "text_entries": [
+        "9,",
+        "THY",
+        "OLOW",
+        "L'"
+      ]
+    },
+    {
+      "start": 15,
+      "end": 16,
+      "first": 450,
+      "last": 479,
+      "pairs": 10,
+      "median_local": 0.053,
+      "scale": null,
+      "peak_db": -9.85,
+      "rise_frame": 450,
+      "onsets": [
+        15.38,
+        15.45,
+        15.585,
+        15.725,
+        15.745
+      ],
+      "speech": "",
+      "text_entries": [
+        "&",
+        "=",
+        "="
+      ]
+    },
+    {
+      "start": 16,
+      "end": 17,
+      "first": 480,
+      "last": 509,
+      "pairs": 12,
+      "median_local": 0,
+      "scale": null,
+      "peak_db": -7.24,
+      "rise_frame": 494,
+      "onsets": [
+        16.15,
+        16.24,
+        16.27,
+        16.32,
+        16.39,
+        16.605,
+        16.65
+      ],
+      "speech": "",
+      "text_entries": []
+    },
+    {
+      "start": 17,
+      "end": 18,
+      "first": 510,
+      "last": 539,
+      "pairs": 21,
+      "median_local": 0,
+      "scale": null,
+      "peak_db": -9.85,
+      "rise_frame": 533,
+      "onsets": [
+        17.225,
+        17.295,
+        17.65,
+        17.66,
+        17.685,
+        17.775
+      ],
+      "speech": "",
+      "text_entries": [
+        "Be",
+        "®",
+        "A"
+      ]
+    },
+    {
+      "start": 18,
+      "end": 19,
+      "first": 540,
+      "last": 569,
+      "pairs": 16,
+      "median_local": 0,
+      "scale": null,
+      "peak_db": -7.09,
+      "rise_frame": 542,
+      "onsets": [
+        18.265,
+        18.805
+      ],
+      "speech": "",
+      "text_entries": [
+        "ge"
+      ]
+    },
+    {
+      "start": 19,
+      "end": 20,
+      "first": 570,
+      "last": 599,
+      "pairs": 9,
+      "median_local": 0,
+      "scale": null,
+      "peak_db": -8.92,
+      "rise_frame": 590,
+      "onsets": [
+        19.4,
+        19.41,
+        19.42,
+        19.43,
+        19.445,
+        19.64,
+        19.655
+      ],
+      "speech": "",
+      "text_entries": []
+    },
+    {
+      "start": 20,
+      "end": 21,
+      "first": 600,
+      "last": 629,
+      "pairs": 17,
+      "median_local": 0,
+      "scale": null,
+      "peak_db": -7.99,
+      "rise_frame": 613,
+      "onsets": [
+        20.27,
+        20.59,
+        20.915
+      ],
+      "speech": "",
+      "text_entries": []
+    },
+    {
+      "start": 21,
+      "end": 22,
+      "first": 630,
+      "last": 659,
+      "pairs": 15,
+      "median_local": 0,
+      "scale": null,
+      "peak_db": -6.04,
+      "rise_frame": 646,
+      "onsets": [
+        21.335,
+        21.405,
+        21.675,
+        21.8
+      ],
+      "speech": "",
+      "text_entries": []
+    },
+    {
+      "start": 22,
+      "end": 23,
+      "first": 660,
+      "last": 689,
+      "pairs": 13,
+      "median_local": 0,
+      "scale": null,
+      "peak_db": -9.43,
+      "rise_frame": 689,
+      "onsets": [
+        22.29,
+        22.35,
+        22.85,
+        22.955,
+        22.97,
+        22.995
+      ],
+      "speech": "",
+      "text_entries": [
+        "4",
+        "Editors"
+      ]
+    },
+    {
+      "start": 23,
+      "end": 24,
+      "first": 690,
+      "last": 719,
+      "pairs": 13,
+      "median_local": 0.206,
+      "scale": null,
+      "peak_db": -6.95,
+      "rise_frame": 711,
+      "onsets": [
+        23.01,
+        23.275,
+        23.305,
+        23.67,
+        23.695,
+        23.71,
+        23.815,
+        23.965
+      ],
+      "speech": "",
+      "text_entries": []
+    },
+    {
+      "start": 24,
+      "end": 25,
+      "first": 720,
+      "last": 749,
+      "pairs": 13,
+      "median_local": 0.176,
+      "scale": null,
+      "peak_db": -9.18,
+      "rise_frame": 731,
+      "onsets": [
+        24.11,
+        24.385,
+        24.415,
+        24.425,
+        24.64,
+        24.91,
+        24.92,
+        24.935,
+        24.965
+      ],
+      "speech": "",
+      "text_entries": [
+        "\\",
+        "\\"
+      ]
+    },
+    {
+      "start": 25,
+      "end": 26,
+      "first": 750,
+      "last": 779,
+      "pairs": 19,
+      "median_local": 0.054,
+      "scale": null,
+      "peak_db": -9.54,
+      "rise_frame": 766,
+      "onsets": [
+        25.145,
+        25.425,
+        25.495,
+        25.515,
+        25.535,
+        25.57,
+        25.725,
+        25.795,
+        25.81
+      ],
+      "speech": "",
+      "text_entries": [
+        "=",
+        "=",
+        "=",
+        "—",
+        "7",
+        "4"
+      ]
+    },
+    {
+      "start": 26,
+      "end": 26.1667,
+      "first": 780,
+      "last": 784,
+      "pairs": 2,
+      "median_local": 0.08,
+      "scale": null,
+      "peak_db": -19.1,
+      "rise_frame": 781,
+      "onsets": [],
+      "speech": "",
+      "text_entries": []
+    }
+  ]
+}

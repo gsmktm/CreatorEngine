@@ -1,0 +1,3705 @@
+{
+  "source": "carriage",
+  "frames": 1524,
+  "duration": 50.8,
+  "window_kind": "one second bins",
+  "transcript": "machine",
+  "matches": [
+    {
+      "text": "Your",
+      "spoken": 0,
+      "confidence": 0.638,
+      "visible": 0,
+      "first": 0,
+      "last": 6,
+      "entry_ms": 0,
+      "hold_after_speech_ms": 33,
+      "boxes": [
+        [
+          217,
+          825,
+          72,
+          28
+        ],
+        [
+          217,
+          804,
+          72,
+          49
+        ]
+      ],
+      "nearby_rise_ms": 70
+    },
+    {
+      "text": "animations",
+      "spoken": 0.46,
+      "confidence": 0.947,
+      "visible": 0.5,
+      "first": 15,
+      "last": 18,
+      "entry_ms": 40,
+      "hold_after_speech_ms": -267,
+      "boxes": [
+        [
+          333,
+          825,
+          171,
+          28
+        ],
+        [
+          333,
+          825,
+          171,
+          28
+        ]
+      ],
+      "nearby_rise_ms": -85
+    },
+    {
+      "text": "look",
+      "spoken": 0.9,
+      "confidence": 0.889,
+      "visible": 1.033,
+      "first": 31,
+      "last": 49,
+      "entry_ms": 133,
+      "hold_after_speech_ms": 427,
+      "boxes": [
+        [
+          277,
+          825,
+          65,
+          28
+        ],
+        [
+          277,
+          825,
+          65,
+          28
+        ]
+      ],
+      "nearby_rise_ms": 137
+    },
+    {
+      "text": "cheap",
+      "spoken": 1.24,
+      "confidence": 0.926,
+      "visible": 1.033,
+      "first": 31,
+      "last": 49,
+      "entry_ms": -207,
+      "hold_after_speech_ms": 147,
+      "boxes": [
+        [
+          348,
+          825,
+          97,
+          35
+        ],
+        [
+          348,
+          825,
+          97,
+          34
+        ]
+      ],
+      "nearby_rise_ms": 137
+    },
+    {
+      "text": "because",
+      "spoken": 1.52,
+      "confidence": 0.757,
+      "visible": 1.667,
+      "first": 50,
+      "last": 66,
+      "entry_ms": 147,
+      "hold_after_speech_ms": 293,
+      "boxes": [
+        [
+          244,
+          825,
+          134,
+          28
+        ],
+        [
+          244,
+          825,
+          134,
+          28
+        ]
+      ],
+      "nearby_rise_ms": 128
+    },
+    {
+      "text": "you're",
+      "spoken": 1.94,
+      "confidence": 0.75,
+      "visible": 1.667,
+      "first": 50,
+      "last": 66,
+      "entry_ms": -273,
+      "hold_after_speech_ms": 93,
+      "boxes": [
+        [
+          384,
+          832,
+          95,
+          27
+        ],
+        [
+          384,
+          832,
+          95,
+          27
+        ]
+      ],
+      "nearby_rise_ms": 128
+    },
+    {
+      "text": "directing",
+      "spoken": 2.32,
+      "confidence": 0.98,
+      "visible": 2.233,
+      "first": 67,
+      "last": 83,
+      "entry_ms": -87,
+      "hold_after_speech_ms": 100,
+      "boxes": [
+        [
+          321,
+          825,
+          135,
+          35
+        ],
+        [
+          321,
+          824,
+          135,
+          36
+        ]
+      ],
+      "nearby_rise_ms": null
+    },
+    {
+      "text": "not",
+      "spoken": 2.14,
+      "confidence": 0.995,
+      "visible": 2.233,
+      "first": 67,
+      "last": 83,
+      "entry_ms": 93,
+      "hold_after_speech_ms": 480,
+      "boxes": [
+        [
+          265,
+          826,
+          50,
+          27
+        ],
+        [
+          265,
+          826,
+          50,
+          27
+        ]
+      ],
+      "nearby_rise_ms": null
+    },
+    {
+      "text": "Here's",
+      "spoken": 3.56,
+      "confidence": 0.962,
+      "visible": 3.533,
+      "first": 106,
+      "last": 115,
+      "entry_ms": -27,
+      "hold_after_speech_ms": 147,
+      "boxes": [
+        [
+          276,
+          825,
+          98,
+          28
+        ],
+        [
+          276,
+          821,
+          98,
+          53
+        ]
+      ],
+      "nearby_rise_ms": 7
+    },
+    {
+      "text": "how",
+      "spoken": 3.72,
+      "confidence": 0.993,
+      "visible": 3.533,
+      "first": 106,
+      "last": 115,
+      "entry_ms": -187,
+      "hold_after_speech_ms": 27,
+      "boxes": [
+        [
+          380,
+          825,
+          67,
+          28
+        ],
+        [
+          380,
+          825,
+          67,
+          28
+        ]
+      ],
+      "nearby_rise_ms": 7
+    },
+    {
+      "text": "to",
+      "spoken": 3.84,
+      "confidence": 0.992,
+      "visible": 3.867,
+      "first": 116,
+      "last": 120,
+      "entry_ms": 27,
+      "hold_after_speech_ms": 73,
+      "boxes": [
+        [
+          256,
+          826,
+          31,
+          27
+        ],
+        [
+          256,
+          826,
+          31,
+          27
+        ]
+      ],
+      "nearby_rise_ms": -52
+    },
+    {
+      "text": "make",
+      "spoken": 3.96,
+      "confidence": 0.995,
+      "visible": 3.867,
+      "first": 116,
+      "last": 120,
+      "entry_ms": -93,
+      "hold_after_speech_ms": -67,
+      "boxes": [
+        [
+          294,
+          821,
+          85,
+          53
+        ],
+        [
+          290,
+          821,
+          89,
+          56
+        ]
+      ],
+      "nearby_rise_ms": -52
+    },
+    {
+      "text": "them",
+      "spoken": 4.1,
+      "confidence": 0.997,
+      "visible": 4.2,
+      "first": 126,
+      "last": 129,
+      "entry_ms": 100,
+      "hold_after_speech_ms": 73,
+      "boxes": [
+        [
+          385,
+          825,
+          80,
+          28
+        ],
+        [
+          385,
+          825,
+          80,
+          28
+        ]
+      ],
+      "nearby_rise_ms": 0
+    },
+    {
+      "text": "in",
+      "spoken": 7.32,
+      "confidence": 0.991,
+      "visible": 7.433,
+      "first": 223,
+      "last": 250,
+      "entry_ms": 113,
+      "hold_after_speech_ms": 867,
+      "boxes": [
+        [
+          367,
+          460,
+          22,
+          24
+        ],
+        [
+          367,
+          460,
+          22,
+          24
+        ]
+      ],
+      "nearby_rise_ms": 42
+    },
+    {
+      "text": "sketch",
+      "spoken": 8.66,
+      "confidence": 0.994,
+      "visible": 8.733,
+      "first": 262,
+      "last": 318,
+      "entry_ms": 73,
+      "hold_after_speech_ms": 1773,
+      "boxes": [
+        [
+          98,
+          946,
+          84,
+          22
+        ],
+        [
+          98,
+          946,
+          84,
+          22
+        ]
+      ],
+      "nearby_rise_ms": -98
+    },
+    {
+      "text": "it",
+      "spoken": 8.44,
+      "confidence": 0.945,
+      "visible": 8.767,
+      "first": 263,
+      "last": 318,
+      "entry_ms": 327,
+      "hold_after_speech_ms": 2073,
+      "boxes": [
+        [
+          192,
+          947,
+          13,
+          21
+        ],
+        [
+          192,
+          947,
+          13,
+          21
+        ]
+      ],
+      "nearby_rise_ms": 68
+    },
+    {
+      "text": "prompts,",
+      "spoken": 11.94,
+      "confidence": 0.965,
+      "visible": 12.367,
+      "first": 371,
+      "last": 377,
+      "entry_ms": 427,
+      "hold_after_speech_ms": 400,
+      "boxes": [
+        [
+          390,
+          826,
+          137,
+          33
+        ],
+        [
+          390,
+          826,
+          137,
+          33
+        ]
+      ],
+      "nearby_rise_ms": null
+    },
+    {
+      "text": "one",
+      "spoken": 12.58,
+      "confidence": 0.925,
+      "visible": 12.533,
+      "first": 376,
+      "last": 424,
+      "entry_ms": -47,
+      "hold_after_speech_ms": 1407,
+      "boxes": [
+        [
+          57,
+          739,
+          54,
+          23
+        ],
+        [
+          57,
+          739,
+          54,
+          23
+        ]
+      ],
+      "nearby_rise_ms": 122
+    },
+    {
+      "text": "object",
+      "spoken": 12.76,
+      "confidence": 0.985,
+      "visible": 12.967,
+      "first": 389,
+      "last": 392,
+      "entry_ms": 207,
+      "hold_after_speech_ms": 0,
+      "boxes": [
+        [
+          426,
+          947,
+          74,
+          26
+        ],
+        [
+          426,
+          947,
+          74,
+          26
+        ]
+      ],
+      "nearby_rise_ms": -2
+    },
+    {
+      "text": "plain",
+      "spoken": 14.12,
+      "confidence": 0.712,
+      "visible": 14.333,
+      "first": 430,
+      "last": 433,
+      "entry_ms": 213,
+      "hold_after_speech_ms": 187,
+      "boxes": [
+        [
+          170,
+          725,
+          56,
+          66
+        ],
+        [
+          170,
+          725,
+          56,
+          66
+        ]
+      ],
+      "nearby_rise_ms": -68
+    },
+    {
+      "text": "to",
+      "spoken": 21.76,
+      "confidence": 0.997,
+      "visible": 21.5,
+      "first": 645,
+      "last": 648,
+      "entry_ms": -260,
+      "hold_after_speech_ms": -367,
+      "boxes": [
+        [
+          325,
+          827,
+          30,
+          26
+        ],
+        [
+          325,
+          827,
+          30,
+          26
+        ]
+      ],
+      "nearby_rise_ms": null
+    },
+    {
+      "text": "space.",
+      "spoken": 24.98,
+      "confidence": 0.984,
+      "visible": 24.933,
+      "first": 748,
+      "last": 756,
+      "entry_ms": -47,
+      "hold_after_speech_ms": 73,
+      "boxes": [
+        [
+          365,
+          800,
+          102,
+          63
+        ],
+        [
+          365,
+          832,
+          101,
+          27
+        ]
+      ],
+      "nearby_rise_ms": 12
+    },
+    {
+      "text": "3D",
+      "spoken": 24.62,
+      "confidence": 0.908,
+      "visible": 25.067,
+      "first": 752,
+      "last": 756,
+      "entry_ms": 447,
+      "hold_after_speech_ms": 253,
+      "boxes": [
+        [
+          312,
+          825,
+          46,
+          28
+        ],
+        [
+          312,
+          825,
+          46,
+          28
+        ]
+      ],
+      "nearby_rise_ms": -72
+    },
+    {
+      "text": "And",
+      "spoken": 25.78,
+      "confidence": 0.925,
+      "visible": 25.733,
+      "first": 772,
+      "last": 785,
+      "entry_ms": -47,
+      "hold_after_speech_ms": 320,
+      "boxes": [
+        [
+          282,
+          825,
+          64,
+          57
+        ],
+        [
+          283,
+          801,
+          63,
+          52
+        ]
+      ],
+      "nearby_rise_ms": 27
+    },
+    {
+      "text": "this",
+      "spoken": 25.88,
+      "confidence": 0.973,
+      "visible": 25.933,
+      "first": 778,
+      "last": 781,
+      "entry_ms": 53,
+      "hold_after_speech_ms": 27,
+      "boxes": [
+        [
+          353,
+          825,
+          55,
+          62
+        ],
+        [
+          353,
+          825,
+          55,
+          61
+        ]
+      ],
+      "nearby_rise_ms": 42
+    },
+    {
+      "text": "is",
+      "spoken": 26.04,
+      "confidence": 0.993,
+      "visible": 25.933,
+      "first": 778,
+      "last": 781,
+      "entry_ms": -107,
+      "hold_after_speech_ms": -93,
+      "boxes": [
+        [
+          416,
+          825,
+          23,
+          28
+        ],
+        [
+          416,
+          825,
+          23,
+          28
+        ]
+      ],
+      "nearby_rise_ms": 42
+    },
+    {
+      "text": "where",
+      "spoken": 26.16,
+      "confidence": 0.997,
+      "visible": 26.333,
+      "first": 790,
+      "last": 798,
+      "entry_ms": 173,
+      "hold_after_speech_ms": 233,
+      "boxes": [
+        [
+          247,
+          821,
+          103,
+          42
+        ],
+        [
+          247,
+          786,
+          102,
+          102
+        ]
+      ],
+      "nearby_rise_ms": -8
+    },
+    {
+      "text": "get",
+      "spoken": 26.52,
+      "confidence": 0.982,
+      "visible": 26.4,
+      "first": 792,
+      "last": 800,
+      "entry_ms": -120,
+      "hold_after_speech_ms": 20,
+      "boxes": [
+        [
+          420,
+          827,
+          50,
+          32
+        ],
+        [
+          420,
+          826,
+          50,
+          33
+        ]
+      ],
+      "nearby_rise_ms": -75
+    },
+    {
+      "text": "you",
+      "spoken": 26.4,
+      "confidence": 0.997,
+      "visible": 26.467,
+      "first": 794,
+      "last": 800,
+      "entry_ms": 67,
+      "hold_after_speech_ms": 180,
+      "boxes": [
+        [
+          356,
+          832,
+          56,
+          27
+        ],
+        [
+          356,
+          832,
+          56,
+          27
+        ]
+      ],
+      "nearby_rise_ms": -142
+    },
+    {
+      "text": "to",
+      "spoken": 26.68,
+      "confidence": 0.976,
+      "visible": 26.7,
+      "first": 801,
+      "last": 830,
+      "entry_ms": 20,
+      "hold_after_speech_ms": 880,
+      "boxes": [
+        [
+          282,
+          826,
+          31,
+          27
+        ],
+        [
+          282,
+          826,
+          31,
+          27
+        ]
+      ],
+      "nearby_rise_ms": -40
+    },
+    {
+      "text": "it.",
+      "spoken": 27.06,
+      "confidence": 0.988,
+      "visible": 27,
+      "first": 810,
+      "last": 816,
+      "entry_ms": -60,
+      "hold_after_speech_ms": -67,
+      "boxes": [
+        [
+          415,
+          825,
+          24,
+          28
+        ],
+        [
+          415,
+          825,
+          24,
+          28
+        ]
+      ],
+      "nearby_rise_ms": -90
+    },
+    {
+      "text": "direct",
+      "spoken": 26.82,
+      "confidence": 0.985,
+      "visible": 27,
+      "first": 810,
+      "last": 830,
+      "entry_ms": 180,
+      "hold_after_speech_ms": 640,
+      "boxes": [
+        [
+          319,
+          825,
+          89,
+          28
+        ],
+        [
+          319,
+          825,
+          89,
+          28
+        ]
+      ],
+      "nearby_rise_ms": -90
+    },
+    {
+      "text": "Ask",
+      "spoken": 27.66,
+      "confidence": 0.944,
+      "visible": 27.7,
+      "first": 831,
+      "last": 847,
+      "entry_ms": 40,
+      "hold_after_speech_ms": 287,
+      "boxes": [
+        [
+          236,
+          825,
+          60,
+          28
+        ],
+        [
+          236,
+          825,
+          61,
+          28
+        ]
+      ],
+      "nearby_rise_ms": 75
+    },
+    {
+      "text": "it",
+      "spoken": 27.98,
+      "confidence": 0.928,
+      "visible": 27.7,
+      "first": 831,
+      "last": 857,
+      "entry_ms": -280,
+      "hold_after_speech_ms": 480,
+      "boxes": [
+        [
+          303,
+          825,
+          17,
+          28
+        ],
+        [
+          303,
+          825,
+          17,
+          28
+        ]
+      ],
+      "nearby_rise_ms": 75
+    },
+    {
+      "text": "for",
+      "spoken": 28.12,
+      "confidence": 0.996,
+      "visible": 27.7,
+      "first": 831,
+      "last": 857,
+      "entry_ms": -420,
+      "hold_after_speech_ms": 360,
+      "boxes": [
+        [
+          326,
+          824,
+          43,
+          29
+        ],
+        [
+          326,
+          824,
+          44,
+          29
+        ]
+      ],
+      "nearby_rise_ms": 75
+    },
+    {
+      "text": "so",
+      "spoken": 28.42,
+      "confidence": 0.761,
+      "visible": 28.6,
+      "first": 858,
+      "last": 866,
+      "entry_ms": 180,
+      "hold_after_speech_ms": 60,
+      "boxes": [
+        [
+          221,
+          821,
+          42,
+          43
+        ],
+        [
+          225,
+          832,
+          38,
+          21
+        ]
+      ],
+      "nearby_rise_ms": -30
+    },
+    {
+      "text": "moves",
+      "spoken": 29.08,
+      "confidence": 0.99,
+      "visible": 28.6,
+      "first": 858,
+      "last": 881,
+      "entry_ms": -480,
+      "hold_after_speech_ms": 40,
+      "boxes": [
+        [
+          393,
+          832,
+          103,
+          21
+        ],
+        [
+          393,
+          832,
+          103,
+          21
+        ]
+      ],
+      "nearby_rise_ms": -30
+    },
+    {
+      "text": "nothing",
+      "spoken": 28.84,
+      "confidence": 0.981,
+      "visible": 28.633,
+      "first": 859,
+      "last": 876,
+      "entry_ms": -207,
+      "hold_after_speech_ms": 153,
+      "boxes": [
+        [
+          270,
+          825,
+          115,
+          35
+        ],
+        [
+          270,
+          825,
+          115,
+          35
+        ]
+      ],
+      "nearby_rise_ms": -63
+    },
+    {
+      "text": "at",
+      "spoken": 29.36,
+      "confidence": 0.987,
+      "visible": 29.4,
+      "first": 882,
+      "last": 889,
+      "entry_ms": 40,
+      "hold_after_speech_ms": 67,
+      "boxes": [
+        [
+          231,
+          826,
+          30,
+          27
+        ],
+        [
+          231,
+          826,
+          30,
+          27
+        ]
+      ],
+      "nearby_rise_ms": 125
+    },
+    {
+      "text": "one",
+      "spoken": 29.6,
+      "confidence": 0.717,
+      "visible": 29.7,
+      "first": 891,
+      "last": 925,
+      "entry_ms": 100,
+      "hold_after_speech_ms": 1067,
+      "boxes": [
+        [
+          267,
+          832,
+          59,
+          21
+        ],
+        [
+          267,
+          832,
+          59,
+          21
+        ]
+      ],
+      "nearby_rise_ms": 25
+    },
+    {
+      "text": "flat",
+      "spoken": 29.8,
+      "confidence": 0.977,
+      "visible": 29.7,
+      "first": 891,
+      "last": 925,
+      "entry_ms": -100,
+      "hold_after_speech_ms": 807,
+      "boxes": [
+        [
+          332,
+          824,
+          47,
+          29
+        ],
+        [
+          332,
+          824,
+          47,
+          29
+        ]
+      ],
+      "nearby_rise_ms": 25
+    },
+    {
+      "text": "speed.",
+      "spoken": 30.06,
+      "confidence": 0.996,
+      "visible": 29.967,
+      "first": 899,
+      "last": 903,
+      "entry_ms": -93,
+      "hold_after_speech_ms": -207,
+      "boxes": [
+        [
+          386,
+          825,
+          96,
+          34
+        ],
+        [
+          385,
+          825,
+          97,
+          34
+        ]
+      ],
+      "nearby_rise_ms": 43
+    },
+    {
+      "text": "Overshoot",
+      "spoken": 30.92,
+      "confidence": 0.862,
+      "visible": 31.267,
+      "first": 938,
+      "last": 947,
+      "entry_ms": 347,
+      "hold_after_speech_ms": 300,
+      "boxes": [
+        [
+          271,
+          820,
+          175,
+          63
+        ],
+        [
+          275,
+          824,
+          171,
+          34
+        ]
+      ],
+      "nearby_rise_ms": -37
+    },
+    {
+      "text": "the",
+      "spoken": 31.66,
+      "confidence": 0.947,
+      "visible": 31.6,
+      "first": 948,
+      "last": 962,
+      "entry_ms": -60,
+      "hold_after_speech_ms": 260,
+      "boxes": [
+        [
+          285,
+          824,
+          50,
+          29
+        ],
+        [
+          285,
+          825,
+          50,
+          28
+        ]
+      ],
+      "nearby_rise_ms": 40
+    },
+    {
+      "text": "rickshaw",
+      "spoken": 31.84,
+      "confidence": 0.673,
+      "visible": 31.733,
+      "first": 952,
+      "last": 962,
+      "entry_ms": -107,
+      "hold_after_speech_ms": 40,
+      "boxes": [
+        [
+          342,
+          825,
+          139,
+          28
+        ],
+        [
+          342,
+          825,
+          139,
+          28
+        ]
+      ],
+      "nearby_rise_ms": 12
+    },
+    {
+      "text": "so",
+      "spoken": 31.3,
+      "confidence": 0.911,
+      "visible": 31.8,
+      "first": 954,
+      "last": 962,
+      "entry_ms": 500,
+      "hold_after_speech_ms": 440,
+      "boxes": [
+        [
+          241,
+          832,
+          38,
+          21
+        ],
+        [
+          241,
+          832,
+          38,
+          21
+        ]
+      ],
+      "nearby_rise_ms": -55
+    },
+    {
+      "text": "goes",
+      "spoken": 32.06,
+      "confidence": 0.993,
+      "visible": 32.1,
+      "first": 963,
+      "last": 987,
+      "entry_ms": 40,
+      "hold_after_speech_ms": 693,
+      "boxes": [
+        [
+          267,
+          832,
+          78,
+          28
+        ],
+        [
+          267,
+          832,
+          78,
+          27
+        ]
+      ],
+      "nearby_rise_ms": -75
+    },
+    {
+      "text": "too",
+      "spoken": 32.24,
+      "confidence": 0.932,
+      "visible": 32.1,
+      "first": 963,
+      "last": 987,
+      "entry_ms": -140,
+      "hold_after_speech_ms": 473,
+      "boxes": [
+        [
+          351,
+          826,
+          51,
+          27
+        ],
+        [
+          351,
+          826,
+          51,
+          27
+        ]
+      ],
+      "nearby_rise_ms": -75
+    },
+    {
+      "text": "far",
+      "spoken": 32.46,
+      "confidence": 0.962,
+      "visible": 32.8,
+      "first": 984,
+      "last": 987,
+      "entry_ms": 340,
+      "hold_after_speech_ms": 233,
+      "boxes": [
+        [
+          408,
+          824,
+          46,
+          34
+        ],
+        [
+          408,
+          824,
+          42,
+          29
+        ]
+      ],
+      "nearby_rise_ms": 125
+    },
+    {
+      "text": "settles.",
+      "spoken": 32.98,
+      "confidence": 0.996,
+      "visible": 32.933,
+      "first": 988,
+      "last": 1011,
+      "entry_ms": -47,
+      "hold_after_speech_ms": 533,
+      "boxes": [
+        [
+          344,
+          825,
+          109,
+          28
+        ],
+        [
+          344,
+          802,
+          108,
+          61
+        ]
+      ],
+      "nearby_rise_ms": 7
+    },
+    {
+      "text": "then",
+      "spoken": 32.7,
+      "confidence": 0.746,
+      "visible": 32.933,
+      "first": 988,
+      "last": 1010,
+      "entry_ms": 233,
+      "hold_after_speech_ms": 720,
+      "boxes": [
+        [
+          268,
+          825,
+          69,
+          28
+        ],
+        [
+          268,
+          806,
+          69,
+          47
+        ]
+      ],
+      "nearby_rise_ms": 7
+    },
+    {
+      "text": "the",
+      "spoken": 34.54,
+      "confidence": 0.969,
+      "visible": 34.433,
+      "first": 1033,
+      "last": 1044,
+      "entry_ms": -107,
+      "hold_after_speech_ms": 153,
+      "boxes": [
+        [
+          298,
+          825,
+          50,
+          28
+        ],
+        [
+          298,
+          825,
+          50,
+          28
+        ]
+      ],
+      "nearby_rise_ms": 97
+    },
+    {
+      "text": "so",
+      "spoken": 34.26,
+      "confidence": 0.988,
+      "visible": 34.433,
+      "first": 1033,
+      "last": 1041,
+      "entry_ms": 173,
+      "hold_after_speech_ms": 193,
+      "boxes": [
+        [
+          254,
+          832,
+          37,
+          21
+        ],
+        [
+          250,
+          800,
+          41,
+          63
+        ]
+      ],
+      "nearby_rise_ms": 97
+    },
+    {
+      "text": "flowers",
+      "spoken": 34.68,
+      "confidence": 0.969,
+      "visible": 34.633,
+      "first": 1039,
+      "last": 1050,
+      "entry_ms": -47,
+      "hold_after_speech_ms": 193,
+      "boxes": [
+        [
+          354,
+          824,
+          114,
+          29
+        ],
+        [
+          354,
+          825,
+          114,
+          28
+        ]
+      ],
+      "nearby_rise_ms": 2
+    },
+    {
+      "text": "keep",
+      "spoken": 34.84,
+      "confidence": 0.857,
+      "visible": 35.033,
+      "first": 1051,
+      "last": 1063,
+      "entry_ms": 193,
+      "hold_after_speech_ms": 247,
+      "boxes": [
+        [
+          247,
+          825,
+          76,
+          34
+        ],
+        [
+          247,
+          821,
+          76,
+          59
+        ]
+      ],
+      "nearby_rise_ms": 27
+    },
+    {
+      "text": "swinging.",
+      "spoken": 35.22,
+      "confidence": 0.988,
+      "visible": 35.333,
+      "first": 1060,
+      "last": 1065,
+      "entry_ms": 113,
+      "hold_after_speech_ms": -7,
+      "boxes": [
+        [
+          329,
+          825,
+          145,
+          34
+        ],
+        [
+          329,
+          825,
+          145,
+          34
+        ]
+      ],
+      "nearby_rise_ms": 32
+    },
+    {
+      "text": "Parallax",
+      "spoken": 36.06,
+      "confidence": 0.929,
+      "visible": 36.033,
+      "first": 1081,
+      "last": 1091,
+      "entry_ms": -27,
+      "hold_after_speech_ms": -20,
+      "boxes": [
+        [
+          298,
+          825,
+          126,
+          33
+        ],
+        [
+          298,
+          825,
+          126,
+          33
+        ]
+      ],
+      "nearby_rise_ms": 42
+    },
+    {
+      "text": "so",
+      "spoken": 36.42,
+      "confidence": 0.962,
+      "visible": 36.567,
+      "first": 1097,
+      "last": 1102,
+      "entry_ms": 147,
+      "hold_after_speech_ms": 7,
+      "boxes": [
+        [
+          211,
+          832,
+          38,
+          21
+        ],
+        [
+          211,
+          832,
+          38,
+          21
+        ]
+      ],
+      "nearby_rise_ms": 13
+    },
+    {
+      "text": "that",
+      "spoken": 36.76,
+      "confidence": 0.937,
+      "visible": 36.8,
+      "first": 1104,
+      "last": 1123,
+      "entry_ms": 40,
+      "hold_after_speech_ms": 547,
+      "boxes": [
+        [
+          255,
+          825,
+          60,
+          28
+        ],
+        [
+          255,
+          825,
+          60,
+          28
+        ]
+      ],
+      "nearby_rise_ms": -20
+    },
+    {
+      "text": "the",
+      "spoken": 36.92,
+      "confidence": 0.989,
+      "visible": 36.8,
+      "first": 1104,
+      "last": 1123,
+      "entry_ms": -120,
+      "hold_after_speech_ms": 407,
+      "boxes": [
+        [
+          321,
+          825,
+          50,
+          28
+        ],
+        [
+          321,
+          825,
+          50,
+          28
+        ]
+      ],
+      "nearby_rise_ms": -20
+    },
+    {
+      "text": "columns",
+      "spoken": 37.06,
+      "confidence": 0.846,
+      "visible": 36.9,
+      "first": 1107,
+      "last": 1123,
+      "entry_ms": -160,
+      "hold_after_speech_ms": 187,
+      "boxes": [
+        [
+          378,
+          825,
+          132,
+          28
+        ],
+        [
+          378,
+          825,
+          132,
+          28
+        ]
+      ],
+      "nearby_rise_ms": -55
+    },
+    {
+      "text": "faster",
+      "spoken": 37.64,
+      "confidence": 0.994,
+      "visible": 37.467,
+      "first": 1124,
+      "last": 1137,
+      "entry_ms": -173,
+      "hold_after_speech_ms": -127,
+      "boxes": [
+        [
+          356,
+          825,
+          89,
+          28
+        ],
+        [
+          356,
+          824,
+          89,
+          29
+        ]
+      ],
+      "nearby_rise_ms": 143
+    },
+    {
+      "text": "pass",
+      "spoken": 37.28,
+      "confidence": 0.688,
+      "visible": 37.567,
+      "first": 1127,
+      "last": 1137,
+      "entry_ms": 287,
+      "hold_after_speech_ms": 293,
+      "boxes": [
+        [
+          277,
+          832,
+          73,
+          27
+        ],
+        [
+          277,
+          832,
+          73,
+          27
+        ]
+      ],
+      "nearby_rise_ms": 43
+    },
+    {
+      "text": "city.",
+      "spoken": 38.54,
+      "confidence": 0.967,
+      "visible": 38.5,
+      "first": 1155,
+      "last": 1164,
+      "entry_ms": -40,
+      "hold_after_speech_ms": 173,
+      "boxes": [
+        [
+          397,
+          825,
+          59,
+          34
+        ],
+        [
+          395,
+          792,
+          61,
+          71
+        ]
+      ],
+      "nearby_rise_ms": 135
+    },
+    {
+      "text": "the",
+      "spoken": 38.44,
+      "confidence": 0.98,
+      "visible": 38.567,
+      "first": 1157,
+      "last": 1163,
+      "entry_ms": 127,
+      "hold_after_speech_ms": 260,
+      "boxes": [
+        [
+          340,
+          825,
+          50,
+          28
+        ],
+        [
+          340,
+          796,
+          50,
+          57
+        ]
+      ],
+      "nearby_rise_ms": 68
+    },
+    {
+      "text": "pan",
+      "spoken": 39.46,
+      "confidence": 0.863,
+      "visible": 39.533,
+      "first": 1186,
+      "last": 1190,
+      "entry_ms": 73,
+      "hold_after_speech_ms": -80,
+      "boxes": [
+        [
+          420,
+          832,
+          57,
+          27
+        ],
+        [
+          420,
+          832,
+          57,
+          27
+        ]
+      ],
+      "nearby_rise_ms": -73
+    },
+    {
+      "text": "blur",
+      "spoken": 40.18,
+      "confidence": 0.965,
+      "visible": 39.9,
+      "first": 1197,
+      "last": 1207,
+      "entry_ms": -280,
+      "hold_after_speech_ms": -153,
+      "boxes": [
+        [
+          421,
+          807,
+          62,
+          55
+        ],
+        [
+          425,
+          825,
+          58,
+          55
+        ]
+      ],
+      "nearby_rise_ms": 140
+    },
+    {
+      "text": "motion",
+      "spoken": 39.98,
+      "confidence": 0.963,
+      "visible": 40.033,
+      "first": 1201,
+      "last": 1205,
+      "entry_ms": 53,
+      "hold_after_speech_ms": 20,
+      "boxes": [
+        [
+          311,
+          825,
+          106,
+          28
+        ],
+        [
+          311,
+          825,
+          106,
+          28
+        ]
+      ],
+      "nearby_rise_ms": 7
+    },
+    {
+      "text": "with",
+      "spoken": 39.78,
+      "confidence": 0.997,
+      "visible": 40.067,
+      "first": 1202,
+      "last": 1205,
+      "entry_ms": 287,
+      "hold_after_speech_ms": 220,
+      "boxes": [
+        [
+          238,
+          825,
+          65,
+          28
+        ],
+        [
+          238,
+          802,
+          65,
+          51
+        ]
+      ],
+      "nearby_rise_ms": -12
+    },
+    {
+      "text": "to",
+      "spoken": 40.42,
+      "confidence": 0.991,
+      "visible": 40.5,
+      "first": 1215,
+      "last": 1221,
+      "entry_ms": 80,
+      "hold_after_speech_ms": 53,
+      "boxes": [
+        [
+          284,
+          826,
+          37,
+          53
+        ],
+        [
+          286,
+          826,
+          35,
+          53
+        ]
+      ],
+      "nearby_rise_ms": 150
+    },
+    {
+      "text": "go",
+      "spoken": 40.68,
+      "confidence": 0.987,
+      "visible": 40.6,
+      "first": 1218,
+      "last": 1221,
+      "entry_ms": -80,
+      "hold_after_speech_ms": -127,
+      "boxes": [
+        [
+          327,
+          832,
+          41,
+          52
+        ],
+        [
+          327,
+          832,
+          41,
+          53
+        ]
+      ],
+      "nearby_rise_ms": 50
+    },
+    {
+      "text": "into",
+      "spoken": 40.86,
+      "confidence": 0.893,
+      "visible": 40.733,
+      "first": 1222,
+      "last": 1226,
+      "entry_ms": -127,
+      "hold_after_speech_ms": -180,
+      "boxes": [
+        [
+          382,
+          826,
+          49,
+          27
+        ],
+        [
+          382,
+          826,
+          49,
+          27
+        ]
+      ],
+      "nearby_rise_ms": -68
+    },
+    {
+      "text": "the",
+      "spoken": 41.08,
+      "confidence": 0.99,
+      "visible": 41.133,
+      "first": 1234,
+      "last": 1257,
+      "entry_ms": 53,
+      "hold_after_speech_ms": 693,
+      "boxes": [
+        [
+          245,
+          825,
+          50,
+          28
+        ],
+        [
+          245,
+          825,
+          50,
+          28
+        ]
+      ],
+      "nearby_rise_ms": -43
+    },
+    {
+      "text": "scene.",
+      "spoken": 41.36,
+      "confidence": 0.948,
+      "visible": 41.167,
+      "first": 1235,
+      "last": 1243,
+      "entry_ms": -193,
+      "hold_after_speech_ms": -153,
+      "boxes": [
+        [
+          375,
+          832,
+          101,
+          21
+        ],
+        [
+          375,
+          832,
+          101,
+          21
+        ]
+      ],
+      "nearby_rise_ms": 23
+    },
+    {
+      "text": "next",
+      "spoken": 41.24,
+      "confidence": 0.743,
+      "visible": 41.633,
+      "first": 1249,
+      "last": 1255,
+      "entry_ms": 393,
+      "hold_after_speech_ms": 507,
+      "boxes": [
+        [
+          302,
+          821,
+          66,
+          62
+        ],
+        [
+          302,
+          801,
+          66,
+          88
+        ]
+      ],
+      "nearby_rise_ms": null
+    },
+    {
+      "text": "And",
+      "spoken": 42,
+      "confidence": 0.954,
+      "visible": 42.333,
+      "first": 1270,
+      "last": 1273,
+      "entry_ms": 333,
+      "hold_after_speech_ms": 447,
+      "boxes": [
+        [
+          233,
+          790,
+          62,
+          104
+        ],
+        [
+          233,
+          790,
+          64,
+          63
+        ]
+      ],
+      "nearby_rise_ms": -18
+    },
+    {
+      "text": "that",
+      "spoken": 42.36,
+      "confidence": 0.995,
+      "visible": 42.6,
+      "first": 1278,
+      "last": 1284,
+      "entry_ms": 240,
+      "hold_after_speech_ms": 213,
+      "boxes": [
+        [
+          420,
+          825,
+          93,
+          33
+        ],
+        [
+          420,
+          825,
+          67,
+          33
+        ]
+      ],
+      "nearby_rise_ms": -60
+    },
+    {
+      "text": "you",
+      "spoken": 42.62,
+      "confidence": 0.682,
+      "visible": 42.867,
+      "first": 1286,
+      "last": 1289,
+      "entry_ms": 247,
+      "hold_after_speech_ms": 120,
+      "boxes": [
+        [
+          217,
+          832,
+          57,
+          27
+        ],
+        [
+          217,
+          832,
+          57,
+          27
+        ]
+      ],
+      "nearby_rise_ms": -7
+    },
+    {
+      "text": "this.",
+      "spoken": 43.54,
+      "confidence": 0.993,
+      "visible": 43.867,
+      "first": 1316,
+      "last": 1319,
+      "entry_ms": 327,
+      "hold_after_speech_ms": 280,
+      "boxes": [
+        [
+          358,
+          821,
+          61,
+          42
+        ],
+        [
+          358,
+          825,
+          61,
+          47
+        ]
+      ],
+      "nearby_rise_ms": -137
+    }
+  ],
+  "windows": [
+    {
+      "start": 0,
+      "end": 1,
+      "first": 0,
+      "last": 29,
+      "pairs": 4,
+      "median_local": 0.394,
+      "scale": null,
+      "peak_db": -7.76,
+      "rise_frame": 19,
+      "onsets": [
+        0.07,
+        0.085,
+        0.095,
+        0.16,
+        0.315,
+        0.385,
+        0.415,
+        0.87
+      ],
+      "speech": "Your AI animations look",
+      "text_entries": [
+        "Your",
+        "Al",
+        "Your",
+        "Al",
+        "animations",
+        "Al",
+        "animations",
+        "Al",
+        "animations"
+      ]
+    },
+    {
+      "start": 1,
+      "end": 2,
+      "first": 30,
+      "last": 59,
+      "pairs": 23,
+      "median_local": 0.279,
+      "scale": null,
+      "peak_db": -6.72,
+      "rise_frame": 36,
+      "onsets": [
+        1.17,
+        1.19,
+        1.205,
+        1.435,
+        1.48,
+        1.495,
+        1.795,
+        1.805,
+        1.815,
+        1.91,
+        1.985
+      ],
+      "speech": "cheap because you're",
+      "text_entries": [
+        "look",
+        "cheap",
+        "OK",
+        "PLEA,",
+        "because",
+        "you're"
+      ]
+    },
+    {
+      "start": 2,
+      "end": 3,
+      "first": 60,
+      "last": 89,
+      "pairs": 29,
+      "median_local": 0.272,
+      "scale": 1.002,
+      "peak_db": -9.67,
+      "rise_frame": 68,
+      "onsets": [
+        2.49,
+        2.505,
+        2.515,
+        2.525,
+        2.775,
+        2.785,
+        2.8,
+        2.81
+      ],
+      "speech": "not directing them well.",
+      "text_entries": [
+        "Directed",
+        "not",
+        "directing"
+      ]
+    },
+    {
+      "start": 3,
+      "end": 4,
+      "first": 90,
+      "last": 119,
+      "pairs": 20,
+      "median_local": 0.283,
+      "scale": null,
+      "peak_db": -7.01,
+      "rise_frame": 109,
+      "onsets": [
+        3.38,
+        3.49,
+        3.54,
+        3.58,
+        3.59,
+        3.6,
+        3.61,
+        3.62,
+        3.645,
+        3.79,
+        3.815,
+        3.94
+      ],
+      "speech": "Here's how to make",
+      "text_entries": [
+        "OK",
+        "OK",
+        "Here's",
+        "how",
+        "to",
+        "make",
+        "them"
+      ]
+    },
+    {
+      "start": 4,
+      "end": 5,
+      "first": 120,
+      "last": 149,
+      "pairs": 24,
+      "median_local": 0.15,
+      "scale": null,
+      "peak_db": -8.17,
+      "rise_frame": 142,
+      "onsets": [
+        4.2,
+        4.215,
+        4.25,
+        4.6,
+        4.63,
+        4.725,
+        4.735,
+        4.745
+      ],
+      "speech": "them look professional.",
+      "text_entries": [
+        "them"
+      ]
+    },
+    {
+      "start": 5,
+      "end": 6,
+      "first": 150,
+      "last": 179,
+      "pairs": 15,
+      "median_local": 0.112,
+      "scale": null,
+      "peak_db": -6,
+      "rise_frame": 164,
+      "onsets": [
+        5.195,
+        5.455,
+        5.47,
+        5.49,
+        5.875,
+        5.89,
+        5.905,
+        5.92,
+        5.935
+      ],
+      "speech": "First, go to",
+      "text_entries": [
+        "look",
+        "Hello,",
+        "night",
+        "owl",
+        "%*"
+      ]
+    },
+    {
+      "start": 6,
+      "end": 7,
+      "first": 180,
+      "last": 209,
+      "pairs": 17,
+      "median_local": 0.01,
+      "scale": null,
+      "peak_db": -7.28,
+      "rise_frame": 192,
+      "onsets": [
+        6.045,
+        6.055,
+        6.185,
+        6.2,
+        6.41,
+        6.45,
+        6.6,
+        6.795,
+        6.805,
+        6.825,
+        6.845,
+        6.86
+      ],
+      "speech": "Claude and explain your",
+      "text_entries": [
+        "%*",
+        "A",
+        "rickshaw",
+        "*",
+        "pulled",
+        "by",
+        "two",
+        "horses",
+        "gallops",
+        "through",
+        "the",
+        "clouds.",
+        "It",
+        "lands",
+        "in",
+        "city,",
+        "a",
+        "and",
+        "the"
+      ]
+    },
+    {
+      "start": 7,
+      "end": 8,
+      "first": 210,
+      "last": 239,
+      "pairs": 19,
+      "median_local": 0,
+      "scale": null,
+      "peak_db": -8.63,
+      "rise_frame": 213,
+      "onsets": [
+        7.115,
+        7.475,
+        7.78,
+        7.79,
+        7.8,
+        7.81
+      ],
+      "speech": "idea in detail.",
+      "text_entries": [
+        "city",
+        "is",
+        "on",
+        "a",
+        "whale's",
+        "back.",
+        "The",
+        "whale",
+        "7",
+        "throws",
+        "it",
+        "into",
+        "the",
+        "sky.",
+        "In",
+        "the",
+        "end",
+        "it",
+        "*",
+        "was",
+        "all",
+        "a",
+        "painting.",
+        "Renaissance",
+        "oil",
+        "paint,",
+        "one",
+        "sun,",
+        "no"
+      ]
+    },
+    {
+      "start": 8,
+      "end": 9,
+      "first": 240,
+      "last": 269,
+      "pairs": 22,
+      "median_local": 0.051,
+      "scale": null,
+      "peak_db": -8.58,
+      "rise_frame": 265,
+      "onsets": [
+        8.14,
+        8.175,
+        8.2,
+        8.27,
+        8.28,
+        8.295,
+        8.305,
+        8.32,
+        8.335,
+        8.525,
+        8.535,
+        8.625,
+        8.635,
+        8.835,
+        8.855
+      ],
+      "speech": "Ask it to sketch the",
+      "text_entries": [
+        "cuts.",
+        "Sketch",
+        "it",
+        "as"
+      ]
+    },
+    {
+      "start": 9,
+      "end": 10,
+      "first": 270,
+      "last": 299,
+      "pairs": 29,
+      "median_local": 0.004,
+      "scale": 1,
+      "peak_db": -8.42,
+      "rise_frame": 296,
+      "onsets": [
+        9.055,
+        9.66,
+        9.855,
+        9.87,
+        9.88,
+        9.92
+      ],
+      "speech": "whole thing out as keyframes.",
+      "text_entries": [
+        "keyframes.",
+        "wt",
+        "lg",
+        "novi",
+        "wt",
+        "dee",
+        "wh",
+        "One",
+        "a",
+        "lg",
+        "it",
+        "al",
+        "wt"
+      ]
+    },
+    {
+      "start": 10,
+      "end": 11,
+      "first": 300,
+      "last": 329,
+      "pairs": 8,
+      "median_local": 0,
+      "scale": null,
+      "peak_db": -8.92,
+      "rise_frame": 321,
+      "onsets": [
+        10.06,
+        10.07,
+        10.64,
+        10.65,
+        10.66,
+        10.675,
+        10.685,
+        10.705,
+        10.73
+      ],
+      "speech": "Then, ask",
+      "text_entries": [
+        "==",
+        "wh",
+        "gle",
+        "(|",
+        "idea",
+        "Nov",
+        "ao",
+        "al",
+        "WV",
+        "ane!",
+        "A",
+        "hl",
+        "%*",
+        "Now"
+      ]
+    },
+    {
+      "start": 11,
+      "end": 12,
+      "first": 330,
+      "last": 359,
+      "pairs": 27,
+      "median_local": 0.116,
+      "scale": null,
+      "peak_db": -7.73,
+      "rise_frame": 353,
+      "onsets": [
+        11.105,
+        11.12,
+        11.13,
+        11.145,
+        11.16,
+        11.37,
+        11.525,
+        11.54,
+        11.655,
+        11.775,
+        11.79,
+        11.81,
+        11.965,
+        11.975
+      ],
+      "speech": "it for the asset prompts,",
+      "text_entries": [
+        "write",
+        "one",
+        "7",
+        "prompt",
+        "per",
+        "object.|"
+      ]
+    },
+    {
+      "start": 12,
+      "end": 13,
+      "first": 360,
+      "last": 389,
+      "pairs": 29,
+      "median_local": 0.025,
+      "scale": 1,
+      "peak_db": -7.79,
+      "rise_frame": 381,
+      "onsets": [
+        12.13,
+        12.14,
+        12.155,
+        12.655,
+        12.665,
+        12.68,
+        12.69,
+        12.705,
+        12.72,
+        12.965
+      ],
+      "speech": "one object",
+      "text_entries": [
+        "Two",
+        "white",
+        "horses",
+        "pulling",
+        "an",
+        "object.",
+        "auto-rickshaw.",
+        "Renaissance",
+        "oil",
+        "@",
+        "painting,",
+        "light",
+        "for",
+        "the",
+        "asset",
+        "prompts.",
+        "from",
+        "the",
+        "left.",
+        "One",
+        "subject",
+        "only.",
+        "One",
+        "flat",
+        "plain",
+        "teal",
+        "left",
+        "background",
+        "OK",
+        "PLEA,",
+        "auto-rickshaw",
+        "background",
+        "object"
+      ]
+    },
+    {
+      "start": 13,
+      "end": 14,
+      "first": 390,
+      "last": 419,
+      "pairs": 29,
+      "median_local": 0,
+      "scale": 1,
+      "peak_db": -7.07,
+      "rise_frame": 393,
+      "onsets": [
+        13.1,
+        13.115,
+        13.345,
+        13.355,
+        13.37,
+        13.38,
+        13.595,
+        13.98,
+        13.99
+      ],
+      "speech": "per image on",
+      "text_entries": [
+        "Two",
+        "@",
+        "left",
+        "background.",
+        "object.",
+        "3€",
+        "OK",
+        "PL!",
+        "Renaissance",
+        "object.",
+        "a",
+        "from",
+        "th",
+        "ef",
+        "background.",
+        "li",
+        "it",
+        "background.",
+        "object.",
+        "N.",
+        "ain",
+        "ur",
+        "ef",
+        "llir",
+        "pullir"
+      ]
+    },
+    {
+      "start": 14,
+      "end": 15,
+      "first": 420,
+      "last": 449,
+      "pairs": 29,
+      "median_local": 0.01,
+      "scale": 0.999,
+      "peak_db": -8.9,
+      "rise_frame": 433,
+      "onsets": [
+        14,
+        14.01,
+        14.025,
+        14.215,
+        14.225,
+        14.255,
+        14.265
+      ],
+      "speech": "a plain background.",
+      "text_entries": [
+        "object.",
+        "flat",
+        "plain",
+        "€",
+        "Oll",
+        "N.",
+        "OK",
+        "3€",
+        "object."
+      ]
+    },
+    {
+      "start": 15,
+      "end": 16,
+      "first": 450,
+      "last": 479,
+      "pairs": 29,
+      "median_local": 0,
+      "scale": 1.006,
+      "peak_db": -6.27,
+      "rise_frame": 454,
+      "onsets": [
+        15.065,
+        15.13,
+        15.145,
+        15.155,
+        15.175,
+        15.335,
+        15.595,
+        15.61,
+        15.63,
+        15.64,
+        15.65,
+        15.805,
+        15.83,
+        15.905,
+        15.97
+      ],
+      "speech": "Take those prompts to any",
+      "text_entries": [
+        "object.",
+        "object.",
+        "object",
+        "Google",
+        "Flow",
+        "Higgsfield",
+        "Magnific"
+      ]
+    },
+    {
+      "start": 16,
+      "end": 17,
+      "first": 480,
+      "last": 509,
+      "pairs": 25,
+      "median_local": 0,
+      "scale": null,
+      "peak_db": -9.21,
+      "rise_frame": 483,
+      "onsets": [
+        16.11,
+        16.12,
+        16.14,
+        16.155,
+        16.63
+      ],
+      "speech": "image model.",
+      "text_entries": [
+        "Higgsfield",
+        ">"
+      ]
+    },
+    {
+      "start": 17,
+      "end": 18,
+      "first": 510,
+      "last": 539,
+      "pairs": 20,
+      "median_local": 0.008,
+      "scale": null,
+      "peak_db": -7.01,
+      "rise_frame": 527,
+      "onsets": [
+        17.15,
+        17.17,
+        17.19,
+        17.205,
+        17.22,
+        17.35,
+        17.545,
+        17.575,
+        17.59,
+        17.605
+      ],
+      "speech": "We use Nanobanana here,",
+      "text_entries": [
+        "K",
+        "if",
+        "NY"
+      ]
+    },
+    {
+      "start": 18,
+      "end": 19,
+      "first": 540,
+      "last": 569,
+      "pairs": 2,
+      "median_local": 0.043,
+      "scale": null,
+      "peak_db": -8.03,
+      "rise_frame": 554,
+      "onsets": [
+        18.47,
+        18.485,
+        18.505,
+        18.52,
+        18.63,
+        18.7,
+        18.755,
+        18.765,
+        18.775,
+        18.995
+      ],
+      "speech": "but Hixfield",
+      "text_entries": []
+    },
+    {
+      "start": 19,
+      "end": 20,
+      "first": 570,
+      "last": 599,
+      "pairs": 3,
+      "median_local": 0.034,
+      "scale": null,
+      "peak_db": -6.54,
+      "rise_frame": 575,
+      "onsets": [
+        19.005,
+        19.025,
+        19.045,
+        19.065,
+        19.11,
+        19.635,
+        19.65,
+        19.79,
+        19.8,
+        19.825
+      ],
+      "speech": "or Magnific works too.",
+      "text_entries": []
+    },
+    {
+      "start": 20,
+      "end": 21,
+      "first": 600,
+      "last": 629,
+      "pairs": 12,
+      "median_local": 0.012,
+      "scale": null,
+      "peak_db": -6.19,
+      "rise_frame": 624,
+      "onsets": [
+        20.085,
+        20.1,
+        20.115,
+        20.28,
+        20.405,
+        20.435,
+        20.62,
+        20.63,
+        20.645,
+        20.66,
+        20.805,
+        20.955
+      ],
+      "speech": "Now get those",
+      "text_entries": [
+        "ey",
+        "ce",
+        "=a)",
+        "*",
+        "|",
+        "2",
+        "ep",
+        "ce"
+      ]
+    },
+    {
+      "start": 21,
+      "end": 22,
+      "first": 630,
+      "last": 659,
+      "pairs": 22,
+      "median_local": 0.041,
+      "scale": null,
+      "peak_db": -9.83,
+      "rise_frame": 651,
+      "onsets": [
+        21.23,
+        21.275,
+        21.705,
+        21.72,
+        21.73,
+        21.745,
+        21.95,
+        21.96,
+        21.985
+      ],
+      "speech": "images back to",
+      "text_entries": [
+        "Cut",
+        "=a)",
+        "these",
+        "3",
+        "into",
+        "to",
+        "parts.",
+        "Place",
+        "them",
+        "3",
+        "in"
+      ]
+    },
+    {
+      "start": 22,
+      "end": 23,
+      "first": 660,
+      "last": 689,
+      "pairs": 11,
+      "median_local": 0,
+      "scale": null,
+      "peak_db": -8.96,
+      "rise_frame": 688,
+      "onsets": [
+        22.1,
+        22.12,
+        22.145,
+        22.48,
+        22.52,
+        22.625,
+        22.635,
+        22.655,
+        22.92,
+        22.94
+      ],
+      "speech": "Claude. It will cut them",
+      "text_entries": [
+        "3D.",
+        "<0",
+        "id",
+        "@"
+      ]
+    },
+    {
+      "start": 23,
+      "end": 24,
+      "first": 690,
+      "last": 719,
+      "pairs": 29,
+      "median_local": 0.016,
+      "scale": 1.018,
+      "peak_db": -8.37,
+      "rise_frame": 693,
+      "onsets": [
+        23.1,
+        23.345,
+        23.355,
+        23.51,
+        23.525,
+        23.54,
+        23.555,
+        23.97,
+        23.985
+      ],
+      "speech": "into parts and",
+      "text_entries": [
+        "~",
+        "pi"
+      ]
+    },
+    {
+      "start": 24,
+      "end": 25,
+      "first": 720,
+      "last": 749,
+      "pairs": 12,
+      "median_local": 0.197,
+      "scale": null,
+      "peak_db": -7.04,
+      "rise_frame": 725,
+      "onsets": [
+        24,
+        24.015,
+        24.155,
+        24.165,
+        24.18,
+        24.195,
+        24.21,
+        24.405,
+        24.44,
+        24.455,
+        24.82,
+        24.83,
+        24.945,
+        24.97,
+        24.995
+      ],
+      "speech": "place them in a 3D space.",
+      "text_entries": [
+        "ina3D",
+        "space.",
+        "space.",
+        "in"
+      ]
+    },
+    {
+      "start": 25,
+      "end": 26,
+      "first": 750,
+      "last": 779,
+      "pairs": 29,
+      "median_local": 0,
+      "scale": 0.985,
+      "peak_db": -8.08,
+      "rise_frame": 755,
+      "onsets": [
+        25.16,
+        25.17,
+        25.18,
+        25.19,
+        25.2,
+        25.21,
+        25.76,
+        25.795,
+        25.81,
+        25.82,
+        25.975,
+        25.985
+      ],
+      "speech": "And this",
+      "text_entries": [
+        "ae",
+        "a",
+        "3D",
+        "ae",
+        "space.",
+        "space.",
+        "ae",
+        "3D",
+        "And",
+        "this",
+        "is"
+      ]
+    },
+    {
+      "start": 26,
+      "end": 27,
+      "first": 780,
+      "last": 809,
+      "pairs": 13,
+      "median_local": 0.325,
+      "scale": null,
+      "peak_db": -8.14,
+      "rise_frame": 807,
+      "onsets": [
+        26.12,
+        26.325,
+        26.62,
+        26.635,
+        26.66,
+        26.785,
+        26.795,
+        26.81,
+        26.82,
+        26.91
+      ],
+      "speech": "is where you get to direct",
+      "text_entries": [
+        "ae",
+        "you",
+        "get",
+        "where",
+        "get",
+        "you",
+        "to",
+        "A"
+      ]
+    },
+    {
+      "start": 27,
+      "end": 28,
+      "first": 810,
+      "last": 839,
+      "pairs": 10,
+      "median_local": 0.365,
+      "scale": null,
+      "peak_db": -9.28,
+      "rise_frame": 836,
+      "onsets": [
+        27.22,
+        27.235,
+        27.26,
+        27.375,
+        27.48,
+        27.545,
+        27.775,
+        27.8,
+        27.82,
+        27.83,
+        27.845,
+        27.86
+      ],
+      "speech": "it. it. Ask it",
+      "text_entries": [
+        "direct",
+        "it.",
+        "it.",
+        "Without",
+        "Ask",
+        "it",
+        "for",
+        "easing,",
+        "Without"
+      ]
+    },
+    {
+      "start": 28,
+      "end": 29,
+      "first": 840,
+      "last": 869,
+      "pairs": 23,
+      "median_local": 0.298,
+      "scale": null,
+      "peak_db": -6.77,
+      "rise_frame": 846,
+      "onsets": [
+        28.045,
+        28.065,
+        28.08,
+        28.2,
+        28.385,
+        28.395,
+        28.41,
+        28.43,
+        28.545,
+        28.56,
+        28.57,
+        28.835
+      ],
+      "speech": "for easing so nothing",
+      "text_entries": [
+        "~",
+        "a",
+        "S",
+        "—",
+        "so",
+        "moves",
+        "nothing"
+      ]
+    },
+    {
+      "start": 29,
+      "end": 30,
+      "first": 870,
+      "last": 899,
+      "pairs": 16,
+      "median_local": 0.343,
+      "scale": null,
+      "peak_db": -10.15,
+      "rise_frame": 872,
+      "onsets": [
+        29.075,
+        29.09,
+        29.26,
+        29.525,
+        29.545,
+        29.725,
+        29.74,
+        29.755,
+        29.77,
+        29.78,
+        29.795
+      ],
+      "speech": "moves at one flat",
+      "text_entries": [
+        "so",
+        "With",
+        "so",
+        "nothing",
+        "at",
+        "one",
+        "flat",
+        "speed.",
+        "at",
+        "one",
+        "flat",
+        "speed.",
+        "With",
+        "speed"
+      ]
+    },
+    {
+      "start": 30,
+      "end": 31,
+      "first": 900,
+      "last": 929,
+      "pairs": 29,
+      "median_local": 0.304,
+      "scale": 1.007,
+      "peak_db": -6.79,
+      "rise_frame": 906,
+      "onsets": [
+        30.01,
+        30.03,
+        30.045,
+        30.055,
+        30.21,
+        30.355,
+        30.365,
+        30.64,
+        30.685,
+        30.77,
+        30.875,
+        30.905,
+        30.925,
+        30.935,
+        30.95,
+        30.965,
+        30.98
+      ],
+      "speech": "speed. Overshoot",
+      "text_entries": [
+        "vy",
+        "Without",
+        "speed.",
+        "Ag",
+        "speed",
+        "speed.",
+        "With",
+        "Without",
+        "Ly"
+      ]
+    },
+    {
+      "start": 31,
+      "end": 32,
+      "first": 930,
+      "last": 959,
+      "pairs": 27,
+      "median_local": 0.291,
+      "scale": null,
+      "peak_db": -5.73,
+      "rise_frame": 949,
+      "onsets": [
+        31.215,
+        31.23,
+        31.64,
+        31.745
+      ],
+      "speech": "so the rickshaw",
+      "text_entries": [
+        "a\\",
+        "Overshoot,",
+        "¥",
+        "ith",
+        "|",
+        "the",
+        "rickshaw",
+        "so"
+      ]
+    },
+    {
+      "start": 32,
+      "end": 33,
+      "first": 960,
+      "last": 989,
+      "pairs": 25,
+      "median_local": 0.293,
+      "scale": null,
+      "peak_db": -7.99,
+      "rise_frame": 988,
+      "onsets": [
+        32.025,
+        32.425,
+        32.435,
+        32.455,
+        32.615,
+        32.63,
+        32.65,
+        32.66,
+        32.925,
+        32.94,
+        32.96
+      ],
+      "speech": "goes too far then settles.",
+      "text_entries": [
+        "iyi",
+        "Wy",
+        "goes",
+        "too",
+        "far,",
+        "With",
+        "Without",
+        "iyi",
+        "i",
+        "Without",
+        "far,",
+        "then",
+        "settles.",
+        "Without"
+      ]
+    },
+    {
+      "start": 33,
+      "end": 34,
+      "first": 990,
+      "last": 1019,
+      "pairs": 21,
+      "median_local": 0.289,
+      "scale": null,
+      "peak_db": -7.78,
+      "rise_frame": 994,
+      "onsets": [
+        33.135,
+        33.145,
+        33.16,
+        33.175,
+        33.41,
+        33.595,
+        33.865,
+        33.89,
+        33.905,
+        33.92,
+        33.935,
+        33.95
+      ],
+      "speech": "Follow",
+      "text_entries": [
+        "iy",
+        "¥",
+        "iyi",
+        "=",
+        "AA",
+        "Without",
+        "Without"
+      ]
+    },
+    {
+      "start": 34,
+      "end": 35,
+      "first": 1020,
+      "last": 1049,
+      "pairs": 29,
+      "median_local": 0.237,
+      "scale": 1.005,
+      "peak_db": -6.5,
+      "rise_frame": 1044,
+      "onsets": [
+        34.185,
+        34.25,
+        34.275,
+        34.32,
+        34.53,
+        34.635,
+        34.8,
+        34.815,
+        34.835,
+        34.85
+      ],
+      "speech": "through so the flowers keep",
+      "text_entries": [
+        "Follow-through,",
+        "Without",
+        "so",
+        "the",
+        "flowers",
+        "flowers",
+        "so",
+        "the"
+      ]
+    },
+    {
+      "start": 35,
+      "end": 36,
+      "first": 1050,
+      "last": 1079,
+      "pairs": 29,
+      "median_local": 0.246,
+      "scale": 1.003,
+      "peak_db": -11.84,
+      "rise_frame": 1061,
+      "onsets": [
+        35.06,
+        35.2,
+        35.21,
+        35.365,
+        35.38,
+        35.395,
+        35.5
+      ],
+      "speech": "swinging.",
+      "text_entries": [
+        "keep",
+        "swinging.",
+        "swinging.",
+        "Without",
+        "keep",
+        "swinging.",
+        "swinging."
+      ]
+    },
+    {
+      "start": 36,
+      "end": 37,
+      "first": 1080,
+      "last": 1109,
+      "pairs": 25,
+      "median_local": 0.35,
+      "scale": null,
+      "peak_db": -9.5,
+      "rise_frame": 1082,
+      "onsets": [
+        36.075,
+        36.085,
+        36.105,
+        36.34,
+        36.405,
+        36.58,
+        36.75,
+        36.76,
+        36.78,
+        36.845
+      ],
+      "speech": "Parallax so that the",
+      "text_entries": [
+        "if",
+        "Parallax,",
+        "With",
+        "|",
+        "Without",
+        "With",
+        "so",
+        "that",
+        "the",
+        "columns",
+        "Without",
+        "so",
+        "that",
+        "the",
+        "columns"
+      ]
+    },
+    {
+      "start": 37,
+      "end": 38,
+      "first": 1110,
+      "last": 1139,
+      "pairs": 26,
+      "median_local": 0.347,
+      "scale": null,
+      "peak_db": -8.02,
+      "rise_frame": 1128,
+      "onsets": [
+        37.02,
+        37.18,
+        37.19,
+        37.205,
+        37.61,
+        37.62,
+        37.635,
+        37.65,
+        37.99
+      ],
+      "speech": "columns pass faster",
+      "text_entries": [
+        "=",
+        "faster",
+        "pass",
+        "Without"
+      ]
+    },
+    {
+      "start": 38,
+      "end": 39,
+      "first": 1140,
+      "last": 1169,
+      "pairs": 24,
+      "median_local": 0.329,
+      "scale": null,
+      "peak_db": -9.17,
+      "rise_frame": 1144,
+      "onsets": [
+        38,
+        38.015,
+        38.03,
+        38.265,
+        38.305,
+        38.635,
+        38.65,
+        38.98
+      ],
+      "speech": "than the city.",
+      "text_entries": [
+        "With",
+        "city.",
+        "than",
+        "the",
+        "Without",
+        ">",
+        "With",
+        "Without",
+        "the",
+        "city."
+      ]
+    },
+    {
+      "start": 39,
+      "end": 40,
+      "first": 1170,
+      "last": 1199,
+      "pairs": 23,
+      "median_local": 0.308,
+      "scale": null,
+      "peak_db": -7.32,
+      "rise_frame": 1183,
+      "onsets": [
+        39.04,
+        39.13,
+        39.14,
+        39.15,
+        39.165,
+        39.185,
+        39.2,
+        39.24,
+        39.435,
+        39.46,
+        39.685,
+        39.71,
+        39.725,
+        39.74
+      ],
+      "speech": "And a whip pan with motion",
+      "text_entries": [
+        "pan",
+        "pan",
+        "blur",
+        "Without"
+      ]
+    },
+    {
+      "start": 40,
+      "end": 41,
+      "first": 1200,
+      "last": 1229,
+      "pairs": 28,
+      "median_local": 0.196,
+      "scale": null,
+      "peak_db": -5.65,
+      "rise_frame": 1219,
+      "onsets": [
+        40.04,
+        40.055,
+        40.085,
+        40.1,
+        40.265,
+        40.65,
+        40.665,
+        40.805,
+        40.815,
+        40.825,
+        40.84,
+        40.855,
+        40.87,
+        40.885
+      ],
+      "speech": "blur to go into",
+      "text_entries": [
+        "motion",
+        "with",
+        "with",
+        "With",
+        "Without",
+        "to",
+        "go",
+        "into",
+        "to",
+        "go",
+        "ito",
+        "in",
+        "Without"
+      ]
+    },
+    {
+      "start": 41,
+      "end": 42,
+      "first": 1230,
+      "last": 1259,
+      "pairs": 29,
+      "median_local": 0,
+      "scale": 0.996,
+      "peak_db": -8.61,
+      "rise_frame": 1236,
+      "onsets": [
+        41.09,
+        41.19,
+        41.2,
+        41.96,
+        41.975,
+        41.99
+      ],
+      "speech": "the next scene.",
+      "text_entries": [
+        "as",
+        "the",
+        "scene.",
+        "+",
+        "2",
+        "4,",
+        "With",
+        "€.",
+        "next",
+        "€.",
+        "scene.",
+        "With",
+        "cene.",
+        "Ss",
+        "€.",
+        "€."
+      ]
+    },
+    {
+      "start": 42,
+      "end": 43,
+      "first": 1260,
+      "last": 1289,
+      "pairs": 29,
+      "median_local": 0,
+      "scale": 0.998,
+      "peak_db": -7.5,
+      "rise_frame": 1269,
+      "onsets": [
+        42.005,
+        42.275,
+        42.305,
+        42.315,
+        42.51,
+        42.525,
+        42.54,
+        42.81,
+        42.845,
+        42.86,
+        42.875,
+        42.89,
+        42.975
+      ],
+      "speech": "And just like that you get",
+      "text_entries": [
+        "Sketch",
+        "Final",
+        "Final",
+        "And",
+        "Final",
+        "And",
+        "that,",
+        "at",
+        "you"
+      ]
+    },
+    {
+      "start": 43,
+      "end": 44,
+      "first": 1290,
+      "last": 1319,
+      "pairs": 29,
+      "median_local": 0,
+      "scale": 1.021,
+      "peak_db": -6.69,
+      "rise_frame": 1295,
+      "onsets": [
+        43.17,
+        43.19,
+        43.205,
+        43.34,
+        43.355,
+        43.65,
+        43.665,
+        43.73
+      ],
+      "speech": "something like this.",
+      "text_entries": [
+        "you",
+        "r~",
+        "SS",
+        "Final",
+        "this."
+      ]
+    },
+    {
+      "start": 44,
+      "end": 45,
+      "first": 1320,
+      "last": 1349,
+      "pairs": 28,
+      "median_local": 0.301,
+      "scale": null,
+      "peak_db": -13.67,
+      "rise_frame": 1338,
+      "onsets": [
+        44.395,
+        44.52,
+        44.595,
+        44.605,
+        44.67
+      ],
+      "speech": "",
+      "text_entries": []
+    },
+    {
+      "start": 45,
+      "end": 46,
+      "first": 1350,
+      "last": 1379,
+      "pairs": 19,
+      "median_local": 0.37,
+      "scale": null,
+      "peak_db": -9.85,
+      "rise_frame": 1372,
+      "onsets": [
+        45.06,
+        45.41,
+        45.44,
+        45.58,
+        45.6,
+        45.67,
+        45.71,
+        45.73
+      ],
+      "speech": "",
+      "text_entries": []
+    },
+    {
+      "start": 46,
+      "end": 47,
+      "first": 1380,
+      "last": 1409,
+      "pairs": 26,
+      "median_local": 0.259,
+      "scale": null,
+      "peak_db": -12.98,
+      "rise_frame": 1404,
+      "onsets": [
+        46.455,
+        46.49,
+        46.51,
+        46.69,
+        46.92
+      ],
+      "speech": "",
+      "text_entries": []
+    },
+    {
+      "start": 47,
+      "end": 48,
+      "first": 1410,
+      "last": 1439,
+      "pairs": 21,
+      "median_local": 0.285,
+      "scale": null,
+      "peak_db": -15.58,
+      "rise_frame": 1428,
+      "onsets": [
+        47.27,
+        47.36,
+        47.45,
+        47.59,
+        47.615,
+        47.65
+      ],
+      "speech": "",
+      "text_entries": []
+    },
+    {
+      "start": 48,
+      "end": 49,
+      "first": 1440,
+      "last": 1469,
+      "pairs": 29,
+      "median_local": 0.049,
+      "scale": 1.014,
+      "peak_db": -13.86,
+      "rise_frame": 1449,
+      "onsets": [
+        48.085,
+        48.315,
+        48.435,
+        48.545,
+        48.665,
+        48.78,
+        48.995
+      ],
+      "speech": "Comment",
+      "text_entries": [
+        "Comment"
+      ]
+    },
+    {
+      "start": 49,
+      "end": 50,
+      "first": 1470,
+      "last": 1499,
+      "pairs": 17,
+      "median_local": 0,
+      "scale": null,
+      "peak_db": -7.97,
+      "rise_frame": 1475,
+      "onsets": [
+        49.025,
+        49.04,
+        49.055,
+        49.07,
+        49.455,
+        49.465,
+        49.48,
+        49.5,
+        49.725,
+        49.735,
+        49.845,
+        49.86,
+        49.875,
+        49.995
+      ],
+      "speech": "P to get the",
+      "text_entries": []
+    },
+    {
+      "start": 50,
+      "end": 50.8,
+      "first": 1500,
+      "last": 1523,
+      "pairs": 0,
+      "median_local": null,
+      "scale": null,
+      "peak_db": -7.32,
+      "rise_frame": 1500,
+      "onsets": [
+        50.01,
+        50.14,
+        50.155,
+        50.17,
+        50.19,
+        50.295,
+        50.31,
+        50.335,
+        50.37,
+        50.545,
+        50.555,
+        50.565
+      ],
+      "speech": "full workflow.",
+      "text_entries": [
+        "PEN."
+      ]
+    }
+  ]
+}

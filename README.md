@@ -1,5 +1,7 @@
 # CreatorEngine
 
+[Open the four timing reports and worked transfer](launch/ready/README.md) · [Launch on this branch](LAUNCH.md)
+
 **[Launch a reference study](LAUNCH.md)** · [Branch request](launch/request.json) · [First combined run](https://github.com/gsmktm/CreatorEngine/actions/runs/52797828242)
 
 [Start with a new reference and script](direction/README.md) · [Example of transferring two ideas to an unrelated story](direction/example.json)
