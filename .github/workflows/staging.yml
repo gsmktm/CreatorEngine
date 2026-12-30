@@ -1,7 +1,7 @@
 name: Staging controls
 on:
   push:
-    paths: ['stage_controls.py','layers.py','hand_rig.py','cut.py','check_staging.py','.github/workflows/staging.yml']
+    paths: ['mechanics.py','check_mechanics.py','stage_controls.py','layers.py','hand_rig.py','cut.py','check_staging.py','.github/workflows/staging.yml']
 permissions:
   contents: read
 jobs:
@@ -21,3 +21,4 @@ jobs:
           fi
       - name: Check rig, follow-through, optics, fixed viewports, masks, lettering and audio timing
         run: python check_staging.py
+      - run: python check_mechanics.py

@@ -21,7 +21,7 @@ def draw(s, f, w, h):
 def build_id():
     return digest([PIL.__version__, np.__version__, *[Path(font).read_bytes().hex() for font in (FONT,SERIF,SANS)],
                    sp.check_output(["ffmpeg","-version"],text=True).splitlines()[0],
-                   *[(ROOT/p).read_text() for p in ("engine.py","tram.py","studio.py","eclipse.py","optics.py","layers.py","stage_controls.py")]])
+                   *[(ROOT/p).read_text() for p in ("engine.py","tram.py","studio.py","eclipse.py","optics.py","layers.py","stage_controls.py","mechanics.py")]])
 
 
 def verify(path, size, n):

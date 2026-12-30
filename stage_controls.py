@@ -6,7 +6,10 @@ import hashlib
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageColor, ImageFilter, ImageChops
 
+from mechanics import loop, cable
+
 def track(keys,frame):
+    if isinstance(keys,dict): return loop(keys,frame)
     if isinstance(keys,(float,int)): return keys
     if not keys: raise ValueError("Empty keyframe track")
     for (a,x),(b,y) in zip(keys,keys[1:]):
@@ -25,7 +28,7 @@ def points(parts,frame,contacts=()):
         name=piece["id"]
         if name in joints: raise ValueError("Duplicate joint")
         px,py,rotation=joints[piece["parent"]] if piece.get("parent") else (0,0,0)
-        dx,dy=piece["anchor"]
+        dx,dy=xy(piece["anchor"],frame)
         x=px+cos(rotation)*dx-sin(rotation)*dy
         y=py+sin(rotation)*dx+cos(rotation)*dy
         angle=overrides.get(name,radians(track(piece["angle"],frame)))
@@ -33,7 +36,7 @@ def points(parts,frame,contacts=()):
             cue=active[name]
             child=by_id[cue["second"]]
             if child["parent"]!=name: raise ValueError("Contact requires adjacent joints")
-            dx,dy=child["anchor"]
+            dx,dy=xy(child["anchor"],frame)
             ex,ey=cue["tip"]
             a,b=hypot(dx,dy),hypot(ex,ey)
             tx,ty=track(cue["x"],frame)-x,track(cue["y"],frame)-y
@@ -58,6 +61,14 @@ def rig(atlas,spec,frame):
         c,s=cos(a),sin(a)
         matrix=(c,s,ox-c*x-s*y,-s,c,oy+s*x-c*y)
         result.alpha_composite(sprite.transform(result.size,Image.Transform.AFFINE,matrix,Image.Resampling.BICUBIC))
+    for link in spec.get("links",[]):
+        ends=[]
+        for endpoint in (link["left"],link["right"]):
+            x,y,angle=joints[endpoint["part"]]
+            dx,dy=endpoint["offset"]
+            ends.append((x+cos(angle)*dx-sin(angle)*dy,y+sin(angle)*dx+cos(angle)*dy))
+        path=cable(*ends,track(link["length"],frame),link.get("links",24),track(link.get("wind",0),frame))
+        ImageDraw.Draw(result).line(path,link["color"],link.get("width",2))
     return result
 
 def font_path(name):
@@ -82,6 +93,8 @@ def xy(pair,frame):
 def cord_points(cue,frame):
     """Analytic damped impulse, evaluated independently at any frame."""
     left,right=(np.array(xy(cue[key],frame)) for key in ("left","right"))
+    if "length" in cue:
+        return cable(left,right,track(cue["length"],frame),cue["links"],track(cue.get("wind",0),frame))
     offset=np.array([0.,track(cue["sag"],frame)])
     for hit in cue.get("impulses",[]):
         age=(frame-hit["frame"])/30
