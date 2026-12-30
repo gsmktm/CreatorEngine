@@ -10,7 +10,7 @@ permissions:
   contents: read
 jobs:
   direction:
-    uses: gsmktm/CreatorEngine/.github/workflows/direction.yml@10a94f99aecbfc03bc9b8838be0f93029ad58a7b
+    uses: gsmktm/CreatorEngine/.github/workflows/direction.yml@fe0bfa07e38aa850860272e8cfe5079233d16259
     with:
-      revision: 10a94f99aecbfc03bc9b8838be0f93029ad58a7b
+      revision: fe0bfa07e38aa850860272e8cfe5079233d16259
       brief: ${{ inputs.brief }}
