@@ -3,7 +3,7 @@ name: reference-direction
 description: Use when planning or implementing a reference-directed CreatorEngine shot, articulated hand, attached label, practical light or timed sound cue.
 ---
 
-Read REFERENCE-CONTROLS.md for the four-source capability map, parameter examples, execution order and limits. Read SOURCE-STUDY.md, REVIEW.md, TRANSFER.md and STAGING.md. Use the original references and studies/native reports for measurements. Ask the creator only for unresolved creative choices. Keep channel settings in its project. The two rejected films provide examples of failure.
+Read AGENT-RUNBOOK.md for the division of work, recovery steps and periodic rig controls. Read REFERENCE-CONTROLS.md for the four-source capability map, parameter examples, execution order and limits. Read SOURCE-STUDY.md, REVIEW.md, TRANSFER.md and STAGING.md. Use the original references and studies/native reports for measurements. Ask the creator only for unresolved creative choices. Keep channel settings in its project. The two rejected films provide examples of failure.
 
 1. Write a shot description that identifies the script verb, the change visible to the viewer and the sound that marks it. Give source time, feature, uncertainty and intended transfer. Choose coordinates for each element. Foreground occlusion and the scale of the next shot affect legibility.
 2. In the carriage study distinguish the roof's measured overshoot from the short garland track. Use a per-layer position curve for the first and a constrained articulated design for the second. A tracker losing its feature ends that measurement.
