@@ -1,0 +1,11 @@
+{
+  "project": "four-source-study",
+  "study_only": true,
+  "sources": [
+    "money",
+    "gallery",
+    "fastener",
+    "carriage"
+  ],
+  "speech": true
+}
