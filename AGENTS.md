@@ -1,5 +1,7 @@
 # Working with CreatorEngine
 
+Begin each project with [the direction workflow](direction/README.md) and the current reference selection. The four studies are optional evidence. Keep channel decisions scoped to that project.
+
 Start with [AGENT-RUNBOOK.md](AGENT-RUNBOOK.md) for agent responsibilities, GitHub jobs, release pins and recovery.
 
 For reference-directed projects read [.agents/skills/reference-direction/SKILL.md](.agents/skills/reference-direction/SKILL.md) and [STAGING.md](STAGING.md) before preparing the job.

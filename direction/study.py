@@ -9,7 +9,7 @@ from original import run
 brief=json.loads(Path(sys.argv[1]).read_text())
 root=Path(sys.argv[2]).resolve()
 output=Path(sys.argv[3]).resolve()
-for name in sorted({c["source"] for c in brief.get("choices",[])}):
+for name in sorted(set(brief.get("sources",[])) | {c["source"] for c in brief.get("choices",[])}):
     if not re.fullmatch(r"[a-zA-Z0-9_-]+",name): raise ValueError(name)
     source=(root/(name+".mp4")).resolve(strict=True)
     if not source.is_relative_to(root): raise ValueError(name)

@@ -7,7 +7,7 @@ import {compile} from './compile.mjs'
 const [input,root,output]=process.argv.slice(2)
 const brief=JSON.parse(readFileSync(input,'utf8'))
 const sources=new Map()
-for (const {source} of brief.choices??[]) {
+for (const source of [...(brief.sources??[]),...(brief.choices??[]).map(c=>c.source)]) {
   if (sources.has(source)) continue
   if (!/^[\w-]+$/.test(source)) throw Error("Invalid source ID")
   const dir=existsSync(join(root,source,"measurements"))?join(root,source,"measurements"):join(root,source)
@@ -19,7 +19,11 @@ for (const {source} of brief.choices??[]) {
   sources.set(source,{frames,duration:summary.end_seconds,hash:createHash("sha256").update(raw).digest("hex"),
       type:JSON.parse(readFileSync(join(dir,"type-runs.json")))})
 }
-const plan=compile(brief,sources)
+const plan=brief.study_only ? {project:brief.project,review:[...sources].map(([source,s])=>({
+  source,hash:s.hash,duration:s.duration,frames:s.frames.length,
+  changes:s.frames.filter(f=>f.movement?.delta>12).sort((a,b)=>b.movement.delta-a.movement.delta).slice(0,24).map(f=>f.seconds),
+  type:s.type
+}))} : compile(brief,sources)
 mkdirSync(output,{recursive:true})
 writeFileSync(join(output,"direction.json"),JSON.stringify(plan,null,2))
-console.log(plan.project,plan.frames,"frames",plan.shots.map(s=>[s.id,s.selected.map(c=>c.measured.frames)]))
+if (!brief.study_only) console.log(plan.project,plan.frames,"frames",plan.shots.map(s=>[s.id,s.selected.map(c=>c.measured.frames)]))
