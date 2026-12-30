@@ -19,4 +19,5 @@ jobs:
           if [ ! -f /usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf ]; then
             sudo timeout 60s apt-get -o Acquire::Retries=1 install -y fonts-dejavu-core
           fi
-      - run: python check_staging.py
+      - name: Check poses, grip, light, lettering and audio placement
+        run: python check_staging.py
