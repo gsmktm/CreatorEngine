@@ -80,7 +80,7 @@ def opening(i):
     scene=fly(i,close,wide)
     height=round(620*(smooth(24,43,i)-smooth(93,110,i)))
     if height>5:
-        top=crop(panel(0),1080,620,.5+.42*sin(i*.07),.5+.47*cos(i*.08),1.31)
+        top=crop(panel(0),1080,620,.5+.42*sin(i*.07),.5+.47*cos(i*.08),1.12)
         # The foreground and distant planes move at separate rates.
         place(scene,cloud,-650+21*(i-24),1441+42*sin(.075*i),1860,opacity=.55)
         scene=split(top[620-height:],scene[height:],"Not directed","Directed")
@@ -185,7 +185,7 @@ def comparison(i):
         for k,img in enumerate([top,bottom]):
             amplitude=1.22*exp(-(i-1010)/40)*sin((i-1010)*.31) if k else 0
             group=np.array(rig((i%22)/22,amplitude)) if k else team(i)
-            place(img,group,-351,825+25*sin(i*.1),3580)
+            place(img,group,-305,701+25*sin(i*.1),3460)
     else:
         top=columns(i,False)
         bottom=columns(i,True)
@@ -204,7 +204,7 @@ def finale(i):
     width=1070+215*t+2250*smooth(1330,1373,i)
     wave=sin(i*.101)
     body=np.array(ribbon(Image.fromarray(whale),925,1500,i/43,32))
-    place(out,body,540-360*smooth(1320,1371,i),804+55*wave,width,-3+2*wave)
+    place(out,body,540-360*smooth(1320,1371,i),887+55*wave,width,-3+2*wave)
     place(out,cloud,515+200*sin(i*.05),1272,2130)
     if i<1314:
         h=round(585*(1-smooth(1286,1314,i)))

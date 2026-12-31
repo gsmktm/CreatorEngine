@@ -79,7 +79,12 @@ def horse(phase):
     tail=Image.new("RGBA",(640,635))
     tail.paste(body.crop((920,0,1536,534)),(0,50))
     attach(surface,body.crop((0,0,920,534)),np.array([110,82]),(0,0))
-    attach(surface,ribbon(tail,80,608,phase,39),np.array([1030,32]),(0,0))
+    # Keep the hip at full scale and fit the free hair inside its clearance.
+    flowing = ribbon(tail,80,608,phase,39)
+    trimmed = Image.new("RGBA",(422,635))
+    trimmed.paste(flowing.crop((0,0,128,635)),(0,0))
+    trimmed.paste(flowing.crop((128,0,640,635)).resize((294,635),Image.Resampling.LANCZOS),(128,0))
+    attach(surface,trimmed,np.array([1030,32]),(0,0))
     for hind,x in [(True,1000),(False,485)]:
         limb(surface,(x,551),phase,hind,1)
     return surface
@@ -102,6 +107,8 @@ def rig(phase, swing=0):
         root=np.array([offset,137+110*(depth-.88)*6+28*sin(tau*cycle-.6)])
         angle=2.2*sin(tau*cycle+.4)-3
         def world(p): return root+turn(p,angle)*depth
+        if world((1452,100))[0] >= hand[0]-15:
+            raise ValueError("Tail clearance at driver")
         attach(surface,horse(cycle),root,(0,0),angle,depth,.82 if lag else 1)
         d=ImageDraw.Draw(surface)
         for point,end in [((266,322),hand),((505,422),anchor+[50,428])]:
