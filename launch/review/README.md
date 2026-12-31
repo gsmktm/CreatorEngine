@@ -1,11 +1,28 @@
-# Flying carriage opening study
+# Flying carriage • full study
 
-[Download the 1080 × 1920 MP4 in a ZIP](https://github.com/gsmktm/CreatorEngine/actions/runs/52965317379/artifacts/18329938235) · [Render and verification](https://github.com/gsmktm/CreatorEngine/actions/runs/52965317379)
+[Download the film and comparison files](https://github.com/gsmktm/CreatorEngine/actions/runs/53002504051/artifacts/18344498268) · [Verified GitHub run](https://github.com/gsmktm/CreatorEngine/actions/runs/53002504051) · [Production lessons](LESSONS.md)
 
-| Frame 0 | Frame 74 | Frame 143 |
+The ZIP includes Carriage.mp4, a side-by-side opening sheet and frames.csv for all 1,524 frames. The render is 1080 × 1920 at 30 fps for 50.8 seconds. The soundtrack is the supplied reference audio. The artwork, rig, illustrative interface and text were built separately. The output is a study for review.
+
+| Opening | Driver | Storyboard |
 |---|---|---|
-| ![Horse close-up](horse-0.jpg) | ![Two motion treatments](horse-74.jpg) | ![Driver and wheel](horse-143.jpg) |
+| ![Horses](full-0.jpg) | ![Grip](full-143.jpg) | ![Panels](full-300.jpg) |
 
-This experiment covers source frames 0–157. GitHub rendered the original atlas and sky with a 24-frame limb cycle, staggered horse phases, turning wheels, suspended flowers, reins, camera movement and caption timing. The comparison uses the supplied film's sound. The simplified upper panel holds one pose. Its illustration, the painted clothing and facial motion, palette and transition still differ from the source. Later tutorial and comparison sequences remain outside this preview.
+| Follow-through | Parallax | Flying city |
+|---|---|---|
+| ![Flower strand](full-1050.jpg) | ![Columns](full-1122.jpg) | ![Whale](full-1320.jpg) |
 
-The MP4 is retained as an Actions artifact. The three rendered frames, timing and source code stay with this branch. Review the hoof silhouettes and bridle at speed before reusing the rig. The transferable techniques belong in the shared guide.
+## Measured timing
+
+Mean absolute grayscale change between adjacent 270 × 480 frames. Rows use inclusive start and exclusive end. The across-frame metric includes camera changes and graphics.
+
+| Range | Source | [First opening](https://github.com/gsmktm/CreatorEngine/actions/runs/52967795666) | Full study |
+|---|---:|---:|---:|
+| 0–30 | 11.34 | 11.61 | 11.21 |
+| 30–96 | 9.26 | 6.25 | 7.53 |
+| 96–158 | 9.64 | 9.78 | 11.17 |
+| 158–1524 | 5.62 | — | 4.06 |
+
+The comparison section still moves less than the source. The driver move is stronger. The ending uses an independently drawn frame without the reference hand. The illustrated gait is an approximation. See the [scene code](../../equine/film.py), [rig](../../equine/pose.py) and [shared workshop](../../workshop/README.md).
+
+The download uses GitHub Actions retention and may require sign-in. The code, assets, review frames and error log remain in this branch.

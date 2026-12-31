@@ -1,0 +1,17 @@
+name: Compare a channel render
+on:
+  workflow_dispatch:
+    inputs:
+      source: {description: Reference MP4 path, type: string, required: true}
+      render: {description: Rendered MP4 path, type: string, required: true}
+      interval: {description: Contact sheet interval in frames, type: number, default: 30}
+permissions:
+  contents: read
+jobs:
+  review:
+    uses: gsmktm/CreatorEngine/.github/workflows/channel-compare.yml@dcce104d4de2ffe7d85b52219eb8a42720fad017
+    with:
+      revision: dcce104d4de2ffe7d85b52219eb8a42720fad017
+      source: ${{ inputs.source }}
+      render: ${{ inputs.render }}
+      interval: ${{ inputs.interval }}

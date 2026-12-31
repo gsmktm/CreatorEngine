@@ -4,6 +4,8 @@
 
 The goal is a cloud workflow for original, code-driven short and long videos across channels. Use 1080p at 30 fps in the requested orientation. Carry over selected techniques only. Each new script needs its own visuals, motion, type and sound. Keep experiments on branches until the owner approves merging.
 
+Read the [shared workshop](workshop/README.md) and [failure log](launch/review/LESSONS.md) before adopting an animation technique. For a matched excerpt, compare presentation timestamps, inspect contact sheets and record any new defect, its cause, fix and scope. Review the result at speed. Avoid carrying the sample's artwork and branding into another channel.
+
 Begin each project with [the direction workflow](direction/README.md) and the current reference selection. The four studies are optional evidence. Keep channel decisions scoped to that project.
 
 Start with [AGENT-RUNBOOK.md](AGENT-RUNBOOK.md) for agent responsibilities, GitHub jobs, release pins and recovery.

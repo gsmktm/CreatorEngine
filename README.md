@@ -24,7 +24,8 @@ Use the optional [motion caller](examples/channel-motion.yml) for skeleton proje
 - [Fresh four-source study](https://github.com/gsmktm/CreatorEngine/actions/runs/52965232739) measured 4,780 frames and transcribed 435 words using CPU Whisper. The archive is an earlier snapshot.
 - [Cut evaluation](https://github.com/gsmktm/CreatorEngine/actions/runs/52965606619) checks sparse editorial landmarks within five native frames. Candidate proposals cover 32 of 33 possible scene changes. The likely-cut filter keeps 30. It also flags 15 of 32 within-scene changes. Inspect those before retiming a shot. These labels cover selected events only.
 - [Motion and edit switches](https://github.com/gsmktm/CreatorEngine/actions/runs/52966038024) checks hierarchy, projection, easing, gravity, option isolation and corrections.
-- [Opening review](launch/review/README.md) shows a 158-frame animation test, its limitations and three frames.
+- [Full carriage review](launch/review/README.md) includes the film download, six frames, technical comparison and remaining visual differences.
+- [Production lessons](workshop/README.md) and the [channel comparison caller](examples/channel-compare.yml) cover reusable compositing techniques and timed visual review.
 
 ## Evidence and examples
 
