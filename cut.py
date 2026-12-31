@@ -9,6 +9,7 @@ import subprocess as sp
 import tempfile
 from pathlib import Path
 import studio
+from edit_options import resolve
 from engine import SIZES, authorize, digest, plan, require
 from study import probe
 
@@ -40,6 +41,7 @@ def seconds(frames):
 
 
 def validate(job):
+    job=resolve(job)
     require(job["mode"] in ("review","automatic"),"Choose a review mode")
     require(job["format"] in SIZES and job["clips"], "Missing clips or aspect ratio")
     require(not set(job)-{"mode","format","clips","tracks","captions","subtitles"},"Unknown option")
@@ -90,6 +92,7 @@ def run(*args):
 
 
 def cut(job,out,mode,approval=None):
+    job=resolve(job)
     rev,records,tracks,captions,total=validate(job)
     require(mode in ("stills","preview","final"),"Unknown output")
     if mode=="final":

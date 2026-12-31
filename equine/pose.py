@@ -80,11 +80,11 @@ def rig(phase):
         attach(surface,wheel,anchor+point,(192,192),-360*phase,scale)
     # Flower strand shares the moving roof anchors.
     d=ImageDraw.Draw(surface)
-    flowers=cable(anchor+[236,94],anchor+[583,94],400,26,.2*sin(tau*phase))
+    flowers=cable(anchor+[105,47],anchor+[371,48],293,26,.24*sin(tau*phase-.65))
     for i,(x,y) in enumerate(flowers):
-        d.ellipse((x-10,y-10,x+10,y+10),fill=("#ce531f" if i%2 else "#ffbf49"),outline="#844618",width=2)
+        d.ellipse((x-7,y-7,x+7,y+7),fill=("#ce531f" if i%2 else "#ffbf49"),outline="#844618",width=2)
     hand=anchor+np.array([277,239])
-    for offset,depth,lag in [(0,.88,.18),(280,1,0)]:
+    for offset,depth,lag in [(25,.88,.18),(270,1,0)]:
         cycle=phase+lag
         root=np.array([offset,125+130*(depth-.88)*6+34*sin(tau*cycle)])
         angle=3*sin(tau*cycle+.4)-4

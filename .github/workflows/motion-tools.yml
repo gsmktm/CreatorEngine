@@ -1,0 +1,45 @@
+name: Motion tools
+on:
+  push:
+    branches: [launch/v1]
+    paths: ['motion-tools/**','.github/workflows/motion-tools.yml']
+  workflow_call:
+    inputs:
+      revision: {type: string, required: true}
+      spec: {type: string, required: true}
+permissions:
+  contents: read
+jobs:
+  bake:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: gsmktm/CreatorEngine
+          ref: ${{ inputs.revision || github.sha }}
+          sparse-checkout: motion-tools
+          path: engine
+          persist-credentials: false
+      - if: inputs.spec
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with: {path: channel, persist-credentials: false}
+      - working-directory: engine/motion-tools
+        run: |
+          npm install --ignore-scripts --no-audit --no-fund
+          node check.mjs
+          cd ..
+          python3 - <<'PY'
+          from edit_options import resolve
+          source = dict(clips=[{"file":"scene.mp4"}], tracks=[{"role":"score"},{"role":"voice"}],
+                        options=dict(music=False,narration=True,captions=False,source_audio=False))
+          a = resolve(source)
+          assert [t["enabled"] for t in a["tracks"]] == [False,True]
+          assert not a["clips"][0]["original_audio"] and "enabled" not in source["tracks"][0]
+          PY
+      - if: inputs.spec
+        env:
+          SPEC: ${{ inputs.spec }}
+        run: node engine/motion-tools/bake.mjs "channel/$SPEC" poses.json
+      - if: inputs.spec
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with: {name: motion, path: poses.json}
