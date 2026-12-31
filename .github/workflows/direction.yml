@@ -52,7 +52,7 @@ jobs:
         source: ${{ fromJSON(needs.intake.outputs.names) }}
     runs-on: ubuntu-24.04
     env:
-      OMP_THREAD_LIMIT: '1'
+      OPENBLAS_NUM_THREADS: '1'
       SOURCE: ${{ matrix.source }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -85,6 +85,10 @@ jobs:
         run: |
           python3 -m venv .study
           .study/bin/pip install -r engine/direction/requirements.txt
+          if python3 -c 'import json,sys; sys.exit(0 if json.load(open(sys.argv[1])).get("speech",True) else 1)' "channel/$BRIEF"; then
+            .study/bin/pip install --index-url https://download.pytorch.org/whl/cpu torch==2.7.1
+            .study/bin/pip install openai-whisper==20250625
+          fi
           .study/bin/pip check
           sudo apt-get update -qq
           sudo apt-get install -y tesseract-ocr-eng libtesseract5
