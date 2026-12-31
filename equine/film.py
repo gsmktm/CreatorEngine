@@ -16,7 +16,8 @@ art=np.array(Image.open(root/"theatre.png").convert("RGBA"))
 drawings=np.array(Image.open(root/"illustrations.png").convert("RGBA"))
 hand=drawings[451:,320:1210].copy()
 # Extend the cut sleeve offscreen along the forearm axis.
-v,u=np.indices((440,890),dtype=np.float32)
+hand=np.pad(hand,((0,0),(330,330),(0,0)))
+v,u=np.indices((440,1550),dtype=np.float32)
 sleeve=cv2.remap(hand,u+.64*v,571-42*np.sin(v*.017)**2,cv2.INTER_LINEAR)
 sleeve[:,:,:3]=(sleeve[:,:,:3]*np.exp(-v[:,:,None]/319)).astype(np.uint8)
 hand=np.vstack((hand[:571],sleeve))
@@ -286,7 +287,7 @@ def finale(i):
                 cv2.circle(framed,(dot-1,side-2),2,(235,191,123),-1,cv2.LINE_AA)
         backdrop=cv2.GaussianBlur(crop(city,270,480,.6,.5),(51,51),17)
         room=cv2.resize((backdrop*.39).astype(np.uint8),(1080,1920))
-        inset(room,framed,hand,540,876,w+118,3*(1-t),(.015,.705),.86)
+        inset(room,framed,hand,540,876,w+118,3*(1-t),(.015,.705),.86*1550/890)
         place(room,team(i),x,y,w*1.1,a)
         out=cv2.addWeighted(out,1-t,room,t,0)
     if i>=1460:
