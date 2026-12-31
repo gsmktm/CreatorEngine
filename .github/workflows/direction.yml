@@ -148,6 +148,26 @@ jobs:
             done
           fi
           node engine/direction/run.mjs "channel/$BRIEF" "$root" reports
+      - name: Validate study coverage and inspect requested timing samples
+        if: needs.intake.outputs.archive == 'false'
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import json,os
+          brief=json.loads((Path("channel")/os.environ["BRIEF"]).read_text())
+          for entry in json.loads(Path("reports/coverage.json").read_text()):
+              folder=Path("reports")/entry["name"]/"measurements"
+              spans=json.loads((folder/"edit-review.json").read_text())["spans"]
+              assert spans[0][0]==0 and spans[-1][1]==entry["covered"]
+              assert all(a<b for a,b in spans)
+              assert all(left[1]==right[0] for left,right in zip(spans,spans[1:]))
+              assert entry["segments"]==entry["lighting"]
+              if brief.get("inspect_words") and entry["words"]:
+                  words=json.loads((folder/"speech.json").read_text())
+                  assert all(w["start"]<=w["end"] for w in words)
+                  assert all(a["start"]<=b["start"] for a,b in zip(words,words[1:]))
+                  print("TIMING",entry["name"],len(spans),json.dumps([w["text"] for w in words[:8]]))
+          PY
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: direction
