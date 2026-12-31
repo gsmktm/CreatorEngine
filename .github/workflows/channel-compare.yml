@@ -1,0 +1,45 @@
+name: Channel comparison
+on:
+  workflow_call:
+    inputs:
+      revision: {type: string, required: true}
+      source: {type: string, required: true}
+      render: {type: string, required: true}
+      interval: {type: number, default: 30}
+  push:
+    branches: [launch/v1]
+    paths: ['workshop/review.py','.github/workflows/channel-compare.yml']
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with: {path: channel, persist-credentials: false}
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: gsmktm/CreatorEngine
+          ref: ${{ inputs.revision || github.sha }}
+          path: engine
+          sparse-checkout: workshop
+          persist-credentials: false
+      - run: pip install av==16.0.1 opencv-python-headless==4.12.0.88
+      - if: github.event_name == 'push' && !inputs.revision
+        run: |
+          python engine/workshop/review.py channel/references/gallery.mp4 channel/references/gallery.mp4 output --interval 125
+          python - <<'PY'
+          import csv
+          with open("output/timing.csv") as file:
+              rows=list(csv.DictReader(file))
+          assert len(rows)==1265
+          assert all(r["source_delta"]==r["render_delta"] and r["source_s"]==r["render_s"] for r in rows)
+          PY
+      - if: inputs.revision
+        env:
+          SOURCE: ${{ inputs.source }}
+          RENDER: ${{ inputs.render }}
+          INTERVAL: ${{ inputs.interval }}
+        run: python engine/workshop/review.py "channel/$SOURCE" "channel/$RENDER" output --interval "$INTERVAL"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with: {name: comparison, path: output/, if-no-files-found: error}
