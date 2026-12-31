@@ -39,7 +39,7 @@ def attach(canvas,image,root,pivot,angle=0,scale=1,shade=1):
     canvas.alpha_composite(tile,tuple(np.rint(root+corner).astype(int)))
 
 # Absolute angles of upper segment, cannon and hoof at eight stride phases.
-FRONT=[(43,41,35),(22,29,24),(-11,8,4),(-33,-22,-31),(-16,-64,-74),(12,-86,-69),(46,-61,-36),(58,0,9)]
+FRONT=[(43,41,35),(22,29,24),(-11,8,4),(-33,-22,-31),(-16,-12,-32),(12,-42,-50),(46,-25,-31),(58,0,9)]
 BACK=[(-28,-21,-18),(-17,-10,-5),(5,32,38),(29,53,48),(31,26,14),(12,2,-1),(-12,-6,-4),(-24,-16,-12)]
 def pose(keys,phase):
     return tuple(periodic(axis,phase) for axis in zip(*keys))
@@ -80,7 +80,7 @@ def rig(phase):
         attach(surface,wheel,anchor+point,(192,192),-360*phase,scale)
     # Flower strand shares the moving roof anchors.
     d=ImageDraw.Draw(surface)
-    flowers=cable(anchor+[105,47],anchor+[371,48],293,26,.24*sin(tau*phase-.65))
+    flowers=cable(anchor+[248,76],anchor+[423,76],197,26,.24*sin(tau*phase-.65))
     for i,(x,y) in enumerate(flowers):
         d.ellipse((x-7,y-7,x+7,y+7),fill=("#ce531f" if i%2 else "#ffbf49"),outline="#844618",width=2)
     hand=anchor+np.array([277,239])
@@ -91,7 +91,7 @@ def rig(phase):
         def world(p): return root+turn(p,angle)*depth
         attach(surface,horse(cycle),root,(0,0),angle,depth,.82 if lag else 1)
         d=ImageDraw.Draw(surface)
-        for point,end in [((260,333),hand),((505,422),anchor+[50,428])]:
+        for point,end in [((266,322),hand),((505,422),anchor+[50,428])]:
             start=world(point)
             pts=cable(start,end,np.linalg.norm(end-start)+1.2,32)
             d.line(pts,fill="#49261c",width=12)

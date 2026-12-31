@@ -1,0 +1,38 @@
+name: Carriage opening review
+on:
+  push:
+    branches: [launch/v1]
+    paths: ['equine/opening.py','.github/workflows/opening.yml']
+permissions:
+  contents: read
+jobs:
+  opening:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with: {persist-credentials: false}
+      - run: |
+          python -m pip install Pillow==11.3.0 numpy==2.2.6 imageio-ffmpeg==0.6.0 av==16.0.1
+          ln -s "$(python -c 'import imageio_ffmpeg;print(imageio_ffmpeg.get_ffmpeg_exe())')" "$RUNNER_TEMP/ffmpeg"
+          export PATH="$RUNNER_TEMP:$PATH"
+          python equine/opening.py
+      - name: Verify full decode, sound and motion
+        run: |
+          python - <<'PY'
+          import av, numpy as np
+          with av.open("opening.mp4") as video:
+              v = video.streams.video[0]
+              assert (v.width,v.height,v.average_rate)==(1080,1920,30)
+              frames = [f.reformat(width=90,height=160,format="gray").to_ndarray().astype(float) for f in video.decode(video=0)]
+              assert len(frames)==158
+              changes = np.abs(np.diff(frames,axis=0)).mean(axis=(1,2))
+              assert changes.min()>.05
+          with av.open("opening.mp4") as audio:
+              assert audio.streams.audio[0].rate==48000
+              samples = np.concatenate([f.to_ndarray().ravel() for f in audio.decode(audio=0)])
+              assert abs(samples).max()>.01
+              assert abs(audio.duration/1e6-158/30)<.08
+          print("Verified",len(frames),"frames",changes.min(),changes.mean())
+          PY
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with: {name: carriage-opening, path: opening.mp4, if-no-files-found: error}
