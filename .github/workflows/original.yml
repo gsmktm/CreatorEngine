@@ -1,6 +1,7 @@
 name: Study original references
 on:
   push:
+    branches: [dev/reference-lab]
     paths: ['analysis/original.py','references/*.mp4','.github/workflows/original.yml']
 permissions:
   contents: read

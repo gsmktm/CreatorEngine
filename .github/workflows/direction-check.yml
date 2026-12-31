@@ -25,3 +25,34 @@ jobs:
             assert.equal(a.windows.reduce((n,w)=>n+w.last-w.first+1,0),a.frames)
           }
           JS
+      - name: Verify contact sheets against native clocks
+        run: |
+          python3 -m venv .check
+          .check/bin/pip install -r direction/requirements.txt
+          .check/bin/python - <<'PY'
+          import gzip, json, shutil
+          from pathlib import Path
+          from direction.observe import measure
+          for source in Path("studies/native").iterdir():
+              if not (source / "frames.jsonl.gz").exists():
+                  continue
+              target = Path("inspection") / source.name
+              target.mkdir(parents=True)
+              raw = gzip.decompress((source / "frames.jsonl.gz").read_bytes())
+              (target / "frames.jsonl").write_bytes(raw)
+              shutil.copyfile(source / "summary.json", target / "summary.json")
+              measure(Path("references") / (source.name + ".mp4"), target)
+              shots = json.loads((target / "segments.json").read_text())
+              sheets = list((target / "sheets").glob("*.jpg"))
+              assert len(sheets) == (len(shots)+3)//4
+              assert shots[0]["first"] == 0 and shots[-1]["end_exclusive"] == len(raw.splitlines())
+              assert all(a["end_exclusive"] == b["first"] for a,b in zip(shots, shots[1:]))
+              print("INSPECT", source.name, len(shots), len(sheets))
+          PY
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: shot-review
+          path: |
+            inspection/*/sheets/*.jpg
+            inspection/*/segments.json
+          if-no-files-found: error

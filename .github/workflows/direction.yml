@@ -72,7 +72,17 @@ jobs:
             analysis
             direction
           persist-credentials: false
-      - run: |
+      - id: fingerprint
+        run: python3 engine/direction/cache.py
+      - id: reuse
+        if: steps.fingerprint.outputs.refresh != 'true'
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: reports/${{ matrix.source }}/measurements
+          key: ${{ steps.fingerprint.outputs.key }}
+      - name: Measure uncached source
+        if: steps.reuse.outputs.cache-hit != 'true'
+        run: |
           python3 -m venv .study
           .study/bin/pip install -r engine/direction/requirements.txt
           .study/bin/pip check

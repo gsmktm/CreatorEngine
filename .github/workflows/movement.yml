@@ -1,6 +1,7 @@
 name: Movement analysis
 on:
   push:
+    branches: [dev/reference-lab]
     paths: ['analysis/*.py','analysis/*.csv','.github/workflows/movement.yml']
 permissions:
   contents: read

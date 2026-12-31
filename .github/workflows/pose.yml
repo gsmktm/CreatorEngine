@@ -1,6 +1,7 @@
 name: Equine pose inspection
 on:
   push:
+    branches: [dev/reference-lab]
     paths: ['equine/**','.github/workflows/pose.yml']
 permissions:
   contents: read

@@ -1,6 +1,7 @@
 name: Speech timing
 on:
   push:
+    branches: [dev/reference-lab]
     paths: ['analysis/speech.py','references/*.mp4','.github/workflows/speech.yml']
 permissions:
   contents: read

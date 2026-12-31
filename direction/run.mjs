@@ -1,5 +1,5 @@
 import {review} from './review.mjs'
-import {readFileSync,writeFileSync,mkdirSync,existsSync} from 'node:fs'
+import {appendFileSync,readFileSync,writeFileSync,mkdirSync,existsSync} from 'node:fs'
 import {join} from 'node:path'
 import {gunzipSync} from 'node:zlib'
 import {createHash} from 'node:crypto'
@@ -35,6 +35,7 @@ for (const shot of plan.shots??[]) {
   }
 }
 mkdirSync(output,{recursive:true})
+const results = []
 for(const [name,study] of sources) {
   const report = review(name, study)
   const expected = brief.expected_frames?.[name]
@@ -43,10 +44,24 @@ for(const [name,study] of sources) {
     throw Error('Unexpected frame coverage for ' + name + ': ' + covered)
   }
   if (brief.mode === 'fresh' && !study.segments.length) throw Error('Missing observations for ' + name)
-  console.log("STUDY", JSON.stringify({name, covered, segments: study.segments.length,
+  results.push({name, covered, segments: study.segments.length,
     words: study.speech.length, matches: report.matches.length, typeRuns: study.type.length,
-    lighting: study.segments.filter(s => s.light_grid?.length === 3).length}))
+    lighting: study.segments.filter(s => s.light_grid?.length === 3).length})
+  console.log("STUDY", JSON.stringify(results.at(-1)))
   writeFileSync(join(output,name+".review.json"),JSON.stringify(report,null,2))
 }
 writeFileSync(join(output,"direction.json"),JSON.stringify(plan,null,2))
 if (!brief.study_only) console.log(plan.project,plan.frames,"frames",plan.shots.map(s=>[s.id,s.selected.map(c=>c.measured.frames)]))
+
+writeFileSync(join(output,"coverage.json"),JSON.stringify(results,null,2))
+if (process.env.GITHUB_STEP_SUMMARY && results.length) {
+  const lines = [
+    "## Source coverage",
+    "|Source|Frames|Candidate shots|Lighting grids|OCR runs|Spoken words|Word matches|",
+    "|---|---:|---:|---:|---:|---:|---:|",
+    ...results.map(r => [r.name,r.covered,r.segments,r.lighting,r.typeRuns,r.words,r.matches].join(" | ")),
+    "",
+    "Check source frames and listen before using a word match or audio cue. Archive data can lack shot grids.",
+  ]
+  appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join("\n")+"\n")
+}
