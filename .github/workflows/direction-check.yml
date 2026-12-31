@@ -33,6 +33,14 @@ jobs:
           import gzip, json, shutil
           from pathlib import Path
           from direction.observe import measure
+          from direction.transcript import align, saved_words
+          from tempfile import TemporaryDirectory
+          with TemporaryDirectory() as tmp:
+              dest = Path(tmp)
+              assert align(Path("references/fastener.mp4"), dest) == "saved-exact-media"
+              assert len(json.loads((dest / "speech.json").read_text())) == 90
+              assert saved_words(Path("references/money.mp4")) == []
+              assert saved_words(dest / "speech.json") == []
           for source in Path("studies/native").iterdir():
               if not (source / "frames.jsonl.gz").exists():
                   continue
@@ -47,12 +55,15 @@ jobs:
               assert len(sheets) == (len(shots)+3)//4
               assert shots[0]["first"] == 0 and shots[-1]["end_exclusive"] == len(raw.splitlines())
               assert all(a["end_exclusive"] == b["first"] for a,b in zip(shots, shots[1:]))
-              print("INSPECT", source.name, len(shots), len(sheets))
+              timeline = list((target / "timeline").glob("*.jpg"))
+              assert timeline
+              print("INSPECT", source.name, len(shots), len(sheets), len(timeline))
           PY
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: shot-review
           path: |
             inspection/*/sheets/*.jpg
+            inspection/*/timeline/*.jpg
             inspection/*/segments.json
           if-no-files-found: error

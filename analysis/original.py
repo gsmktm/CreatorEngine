@@ -1,4 +1,5 @@
 """Measure the presentation interval, motion, lettering and sound of each decoded frame."""
+from contextlib import closing
 import ctypes as C
 import ctypes.util
 import json
@@ -26,6 +27,13 @@ class Reader:
         self.set_image=bind("TessBaseAPISetImage",None,ptr,ptr,C.c_int,C.c_int,C.c_int,C.c_int)
         self.tsv=bind("TessBaseAPIGetTsvText",ptr,ptr,C.c_int)
         self.free=bind("TessDeleteText",None,ptr)
+        self.delete=bind("TessBaseAPIDelete",None,ptr)
+
+    def close(self):
+        if self.handle:
+            self.delete(self.handle)
+            self.handle=None
+
     def words(self,img):
         h,w=img.shape
         self.set_image(self.handle,img.ctypes.data,w,h,1,w)
@@ -57,11 +65,10 @@ def audio(src):
 
 def run(src):
     cv2.setNumThreads(1)
-    reader=Reader()
     start,track=audio(src)
     rows=[]
     prev=None
-    with av.open(src) as media:
+    with closing(Reader()) as reader, av.open(src) as media:
         stream=media.streams.video[0]
         for f in media.decode(stream):
             gray=np.ascontiguousarray(f.to_ndarray(format="gray"))

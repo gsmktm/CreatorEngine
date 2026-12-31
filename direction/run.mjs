@@ -18,7 +18,9 @@ for (const source of [...(brief.sources??[]),...(brief.choices??[]).map(c=>c.sou
   const summary=JSON.parse(readFileSync(join(dir,"summary.json")))
   if (summary.frames!==frames.length || frames.some((r,i)=>r.index!==i || (i && r.seconds<=frames[i-1].seconds))) throw Error("Incomplete or unordered measurements for "+source)
   const read = name => existsSync(join(dir,name)) ? JSON.parse(readFileSync(join(dir,name))) : []
-  sources.set(source,{segments:read("segments.json"),speech:read("speech.json"),frames,duration:summary.end_seconds,hash:createHash("sha256").update(raw).digest("hex"),
+  const origin = join(dir,"speech-origin.txt")
+  const speechOrigin = existsSync(origin) ? readFileSync(origin,"utf8").trim() : "archive or legacy"
+  sources.set(source,{speechOrigin,segments:read("segments.json"),speech:read("speech.json"),frames,duration:summary.end_seconds,hash:createHash("sha256").update(raw).digest("hex"),
       type:JSON.parse(readFileSync(join(dir,"type-runs.json")))})
 }
 const plan=brief.study_only ? {project:brief.project,review:[...sources].map(([source,s])=>({
@@ -44,7 +46,8 @@ for(const [name,study] of sources) {
     throw Error('Unexpected frame coverage for ' + name + ': ' + covered)
   }
   if (brief.mode === 'fresh' && !study.segments.length) throw Error('Missing observations for ' + name)
-  results.push({name, covered, segments: study.segments.length,
+  report.speechOrigin = study.speechOrigin
+  results.push({name, speechOrigin: study.speechOrigin, covered, segments: study.segments.length,
     words: study.speech.length, matches: report.matches.length, typeRuns: study.type.length,
     lighting: study.segments.filter(s => s.light_grid?.length === 3).length})
   console.log("STUDY", JSON.stringify(results.at(-1)))
@@ -57,9 +60,9 @@ writeFileSync(join(output,"coverage.json"),JSON.stringify(results,null,2))
 if (process.env.GITHUB_STEP_SUMMARY && results.length) {
   const lines = [
     "## Source coverage",
-    "|Source|Frames|Candidate shots|Lighting grids|OCR runs|Spoken words|Word matches|",
-    "|---|---:|---:|---:|---:|---:|---:|",
-    ...results.map(r => [r.name,r.covered,r.segments,r.lighting,r.typeRuns,r.words,r.matches].join(" | ")),
+    "|Source|Frames|Candidate shots|Lighting grids|OCR runs|Spoken words|Word matches|Speech source|",
+    "|---|---:|---:|---:|---:|---:|---:|---|",
+    ...results.map(r => [r.name,r.covered,r.segments,r.lighting,r.typeRuns,r.words,r.matches,r.speechOrigin].join(" | ")),
     "",
     "Check source frames and listen before using a word match or audio cue. Archive data can lack shot grids.",
   ]

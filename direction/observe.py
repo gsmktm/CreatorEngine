@@ -8,9 +8,10 @@ import numpy as np
 from scenedetect.detectors import AdaptiveDetector
 
 
-def write_review_sheets(source, folder, segments, rows):
+def write_review_sheets(source, folder, segments, rows, *, timed=False):
     """Show onset, early action, midpoint and exit on one row per candidate shot."""
-    directory = folder / "sheets"
+    directory = folder / ("timeline" if timed else "sheets")
+    label_kind = "Span" if timed else "Shot"
     directory.mkdir(exist_ok=True)
     targets = {}
     for number, shot in enumerate(segments):
@@ -37,7 +38,7 @@ def write_review_sheets(source, folder, segments, rows):
                 x = column * 416 + (416 - width) // 2
                 y = line * 350 + (310 - height) // 2
                 page[y:y+height, x:x+width] = image
-                label = f"Shot {number+1}   f{index}   {rows[index]['seconds']:.3f}s"
+                label = f"{label_kind} {number+1}   f{index}   {rows[index]['seconds']:.3f}s"
                 cv2.putText(page, label, (column * 416 + 22, line * 350 + 334),
                             cv2.FONT_HERSHEY_SIMPLEX, .62, (240, 240, 240), 1, cv2.LINE_AA)
                 if column == 3 and (line == 3 or number == len(segments) - 1):
@@ -82,3 +83,12 @@ def measure(source, folder):
     (folder/"segments.json").write_text(json.dumps(segments,indent=2))
 
     write_review_sheets(source, folder, segments, rows)
+
+    # Independent two-second windows keep slow dissolves and internal action visible.
+    starts = [0]
+    for row in rows:
+        if row["seconds"] >= rows[starts[-1]]["seconds"] + 2:
+            starts.append(row["index"])
+    intervals = [{"first": start, "end_exclusive": end}
+                 for start, end in zip(starts, starts[1:] + [len(rows)])]
+    write_review_sheets(source, folder, intervals, rows, timed=True)
