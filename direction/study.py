@@ -29,10 +29,10 @@ for name in sorted(set(brief.get("sources",[])) | {c["source"] for c in brief.ge
         provenance = "disabled" if not brief.get("speech", True) else "no-audio"
         if brief.get("speech",True) and has_audio:
             try:
-                subprocess.run([sys.executable,str(speech),str(source)],check=True,timeout=900)
+                subprocess.run([sys.executable,str(speech),str(source),brief.get("language","en")],check=True,timeout=900)
             except (subprocess.CalledProcessError,subprocess.TimeoutExpired):
                 print("::warning::Speech processing failed for " + name)
-            provenance = align(source, folder)
+            provenance = align(source, folder, brief.get("language","en"))
         (folder / "speech-origin.txt").write_text(provenance)
         print("Speech timing", name, provenance, flush=True)
         if brief.get("require_speech") and provenance not in ("fresh", "saved-exact-media"):

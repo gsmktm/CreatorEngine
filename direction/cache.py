@@ -13,11 +13,11 @@ if not source.resolve(strict=True).is_relative_to((channel / "references").resol
 with source.open("rb") as media:
     digest = hashlib.file_digest(media, "sha256")
 
-for module in ("analysis/original.py", "analysis/movement.py", "analysis/speech.py",
+for module in ("direction/boundaries.py", "analysis/original.py", "analysis/movement.py", "analysis/speech.py",
                "direction/transcript.py", "direction/saved-words.json",
                "direction/requirements.txt", "direction/study.py", "direction/observe.py"):
     digest.update(hashlib.sha256((Path("engine") / module).read_bytes()).digest())
-settings = [brief.get("speech", True), brief.get("require_speech", False)]
+settings = [brief.get("language", "en"), brief.get("speech", True), brief.get("require_speech", False)]
 digest.update(json.dumps(settings).encode())
 with open(os.environ["GITHUB_OUTPUT"], "a") as outputs:
     print(f"key=study-v1-{name}-{digest.hexdigest()}", file=outputs)

@@ -15,14 +15,14 @@ def saved_words(source):
     return json.loads(index.read_text()).get(digest.hexdigest(), [])
 
 
-def align(source, folder):
+def align(source, folder, language="en"):
     path = folder / "speech.json"
     words = json.loads(path.read_text()) if path.exists() else []
     if words and median(w.get("confidence", 0) for w in words) >= 0.6:
         return "fresh"
     if words:
         path.replace(folder / "speech-needs-review.json")
-    words = saved_words(source)
+    words = saved_words(source) if language in ("en", "auto") else []
     if words:
         path.write_text(json.dumps(words))
         return "saved-exact-media"

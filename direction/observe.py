@@ -6,6 +6,10 @@ import av
 import cv2
 import numpy as np
 from scenedetect.detectors import AdaptiveDetector
+if __package__:
+    from .boundaries import descriptor, detect
+else:
+    from boundaries import descriptor, detect
 
 
 def write_review_sheets(source, folder, segments, rows, *, timed=False):
@@ -51,12 +55,14 @@ def measure(source, folder):
     rows = [json.loads(line) for line in (folder / "frames.jsonl").read_text().splitlines()]
     detector = AdaptiveDetector(min_scene_len=5)
     cuts = {0}
+    features = []
     with av.open(str(source)) as media:
         for index, frame in enumerate(media.decode(video=0)):
             record = rows[index]
             if abs(frame.time - record["seconds"]) > .0001:
                 raise ValueError("Frame clock mismatch")
             image = cv2.resize(frame.to_ndarray(format="bgr24"), (360, max(3,round(120*frame.height/frame.width)*3)), interpolation=cv2.INTER_AREA)
+            features.append(descriptor(image))
             cuts.update(int(cut) for cut in detector.process_frame(index, image))
             gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
             zones = gray.reshape(3, -1, 3, 120).mean(axis=(1, 3))
@@ -66,6 +72,7 @@ def measure(source, folder):
     if index + 1 != len(rows):
         raise ValueError("Frame count mismatch")
     (folder / "observations.jsonl").write_text("".join(json.dumps(row)+"\n" for row in rows))
+    cuts = detect(rows, features, cuts, folder)
     boundaries = sorted(cuts | {len(rows)})
     segments = []
     for begin, end in zip(boundaries, boundaries[1:]):
