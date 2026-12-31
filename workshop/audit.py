@@ -36,6 +36,7 @@ def audit(reference, movie, stops, marks):
         change = [cv2.resize(v[1],(6,10),interpolation=cv2.INTER_AREA) for v in values]
         row=dict(frame=i,time=pair[0][0], colour=cv2.absdiff(values[0][2],values[1][2]).mean(),
                  activity=cv2.absdiff(*change).mean(),luma=abs(prior[0].mean()-prior[1].mean()),
+                 signed_luma=prior[1].mean()-prior[0].mean(),
                  source_motion=values[0][1].mean(),render_motion=values[1][1].mean())
         rows.append(row)
         if i in marks:

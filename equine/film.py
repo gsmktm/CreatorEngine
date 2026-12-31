@@ -218,7 +218,9 @@ def comparison(i):
     out=skyward(i)
     glow(out,(238,345),333,(108,69,35))
     falloff(out,1200,1920,.45)
-    if i<1010: out=cv2.convertScaleAbs(out,alpha=.926)
+    if i<1010:
+        out=cv2.convertScaleAbs(out,alpha=1.038,beta=8)
+        glow(out,(232,345),259,(67,50,11))
     top=out[:610].copy()
     bottom=top.copy()
     if i<1010:
@@ -228,8 +230,8 @@ def comparison(i):
             cx=810-336*pos if i<923 else 474+245*pos
             # Matched backgrounds isolate the change in easing.
             for offset in (-2100,0,2100):
-                place(img,cloud,((i*18)%2100)-490+offset,533,1250,opacity=.79)
-            place(img,team(i),cx,320+56*sin(i*.149),855,2.4*sin(i*.084))
+                place(img,cloud,((i*27)%2100)-490+offset,517,1470,opacity=.82)
+            place(img,team(i),cx,320+56*sin(i*.149),897,2.4*sin(i*.084))
     elif i<1081:
         for k,img in enumerate([top,bottom]):
             amplitude=1.22*exp(-(i-1010)/40)*sin((i-1010)*.31) if k else 0

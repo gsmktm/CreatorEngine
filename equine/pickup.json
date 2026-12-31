@@ -12,10 +12,12 @@
     "1235 1524"
   ],
   "replace": [
+    "812 1010",
     "1235 1524"
   ],
   "frames": 1524,
   "width": 1080,
   "height": 1920,
-  "fps": 30
+  "fps": 30,
+  "parent": "1eecf5fcd74f968dc79899c283b23caaff909f33"
 }

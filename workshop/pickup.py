@@ -9,7 +9,7 @@ def select(spec):
     ranges=spec["ranges"]
     prior=""
     selected=ranges
-    if spec.get("base") and spec["base"]==os.environ.get("PARENT"):
+    if spec.get("base") and spec.get("parent",spec["base"])==os.environ.get("PARENT"):
         run=str(int(spec["run"]))
         info=query("runs/"+run)
         assets=query("runs/"+run+"/artifacts?per_page=100")["artifacts"]
