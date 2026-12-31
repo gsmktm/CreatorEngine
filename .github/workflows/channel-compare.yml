@@ -5,6 +5,7 @@ on:
       revision: {type: string, required: true}
       source: {type: string, required: true}
       render: {type: string, required: true}
+      audit_spec: {type: string, default: ''}
       interval: {type: number, default: 30}
   push:
     branches: [launch/v1]
@@ -28,10 +29,14 @@ jobs:
       - if: github.event_name == 'push' && !inputs.revision
         run: |
           python engine/workshop/review.py channel/references/gallery.mp4 channel/references/gallery.mp4 output --interval 125
+          (cd output && python ../engine/workshop/audit.py ../channel/references/carriage.mp4 ../channel/references/carriage.mp4 ../channel/equine/audit.json > ranges.txt)
           python - <<'PY'
           import csv
           with open("output/timing.csv") as file:
               rows=list(csv.DictReader(file))
+          with open("output/audit.csv") as report:
+              data=list(csv.DictReader(report))
+          assert len(data)==1524 and all(float(r["activity"])==float(r["luma"])==float(r["colour"])==0 for r in data)
           assert len(rows)==1265
           assert all(r["source_delta"]==r["render_delta"] and r["source_s"]==r["render_s"] for r in rows)
           PY
@@ -41,5 +46,12 @@ jobs:
           RENDER: ${{ inputs.render }}
           INTERVAL: ${{ inputs.interval }}
         run: python engine/workshop/review.py "channel/$SOURCE" "channel/$RENDER" output --interval "$INTERVAL"
+      - if: inputs.audit_spec
+        working-directory: output
+        env:
+          SOURCE: ${{ inputs.source }}
+          RENDER: ${{ inputs.render }}
+          SPEC: ${{ inputs.audit_spec }}
+        run: python ../engine/workshop/audit.py "../channel/$SOURCE" "../channel/$RENDER" "../channel/$SPEC" > ranges.txt
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with: {name: comparison, path: output/, if-no-files-found: error}
