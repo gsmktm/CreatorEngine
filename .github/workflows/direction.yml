@@ -7,6 +7,9 @@ on:
     inputs:
       revision: {type: string, required: true}
       brief: {type: string, required: true}
+concurrency:
+  group: direction-${{ github.workflow }}-${{ github.ref }}-${{ inputs.brief || 'launch/request.json' }}
+  cancel-in-progress: true
 permissions:
   contents: read
 env:
@@ -53,7 +56,13 @@ jobs:
       SOURCE: ${{ matrix.source }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with: {path: channel, persist-credentials: false}
+        with:
+          path: channel
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /${{ env.BRIEF }}
+            /references/${{ matrix.source }}.mp4
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: gsmktm/CreatorEngine

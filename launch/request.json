@@ -8,5 +8,11 @@
     "carriage"
   ],
   "speech": true,
-  "mode": "archive"
+  "mode": "fresh",
+  "expected_frames": {
+    "money": 785,
+    "fastener": 1206,
+    "gallery": 1265,
+    "carriage": 1524
+  }
 }

@@ -36,7 +36,17 @@ for (const shot of plan.shots??[]) {
 }
 mkdirSync(output,{recursive:true})
 for(const [name,study] of sources) {
-  writeFileSync(join(output,name+".review.json"),JSON.stringify(review(name,study),null,2))
+  const report = review(name, study)
+  const expected = brief.expected_frames?.[name]
+  const covered = report.windows.reduce((sum, w) => sum + w.last - w.first + 1, 0)
+  if (covered !== study.frames.length || (expected !== undefined && expected !== covered)) {
+    throw Error('Unexpected frame coverage for ' + name + ': ' + covered)
+  }
+  if (brief.mode === 'fresh' && !study.segments.length) throw Error('Missing observations for ' + name)
+  console.log("STUDY", JSON.stringify({name, covered, segments: study.segments.length,
+    words: study.speech.length, matches: report.matches.length, typeRuns: study.type.length,
+    lighting: study.segments.filter(s => s.light_grid?.length === 3).length}))
+  writeFileSync(join(output,name+".review.json"),JSON.stringify(report,null,2))
 }
 writeFileSync(join(output,"direction.json"),JSON.stringify(plan,null,2))
 if (!brief.study_only) console.log(plan.project,plan.frames,"frames",plan.shots.map(s=>[s.id,s.selected.map(c=>c.measured.frames)]))
