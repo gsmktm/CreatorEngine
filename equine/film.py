@@ -8,13 +8,18 @@ from PIL import Image
 from pose import rig, atlas
 from workshop.stage import place, label, crop, split, captions, overshoot
 from workshop.motion import smooth, whip, ribbon
-from workshop.direction import track,glow,inset,falloff,streak
+from workshop.direction import require_visible,track,glow,inset,falloff,streak
 from math import sin, cos, pi, exp
 cv2.setNumThreads(1)
 root=Path(__file__).parent
 art=np.array(Image.open(root/"theatre.png").convert("RGBA"))
 drawings=np.array(Image.open(root/"illustrations.png").convert("RGBA"))
 hand=drawings[451:,320:1210].copy()
+# Extend the cut sleeve offscreen along the forearm axis.
+v,u=np.indices((440,890),dtype=np.float32)
+sleeve=cv2.remap(hand,u+.64*v,571-42*np.sin(v*.017)**2,cv2.INTER_LINEAR)
+sleeve[:,:,:3]=(sleeve[:,:,:3]*np.exp(-v[:,:,None]/319)).astype(np.uint8)
+hand=np.vstack((hand[:571],sleeve))
 sky=np.array(Image.open(root/"sky.png").convert("RGB"))
 city=art[491:764,20:1510,:3].copy()
 cloud=art[779:1024].copy()
@@ -45,7 +50,7 @@ def skyward(i,h=1920):
 
 def fly(i,close=0,wide=1):
     view=skyward(i)
-    width=round(3140-2040*wide+2320*close)
+    width=round(2900-1800*wide+2290*close)
     x=535+(1295-(559+736*wide+704*close))*width/2600
     y=819+(700-(526+78*wide-136*close))*width/2600
     place(view,team(i+4),x+27*sin(i*.057),y+64*sin(i*.102)-104*(1-wide),width,1.5*sin(i*.055))
@@ -204,7 +209,7 @@ def night(i):
 def ocean(i):
     out=night(i)
     for k in range(3):
-        place(out,cloud,540+((i*(6+5*k)+540*k)%1260)-630,1180+345*k,2470)
+        place(out,cloud,540+540*sin(i*(.006+.004*k)+k),1180+345*k,2470)
     falloff(out,1200,1920,.39)
     return out
 
@@ -212,6 +217,7 @@ def comparison(i):
     out=skyward(i)
     glow(out,(238,345),333,(108,69,35))
     falloff(out,1200,1920,.45)
+    if i<1010: out=cv2.convertScaleAbs(out,alpha=.926)
     top=out[:610].copy()
     bottom=top.copy()
     if i<1010:
@@ -220,14 +226,16 @@ def comparison(i):
             pos=t if k==0 else (smooth(0,1,t) if i<923 else overshoot(t))
             cx=810-336*pos if i<923 else 474+245*pos
             # Matched backgrounds isolate the change in easing.
-            place(img,cloud,((i*18)%2100)-490,533,1250,opacity=.79)
-            place(img,team(i),cx,320+48*sin(i*.115),855,2.4*sin(i*.084))
+            for offset in (-2100,0,2100):
+                place(img,cloud,((i*18)%2100)-490+offset,533,1250,opacity=.79)
+            place(img,team(i),cx,320+56*sin(i*.149),855,2.4*sin(i*.084))
     elif i<1081:
         for k,img in enumerate([top,bottom]):
             amplitude=1.22*exp(-(i-1010)/40)*sin((i-1010)*.31) if k else 0
             group=np.array(rig((i%22)/22,amplitude)) if k else team(i)
-            place(img,group,-234,365+25*sin(i*.1),4090)
-        place(out,team(i),-234,975+25*sin(i*.1),4090)
+            require_visible((1895,380),(2600,1400),(-234,807+25*sin(i*.1)),4090,(1080,610),100)
+            place(img,group,-234,807+25*sin(i*.1),4090)
+        place(out,group,-234,1417+25*sin(i*.1),4090)
     else:
         top=columns(i,False)
         bottom=columns(i,True)
@@ -236,7 +244,7 @@ def comparison(i):
         if i>=1185:
             incoming=ocean(i)
             place(incoming,whale,523,661,1340,-4)
-            for img,start,stop,off in [(top,1185,1206,0),(bottom,1194,1213,610),(out[1220:],1194,1213,1220)]:
+            for img,start,stop,off in [(top,1187,1206,0),(bottom,1194,1213,610),(out[1220:],1194,1213,1220)]:
                 t=smooth(start,stop,i)
                 pan=round(t*1080)
                 tile=incoming[off:off+len(img)]
@@ -245,8 +253,11 @@ def comparison(i):
     return out
 
 def finale(i):
-    out=ocean(i) if i<1376 else night(i)
-    x,y,w=track(i,[(1235,526,719,1320),(1314,547,765,1430),(1335,360,1040,2420),(1357,198,1510,4150),(1385,-570,2900,4700)])
+    out=ocean(i) if i<1382 else night(i)
+    if 1365<i<1382:
+        p=smooth(1365,1382,i)
+        out=cv2.addWeighted(out,1-p,night(i),p,0)
+    x,y,w=track(i,[(1235,526,871,1190),(1314,547,874,1220),(1335,360,1040,2420),(1357,198,1510,4150),(1385,-570,2900,4700)])
     if i<1385:
         body=np.array(ribbon(Image.fromarray(whale),925,1500,i/43,40))
         place(out,body,x,y+28*sin(i*.101),w,-4+3*sin(i*.09))
@@ -269,9 +280,13 @@ def finale(i):
         framed=cv2.resize(framed[467:1309],(w,h))
         for thickness,color in [(8,(45,23,11)),(8,(212,174,101)),(29,(106,64,40)),(7,(174,123,64)),(7,(61,35,23))]:
             framed=cv2.copyMakeBorder(framed,thickness,thickness,thickness,thickness,cv2.BORDER_CONSTANT,value=color)
+        for side in (22,framed.shape[0]-23):
+            for dot in range(24,framed.shape[1]-20,20):
+                cv2.circle(framed,(dot,side),5,(164,115,70),-1,cv2.LINE_AA)
+                cv2.circle(framed,(dot-1,side-2),2,(235,191,123),-1,cv2.LINE_AA)
         backdrop=cv2.GaussianBlur(crop(city,270,480,.6,.5),(51,51),17)
         room=cv2.resize((backdrop*.39).astype(np.uint8),(1080,1920))
-        inset(room,framed,hand,540,876,w+118,3*(1-t),(.015,.63),.86)
+        inset(room,framed,hand,540,876,w+118,3*(1-t),(.015,.705),.86)
         place(room,team(i),x,y,w*1.1,a)
         out=cv2.addWeighted(out,1-t,room,t,0)
     if i>=1460:

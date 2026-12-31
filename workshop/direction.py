@@ -45,3 +45,11 @@ def streak(scene,center,amount):
         layer=cv2.warpAffine(scene,mat,(w,h))
         cv2.addWeighted(result,n/(n+1),layer,1/(n+1),0,dst=result)
     return result
+
+def require_visible(point,source_size,center,width,viewport,margin=0):
+    """Assert a local landmark is visible in a straight-on camera crop."""
+    x,y=(point[n]-source_size[n]/2 for n in (0,1))
+    scale=width/source_size[0]
+    px,py=center[0]+x*scale,center[1]+y*scale
+    if not (margin<=px<viewport[0]-margin and margin<=py<viewport[1]-margin):
+        raise ValueError(f"Landmark outside shot at {px:.1f},{py:.1f}")

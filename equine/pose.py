@@ -71,6 +71,7 @@ def limb(surface,base,phase,hind,shade):
         root+=step
     return root
 
+@lru_cache(48)
 def horse(phase):
     surface=Image.new("RGBA",(1830,1210))
     for hind,x in [(True,960),(False,450)]:
