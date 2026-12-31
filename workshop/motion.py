@@ -11,7 +11,16 @@ def despill(rgb, protected=None):
     excess = green-neutral
     alpha = np.clip((135-excess)/109,0,1)
     alpha = alpha*alpha*(3-2*alpha)
-    limit = neutral + 1
+    # Reconstruct mixed foreground colour from nearby opaque fibres.
+    # Limit chroma even on isolated strands with no interior sample.
+    opaque = ((excess<0)&(alpha>.99)).astype(np.float32)
+    weight = cv2.GaussianBlur(opaque,(13,13),3)
+    mixed = np.clip((excess+2)/36,0,1)*np.clip(weight*10,0,1)
+    colour = cv2.GaussianBlur(pixels*opaque[:,:,None],(13,13),3)
+    target = colour/np.maximum(.001,weight[:,:,None])
+    pixels[:] = pixels*(1-mixed[:,:,None])+target*mixed[:,:,None]
+    limit = np.maximum(red,blue)
+    limit = np.where(excess>0,np.minimum(limit,.67*red+.33*blue),limit)
     if protected is not None:
         # Only preserve explicitly painted dark surfaces, never bright backing.
         keep = protected & (green<125) & (excess<50)

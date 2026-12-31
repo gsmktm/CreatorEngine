@@ -48,7 +48,7 @@ def captions(canvas,i,cues,y=1254):
     for start,end,text in cues:
         if start<=i<end:
             enter=smooth(start-1,start+3,i)
-            label(canvas,text,540,y+round(26*(1-enter)),round(52+5*enter),"#10130b","#d6ff00",width=968)
+            label(canvas,text,540,y+round(26*(1-enter)),round(47+4*enter),"#10130b","#d6ff00",width=968)
             break
 
 def split(top,bottom,first,second):

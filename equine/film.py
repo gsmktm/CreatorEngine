@@ -26,10 +26,10 @@ paper=np.clip(rng.normal(0,3,(1920,1080)), -8,8).astype(np.int16)
 
 @lru_cache(30)
 def actor(k):
-    return np.array(rig(k/30))
+    return np.array(rig(k/22))
 
 def team(i):
-    return actor(int(i)%30)
+    return actor(int(i)%22)
 
 def canvas(rgb=(11,13,15),height=1920):
     return np.full((height,1080,3),rgb,np.uint8)
@@ -42,11 +42,11 @@ def skyward(i,h=1920):
 
 def fly(i,close=0,wide=1):
     view=skyward(i)
-    width=round(2870-1790*wide+2210*close)
-    x=535+(1295-(522+773*wide+744*close))*width/2600
-    y=832+(700-(510+120*wide-195*close))*width/2600
-    place(view,team(i+4),x+27*sin(i*.057),y+24*sin(i*.092),width,1.5*sin(i*.055))
-    place(view,cloud,380+530*sin(.019*i),1585,2620,opacity=.91)
+    width=round(2900-1830*wide+2470*close)
+    x=535+(1295-(559+736*wide+704*close))*width/2600
+    y=819+(700-(526+78*wide-136*close))*width/2600
+    place(view,team(i+4),x+27*sin(i*.057),y+43*sin(i*.102),width,1.5*sin(i*.055))
+    place(view,cloud,405+670*sin(.035*i),1620+70*sin(.049*i),2710,opacity=.91)
     return view
 
 def sketch(image):
@@ -67,17 +67,22 @@ def panel(number):
         if number==1: place(board,team(8),-357,536,3180)
         if number==4: place(board,team(15),1350,440,2900)
     elif number==2: board=crop(city,1080,640,.29)
+    elif number==5:
+        board=crop(city,1080,640,.75)
+        place(board,team(11),505,355,873)
     else:
         place(board,whale,540,320,1030)
     return sketch(board)
 
 def opening(i):
-    wide=smooth(15,33,i)
-    close=smooth(102,138,i)
+    wide=smooth(14,32,i)
+    close=smooth(104,131,i)
     scene=fly(i,close,wide)
     height=round(620*(smooth(24,43,i)-smooth(93,110,i)))
     if height>5:
-        top=crop(panel(0),1080,620,.5+.42*sin(i*.041),.5,1.16)
+        top=crop(panel(0),1080,620,.5+.42*sin(i*.07),.5+.47*cos(i*.08),1.31)
+        # The foreground and distant planes move at separate rates.
+        place(scene,cloud,-650+21*(i-24),1441+42*sin(.075*i),1860,opacity=.55)
         scene=split(top[620-height:],scene[height:],"Not directed","Directed")
     return scene
 
@@ -99,7 +104,10 @@ def tutorial(i):
         place(out,prev[382:1082],540,610,1080-335*t,opacity=1-t)
         if t>.15:
             y=round(635+100*(1-t))
-            label(out,"✳  Hello, night owl",540,y-163,67,"#f3e4d1",serif=True)
+            label(out,"Hello, night owl",570,y-163,67,"#f3e4d1",serif=True)
+            for spoke in range(12):
+                a=spoke*pi/6+i*.02
+                cv2.line(out,(235,y-163),(235+int(32*cos(a)),y-163+int(32*sin(a))),(212,103,73),6,cv2.LINE_AA)
             cv2.rectangle(out,(70,y-45),(1010,y+255),(39,39,38),-1)
             count=round(smooth(172,236,i)*121)
             for j,line in enumerate(["Two horses pull a carriage through", "the clouds. It lands in a city, then", "flies above a whale carrying a town."]):
@@ -140,10 +148,10 @@ def tutorial(i):
         out[:height]=view[:height]
         cutout=np.asarray(atlas())
         layers=[(cutout[:533],457,705,713),(cutout[540:,425:1140],795,849,394),
-                (cutout[542:,:426],386,932,246),(cutout[601:,1140:],904,953,167)]
+                (cutout[542:,:426],386,932,246),(cutout[601:,1140:],849,964,154)]
         explode=sin(pi*t)
         for k,(item,x,y,w) in enumerate(layers):
-            place(out,item,x+(x-540)*.75*explode,y+(y-839)*2*explode,w,(k-1)*7*explode,1-smooth(703,737,i))
+            place(out,item,x+(x-540)*.18*explode,y+(y-839)*1.43*explode,w,(k-1)*7*explode,1-smooth(703,737,i))
         if i>703:
             place(out,team(i),540,790,920+110*smooth(737,800,i),opacity=smooth(703,737,i))
             place(out,cloud,300+520*sin(i*.034),1410,2400,opacity=smooth(712,779,i))
@@ -176,8 +184,8 @@ def comparison(i):
     elif i<1081:
         for k,img in enumerate([top,bottom]):
             amplitude=1.22*exp(-(i-1010)/40)*sin((i-1010)*.31) if k else 0
-            group=np.array(rig((i%30)/30,amplitude)) if k else team(i)
-            place(img,group,-520,961+22*sin(i*.1),4070)
+            group=np.array(rig((i%22)/22,amplitude)) if k else team(i)
+            place(img,group,-351,825+25*sin(i*.1),3580)
     else:
         top=columns(i,False)
         bottom=columns(i,True)
@@ -213,7 +221,8 @@ def finale(i):
         framed=crop(out,w,h,.5,.27)
         for thickness,color in [(8,(45,23,11)),(11,(238,196,106)),(28,(121,68,30)),(9,(232,177,96))]:
             framed=cv2.copyMakeBorder(framed,thickness,thickness,thickness,thickness,cv2.BORDER_CONSTANT,value=color)
-        out=plate(i)
+        backdrop=cv2.GaussianBlur(crop(city,270,480,.6,.5),(31,31),10)
+        out=cv2.resize((backdrop*.47).astype(np.uint8),(1080,1920))
         place(out,framed,540,853,w+112,-6*t)
     if i>=1450:
         h=round(1920*smooth(1450,1478,i))
@@ -228,7 +237,7 @@ def render(i):
     elif i<812: out=tutorial(i)
     elif i<1235: out=comparison(i)
     else: out=finale(i)
-    captions(out,i,cues)
+    captions(out,i,cues,1248)
     return out
 
 if __name__=="__main__":

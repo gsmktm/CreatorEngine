@@ -14,7 +14,12 @@ from workshop.motion import despill, ribbon, joint_patch
 def atlas():
     original = Image.open(Path(__file__).with_name("parts.png"))
     y,x = np.indices((original.height, original.width))
-    return despill(original,(y>550)&(x>=432)&(x<1140))
+    cleaned = despill(original,(y>550)&(x>=432)&(x<1140))
+    hair = np.asarray(cleaned,dtype=np.int16)[:534,920:]
+    visible = hair[:,:,3] > 10
+    spill = (hair[:,:,1] - np.maximum(hair[:,:,0],hair[:,:,2]))[visible]
+    assert len(spill) and spill.max() <= 1, "Green spill in tail matte"
+    return cleaned
 
 @lru_cache(None)
 def cut(box):
@@ -69,7 +74,7 @@ def limb(surface,base,phase,hind,shade):
 def horse(phase):
     surface=Image.new("RGBA",(1830,1210))
     for hind,x in [(True,960),(False,450)]:
-        limb(surface,(x,540),phase+.235,hind,.62)
+        limb(surface,(x,540),phase+.205,hind,.62)
     body=cut((0,0,1536,534))
     tail=Image.new("RGBA",(640,635))
     tail.paste(body.crop((920,0,1536,534)),(0,50))
@@ -94,7 +99,7 @@ def rig(phase, swing=0):
     hand=anchor+np.array([277,239])
     for offset,depth,lag in [(36,.91,.31),(318,1,0)]:
         cycle=phase+lag
-        root=np.array([offset,137+110*(depth-.88)*6+22*sin(tau*cycle-.6)])
+        root=np.array([offset,137+110*(depth-.88)*6+28*sin(tau*cycle-.6)])
         angle=2.2*sin(tau*cycle+.4)-3
         def world(p): return root+turn(p,angle)*depth
         attach(surface,horse(cycle),root,(0,0),angle,depth,.82 if lag else 1)

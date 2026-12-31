@@ -2,7 +2,7 @@ name: Full carriage study
 on:
   push:
     branches: [launch/v1]
-    paths: ['equine/film.py','equine/cues.json','workshop/stage.py','.github/workflows/full-film.yml']
+    paths: ['equine/pose.py','workshop/motion.py','equine/film.py','equine/cues.json','workshop/stage.py','.github/workflows/full-film.yml']
 permissions:
   contents: read
 concurrency:
