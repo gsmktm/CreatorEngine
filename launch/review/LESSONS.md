@@ -9,5 +9,14 @@
 | Weak comparison panel | A flat background gave few cues to depth | Separated foreground clouds, changed travel rates and added comparison examples of easing, settling, delayed motion, columns and a blurred transition. |
 | Empty square in a title | The selected font lacked a symbol | Drew the radial mark from lines. Inspect every language and glyph at delivery resolution. |
 | Wheel cropped in the asset view | Exploded layout moved its rightmost part beyond the frame | Reduced the horizontal travel and moved the wheel inward. |
+| Bright clouds under the street | The split composited only the first two panels | Continue the street texture under the lower panel and apply local exposure falloff. |
+| Identical art in sketch and finished view | A filter on the finished plate retained its silhouette and details | Author simpler boards separately. Check the storyboard crop before reusing a wide drawing in a narrow tile. |
+| Animated detail outside the crop | The pivot was valid in atlas space but projected above the close-up | Add a camera-space landmark check in each split panel. For moving parts add dynamic endpoints when available. |
+| Wrist cut off above the bottom edge | A transparent support asset ended inside the viewport at the smallest scale | Continue the sleeve along the arm axis. Pad the matte on both sides before extending it and preserve the original pixel scale. Inspect the minimum prop size as well as entry. |
+| Subject stuck to a framed painting | The whole scene was flattened before the exit | Build the picture and its physical support together. Pass the exiting subject in front with a separate track. |
+| Cloud jumps on wrap | A single plane reset its position inside the shot | Use a continuous path or an adjacent repeat beyond the visible region. |
+| Slow secondary movement render | Changing an ornament recomputed the whole animal | Cache poses separately where identical inputs recur. Bound memory per worker. |
 
-The source uses a tutorial interface, illustrated boards and an ending with a hand and frame. This version builds its own interface and panels, illustrates the closing frame without the hand, and retains the supplied soundtrack. The actor artwork, camera trajectory and typography differ. The visual comparison is sampled and the metric comparison spans the full timeline. A successful decode cannot establish a creative match.
+The first attempt to balance exposure in the two sky panels lowered the gain. Mean absolute error increased to 17.88 in the first interval and 19.07 in the second. Absolute errors hide which image is darker. Check signed luminance, foreground area and histogram clipping before adjusting the grade.
+
+The study retains the supplied soundtrack. The visual comparison is sampled and the metric comparison spans the full timeline. Successful decoding alone cannot establish a creative match.

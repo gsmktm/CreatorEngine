@@ -48,3 +48,9 @@ One conversation is sufficient. Read the creator's latest choices first. Group a
 ## Output review
 
 Use [the workshop](../../../workshop/README.md) for matte cleanup, hinge overlap, secondary motion, placement, lighting checks and comparison. Read [the defects found in production](../../../launch/review/LESSONS.md). Run the channel comparison on aligned clips. Measure both the source and output around action changes. Correct the underlying motion or artwork before revisiting transitions. Keep approval scoped to the reviewed revision.
+
+## Match a new reference and preserve the diagnosis
+
+Read the [shot validation procedure](../../../workshop/README.md#direct-and-validate-a-shot) and [review log](../../../launch/review/LESSONS.md). Produce a channel-owned shot list. Use separate channels for subject motion, camera, relative depth, masks, contact anchors, text and sound. For every visual beat, identify the reference time, the corresponding planned change, a visible landmark and a test. Preserve a before frame as evidence when a shot fails. Avoid global recolouring to compensate for one mismatched background.
+
+For frame-aligned exports run the comparison workflow with audit_spec. Compare the baseline and revision using the same shot boundaries. Rank errors by shot, review the peaks and both sides of cuts, then inspect joint contact, silhouette, occlusion and audio at playback speed. If playback was unavailable, report the scope of the measured and visual checks. Record regressions as well as improvements. Send only transferable code, constraints and error patterns back to the workshop. Keep local art and editorial decisions with the channel. Report which elements were generated, which were animated in code and which audio came from the source.

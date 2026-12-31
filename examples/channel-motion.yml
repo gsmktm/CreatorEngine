@@ -10,7 +10,7 @@ permissions:
   contents: read
 jobs:
   motion:
-    uses: gsmktm/CreatorEngine/.github/workflows/motion-tools.yml@dcce104d4de2ffe7d85b52219eb8a42720fad017
+    uses: gsmktm/CreatorEngine/.github/workflows/motion-tools.yml@d9c648acafe370120a5988c506582d651fd0d8b6
     with:
-      revision: dcce104d4de2ffe7d85b52219eb8a42720fad017
+      revision: d9c648acafe370120a5988c506582d651fd0d8b6
       spec: ${{ inputs.spec }}
