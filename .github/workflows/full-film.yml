@@ -2,7 +2,7 @@ name: Full carriage study
 on:
   push:
     branches: [launch/v1]
-    paths: ['equine/pose.py','workshop/motion.py','equine/film.py','equine/cues.json','workshop/stage.py','.github/workflows/full-film.yml']
+    paths: ['workshop/direction.py','equine/illustrations.png','equine/pose.py','workshop/motion.py','equine/film.py','equine/cues.json','workshop/stage.py','.github/workflows/full-film.yml']
 permissions:
   contents: read
 concurrency:
@@ -45,6 +45,7 @@ jobs:
           for part in clips/*.mp4; do echo "file '$part'"; done > parts.txt
           test "$(wc -l < parts.txt)" = 8
           "$(python -c 'import imageio_ffmpeg;print(imageio_ffmpeg.get_ffmpeg_exe())')" -loglevel error -f concat -safe 0 -i parts.txt -i references/carriage.mp4 -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -ar 48000 -b:a 192k -t 50.8 -movflags +faststart Carriage.mp4
+          python workshop/audit.py references/carriage.mp4 Carriage.mp4 equine/audit.json
           python workshop/compare.py references/carriage.mp4 Carriage.mp4 1524
           python - <<'PY'
           import av
@@ -61,3 +62,5 @@ jobs:
             Carriage.mp4
             comparison.jpg
             frames.csv
+            audit.csv
+            review-*.jpg
