@@ -17,7 +17,10 @@ jobs:
         with:
           repository: gsmktm/CreatorEngine
           ref: ${{ inputs.revision || github.sha }}
-          sparse-checkout: motion-tools
+          sparse-checkout: |
+            motion-tools
+            studies/native
+            analysis
           path: engine
           persist-credentials: false
       - if: inputs.spec
@@ -28,6 +31,7 @@ jobs:
           npm install --ignore-scripts --no-audit --no-fund
           node check.mjs
           cd ..
+          python3 motion-tools/benchmark.py
           python3 - <<'PY'
           from edit_options import resolve
           source = dict(clips=[{"file":"scene.mp4"}], tracks=[{"role":"score"},{"role":"voice"}],

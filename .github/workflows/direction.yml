@@ -39,6 +39,7 @@ jobs:
             analysis
             direction
             studies/native
+            motion-tools
           persist-credentials: false
       - id: route
         run: node engine/direction/intake.mjs channel "$BRIEF"
@@ -124,6 +125,7 @@ jobs:
             analysis
             direction
             studies/native
+            motion-tools
           persist-credentials: false
       - if: needs.intake.outputs.archive == 'false'
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
@@ -136,6 +138,15 @@ jobs:
         run: |
           root=reports
           if [ "$ARCHIVE" = true ]; then root=engine/studies/native; fi
+          if [ "$ARCHIVE" = false ]; then
+            for folder in reports/*/measurements; do
+              name=$(basename "$(dirname "$folder")")
+              file="channel/corrections/$name.json"
+              args=()
+              if [ -f "$file" ]; then args=(--corrections "$file"); fi
+              python3 engine/motion-tools/review.py "$folder" "${args[@]}"
+            done
+          fi
           node engine/direction/run.mjs "channel/$BRIEF" "$root" reports
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
