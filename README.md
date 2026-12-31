@@ -15,6 +15,12 @@ Build a new video from a topic, script or references. Each channel owns its scri
 
 Install the [study caller](examples/channel-study.yml) and [render caller](examples/channel-workflow.yml) under the channel repository's workflows. Use the same engine revision for both. Keep creative preferences scoped to one shot, video or channel as requested.
 
+## Verified workflow runs
+
+- [Four original MP4s processed in parallel](https://github.com/gsmktm/CreatorEngine/actions/runs/52960128264). All 4,780 frames were covered. This initial run preceded the speech recovery changes. Treat the carriage transcript in that artifact as unreliable.
+- [Speech recovery and planning tests](https://github.com/gsmktm/CreatorEngine/actions/runs/52960929691). The saved carriage and fastener words are machine estimates. The money reference needs manual listening.
+- [Visual review sheets](https://github.com/gsmktm/CreatorEngine/actions/runs/52960801597). Compare fixed time samples with candidate shot boundaries. The output is available for the artifact retention period.
+
 ## Evidence and examples
 
 - [Four original studies](SOURCE-STUDY.md) and [saved timing reports](launch/ready/README.md)

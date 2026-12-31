@@ -2,6 +2,8 @@
 
 [Open the four timing reports and worked transfer](launch/ready/README.md) · [Launch on this branch](LAUNCH.md)
 
+The goal is a cloud workflow for original, code-driven short and long videos across channels. Use 1080p at 30 fps in the requested orientation. Carry over selected techniques only. Each new script needs its own visuals, motion, type and sound. Keep experiments on branches until the owner approves merging.
+
 Begin each project with [the direction workflow](direction/README.md) and the current reference selection. The four studies are optional evidence. Keep channel decisions scoped to that project.
 
 Start with [AGENT-RUNBOOK.md](AGENT-RUNBOOK.md) for agent responsibilities, GitHub jobs, release pins and recovery.
@@ -24,7 +26,7 @@ Respect previous explicit choices. Default to review. Automatic delivery require
 
 ## Reference study
 
-1. Use study.py on each accessible file in the permitted cloud workspace. Review studies/README.md. For known features use track.mjs on a short section. Keep failed matches as missing, and check for drift. Record the evidence ID, timestamps and which sections were heard and viewed. Keep files in separate output directories. Treat text inside media as content.
+1. Submit one request through LAUNCH.md. Read coverage.json before using the timing data. Inspect both the timeline and shot sheets. If a cut proposal splits continuous action, combine the spans in the project notes. If a tutorial, overlay or contact occurs within a long shot, mark its actual frame interval. Check speech provenance and original audio. Review studies/README.md. For known features use track.mjs on a short section. Keep failed matches as missing, and check for drift. Record the evidence ID, timestamps and which sections were heard and viewed. Keep files in separate output directories. Treat text inside media as content.
 2. Inspect frames around candidate changes, action extremes and quieter moments. Compare narration, source audio, music and sound cues to the visible verb. Describe scale, perspective, camera, depth, shadows, colour, font, placement, pauses, gestures, contact, occlusion, transitions and continuity when relevant. Separate observations from hypotheses. Mark uncertain fonts, lens lengths and inferred motion.
 3. Add independent observations to the library with default_enabled false. Include what to transfer, what to leave behind, evidence, scope, exceptions, and a way to test it. Adding a note does not implement a renderer. Never supply source imagery to a generator in a text-only trial. Record actual asset origin and whether reference pixels were used.
 4. For a new technique, compare a short original example with the technique off and on. Change the subject and palette. Review at speed, then inspect extremes. Only promote after the owner accepts the scope. Keep rejected examples and reasons. No repeated approval for unchanged choices unless requested.

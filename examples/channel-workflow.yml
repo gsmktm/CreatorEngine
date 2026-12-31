@@ -19,9 +19,9 @@ permissions:
   contents: read
 jobs:
   render:
-    uses: gsmktm/CreatorEngine/.github/workflows/shared-render.yml@e5d5d08836bbcf1e57d1511d680c7a338375b077
+    uses: gsmktm/CreatorEngine/.github/workflows/shared-render.yml@87123c93313bb9ab75b73c040d1176efd215d987
     with:
-      engine_revision: e5d5d08836bbcf1e57d1511d680c7a338375b077
+      engine_revision: 87123c93313bb9ab75b73c040d1176efd215d987
       editor: ${{ inputs.editor }}
       job_file: ${{ inputs.job_file }}
       mode: ${{ inputs.mode }}
