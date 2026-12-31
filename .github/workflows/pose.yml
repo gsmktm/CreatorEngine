@@ -1,7 +1,7 @@
 name: Equine pose inspection
 on:
   push:
-    branches: [dev/reference-lab]
+    branches: [dev/reference-lab, launch/v1]
     paths: ['equine/**','.github/workflows/pose.yml']
 permissions:
   contents: read
@@ -11,6 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with: {persist-credentials: false}
-      - run: python -m pip install Pillow==11.3.0 numpy==2.2.6
+      - run: python -m pip install av==16.0.1 Pillow==11.3.0 numpy==2.2.6
       - run: python check_mechanics.py
       - run: python equine/pose.py
+      - run: python equine/inspect_source.py
