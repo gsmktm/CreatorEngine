@@ -1,0 +1,63 @@
+name: Full carriage study
+on:
+  push:
+    branches: [launch/v1]
+    paths: ['equine/film.py','equine/cues.json','workshop/stage.py','.github/workflows/full-film.yml']
+permissions:
+  contents: read
+concurrency:
+  group: carriage-full-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  segment:
+    strategy:
+      fail-fast: false
+      matrix:
+        range: ['0 158','158 334','334 649','649 812','812 1010','1010 1081','1081 1235','1235 1524']
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with: {persist-credentials: false}
+      - run: |
+          pip install Pillow==11.3.0 opencv-python-headless==4.12.0.88 imageio-ffmpeg==0.6.0
+          ln -s "$(python -c 'import imageio_ffmpeg;print(imageio_ffmpeg.get_ffmpeg_exe())')" "$RUNNER_TEMP/ffmpeg"
+          export PATH="$RUNNER_TEMP:$PATH"
+          python equine/film.py ${{ matrix.range }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: chunk-${{ matrix.range }}
+          path: '*.mp4'
+          retention-days: 2
+          if-no-files-found: error
+  assemble:
+    needs: segment
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          pattern: chunk-*
+          merge-multiple: true
+          path: clips
+      - run: |
+          pip install av==16.0.1 opencv-python-headless==4.12.0.88 imageio-ffmpeg==0.6.0
+          for part in clips/*.mp4; do echo "file '$part'"; done > parts.txt
+          test "$(wc -l < parts.txt)" = 8
+          "$(python -c 'import imageio_ffmpeg;print(imageio_ffmpeg.get_ffmpeg_exe())')" -loglevel error -f concat -safe 0 -i parts.txt -i references/carriage.mp4 -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -ar 48000 -b:a 192k -t 50.8 -movflags +faststart Carriage.mp4
+          python workshop/compare.py references/carriage.mp4 Carriage.mp4 1524
+          python - <<'PY'
+          import av
+          with av.open('Carriage.mp4') as f:
+              v=f.streams.video[0]
+              assert (v.width,v.height,v.average_rate,v.frames)==(1080,1920,30,1524)
+              assert abs(f.duration/1e6-50.8)<.04
+              assert abs(sum(a.samples for a in f.decode(audio=0))/48000-50.8)<.04
+          PY
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: Carriage
+          path: |
+            Carriage.mp4
+            comparison.jpg
+            frames.csv

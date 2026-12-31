@@ -1,0 +1,292 @@
+[
+ [
+  0,
+  32,
+  "Your AI animations"
+ ],
+ [
+  32,
+  47,
+  "look cheap"
+ ],
+ [
+  47,
+  64,
+  "because you’re"
+ ],
+ [
+  64,
+  81,
+  "not directing"
+ ],
+ [
+  81,
+  106,
+  "them well."
+ ],
+ [
+  106,
+  118,
+  "Here’s how"
+ ],
+ [
+  118,
+  133,
+  "to make them"
+ ],
+ [
+  133,
+  158,
+  "look professional."
+ ],
+ [
+  168,
+  185,
+  "First, go to"
+ ],
+ [
+  185,
+  203,
+  "Claude and explain"
+ ],
+ [
+  203,
+  222,
+  "your idea"
+ ],
+ [
+  222,
+  246,
+  "in detail."
+ ],
+ [
+  249,
+  265,
+  "Ask it to sketch"
+ ],
+ [
+  265,
+  286,
+  "the whole thing"
+ ],
+ [
+  286,
+  320,
+  "out as keyframes."
+ ],
+ [
+  321,
+  343,
+  "Then ask it"
+ ],
+ [
+  343,
+  377,
+  "for the asset prompts."
+ ],
+ [
+  377,
+  409,
+  "One object per image"
+ ],
+ [
+  409,
+  452,
+  "on a plain background."
+ ],
+ [
+  454,
+  474,
+  "Take those prompts"
+ ],
+ [
+  474,
+  512,
+  "to any image model."
+ ],
+ [
+  514,
+  548,
+  "We use Nano Banana here,"
+ ],
+ [
+  548,
+  574,
+  "but Higgsfield"
+ ],
+ [
+  574,
+  590,
+  "or Magnific"
+ ],
+ [
+  590,
+  616,
+  "works too."
+ ],
+ [
+  617,
+  637,
+  "Now get those images"
+ ],
+ [
+  637,
+  677,
+  "back to Claude."
+ ],
+ [
+  678,
+  699,
+  "It will cut them"
+ ],
+ [
+  699,
+  719,
+  "into parts"
+ ],
+ [
+  719,
+  740,
+  "and place them"
+ ],
+ [
+  740,
+  771,
+  "in a 3D space."
+ ],
+ [
+  773,
+  790,
+  "And this is"
+ ],
+ [
+  790,
+  807,
+  "where you get"
+ ],
+ [
+  807,
+  827,
+  "to direct it."
+ ],
+ [
+  828,
+  855,
+  "Ask it for easing"
+ ],
+ [
+  855,
+  882,
+  "so nothing moves"
+ ],
+ [
+  882,
+  924,
+  "at one flat speed."
+ ],
+ [
+  926,
+  950,
+  "Overshoot, so"
+ ],
+ [
+  950,
+  969,
+  "the rickshaw"
+ ],
+ [
+  969,
+  986,
+  "goes too far,"
+ ],
+ [
+  986,
+  1010,
+  "then settles."
+ ],
+ [
+  1010,
+  1033,
+  "Follow-through,"
+ ],
+ [
+  1033,
+  1051,
+  "so the flowers"
+ ],
+ [
+  1051,
+  1081,
+  "keep swinging."
+ ],
+ [
+  1081,
+  1102,
+  "Parallax,"
+ ],
+ [
+  1102,
+  1125,
+  "so the columns"
+ ],
+ [
+  1125,
+  1145,
+  "pass faster"
+ ],
+ [
+  1145,
+  1170,
+  "than the city."
+ ],
+ [
+  1171,
+  1194,
+  "And a whip pan"
+ ],
+ [
+  1194,
+  1213,
+  "with motion blur"
+ ],
+ [
+  1213,
+  1231,
+  "to go into"
+ ],
+ [
+  1231,
+  1259,
+  "the next scene."
+ ],
+ [
+  1260,
+  1281,
+  "And just like that,"
+ ],
+ [
+  1281,
+  1300,
+  "you get something"
+ ],
+ [
+  1300,
+  1333,
+  "like this."
+ ],
+ [
+  1458,
+  1477,
+  "Comment “P”"
+ ],
+ [
+  1477,
+  1499,
+  "to get the"
+ ],
+ [
+  1499,
+  1524,
+  "full workflow."
+ ]
+]
