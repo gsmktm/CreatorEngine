@@ -1,0 +1,16 @@
+name: Calculate shot motion
+on:
+  workflow_dispatch:
+    inputs:
+      spec:
+        description: Path to a motion specification in the channel
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  motion:
+    uses: gsmktm/CreatorEngine/.github/workflows/motion-tools.yml@3037aa052a8814d17d9e093d602066843dc41aa4
+    with:
+      revision: 3037aa052a8814d17d9e093d602066843dc41aa4
+      spec: ${{ inputs.spec }}

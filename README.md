@@ -15,11 +15,16 @@ Build a new video from a topic, script or references. Each channel owns its scri
 
 Install the [study caller](examples/channel-study.yml) and [render caller](examples/channel-workflow.yml) under the channel repository's workflows. Use the same engine revision for both. Keep creative preferences scoped to one shot, video or channel as requested.
 
+Use the optional [motion caller](examples/channel-motion.yml) for skeleton projection, camera and physics calculations. See [the technique guide](motion-tools/README.md) for channel switches, examples and integration limits.
+
 ## Verified workflow runs
 
-- [Four original MP4s processed in parallel](https://github.com/gsmktm/CreatorEngine/actions/runs/52960128264). All 4,780 frames were covered. This initial run preceded the speech recovery changes. Treat the carriage transcript in that artifact as unreliable.
-- [Speech recovery and planning tests](https://github.com/gsmktm/CreatorEngine/actions/runs/52960929691). The saved carriage and fastener words are machine estimates. The money reference needs manual listening.
-- [Visual review sheets](https://github.com/gsmktm/CreatorEngine/actions/runs/52960801597). Compare fixed time samples with candidate shot boundaries. The output is available for the artifact retention period.
+- [Cached assembly and timing samples](https://github.com/gsmktm/CreatorEngine/actions/runs/52966037842) reused all four measurements. The direction artifact includes both raw proposals and edit-review spans.
+
+- [Fresh four-source study](https://github.com/gsmktm/CreatorEngine/actions/runs/52965232739) measured 4,780 frames and transcribed 435 words using CPU Whisper. The archive is an earlier snapshot.
+- [Cut evaluation](https://github.com/gsmktm/CreatorEngine/actions/runs/52965606619) checks sparse editorial landmarks within five native frames. Candidate proposals cover 32 of 33 possible scene changes. The likely-cut filter keeps 30. It also flags 15 of 32 within-scene changes. Inspect those before retiming a shot. These labels cover selected events only.
+- [Motion and edit switches](https://github.com/gsmktm/CreatorEngine/actions/runs/52966038024) checks hierarchy, projection, easing, gravity, option isolation and corrections.
+- [Opening review](launch/review/README.md) shows a 158-frame animation test, its limitations and three frames.
 
 ## Evidence and examples
 
