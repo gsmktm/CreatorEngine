@@ -1,0 +1,17 @@
+name: Create a channel production
+on:
+  workflow_dispatch:
+    inputs:
+      job: {type: string, required: true, default: projects/current.json}
+      mode: {type: choice, options: [preview, study, stills, final]}
+      approved: {type: string, required: false}
+permissions:
+  contents: read
+jobs:
+  create:
+    uses: gsmktm/CreatorEngine/.github/workflows/production.yml@ce66e9c9bf89054efc955af6ed0413a013b00457
+    with:
+      revision: ce66e9c9bf89054efc955af6ed0413a013b00457
+      job: ${{ inputs.job }}
+      mode: ${{ inputs.mode }}
+      approved: ${{ inputs.approved }}

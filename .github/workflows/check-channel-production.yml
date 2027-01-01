@@ -1,0 +1,14 @@
+name: Independent channel production check
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/check-channel-production.yml']
+permissions:
+  contents: read
+jobs:
+  create:
+    uses: gsmktm/CreatorEngine/.github/workflows/production.yml@ce66e9c9bf89054efc955af6ed0413a013b00457
+    with:
+      revision: ce66e9c9bf89054efc955af6ed0413a013b00457
+      job: production/rhythm.json
+      mode: preview
