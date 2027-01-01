@@ -1,3 +1,4 @@
+import {artwork} from './art.mjs'
 import {review} from './review.mjs'
 import {appendFileSync,readFileSync,writeFileSync,mkdirSync,existsSync} from 'node:fs'
 import {join} from 'node:path'
@@ -52,6 +53,11 @@ for(const [name,study] of sources) {
     lighting: study.segments.filter(s => s.light_grid?.length === 3).length})
   console.log("STUDY", JSON.stringify(results.at(-1)))
   writeFileSync(join(output,name+".review.json"),JSON.stringify(report,null,2))
+}
+if (brief.artwork && !brief.study_only) {
+  const packet=artwork(brief,plan)
+  writeFileSync(join(output,"artwork.json"),JSON.stringify(packet,null,2))
+  console.log("ASSETS",packet.jobs.map(j=>j.id+"="+j.mode).join(", "))
 }
 writeFileSync(join(output,"direction.json"),JSON.stringify(plan,null,2))
 if (!brief.study_only) console.log(plan.project,plan.frames,"frames",plan.shots.map(s=>[s.id,s.selected.map(c=>c.measured.frames)]))

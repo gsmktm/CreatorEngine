@@ -1,0 +1,304 @@
+{
+  "project": "print-shop",
+  "choices": [
+    {
+      "id": "persistent-label",
+      "source": "gallery",
+      "start": 24.4,
+      "end": 25.5,
+      "observation": "The material label stays visible as the spoken word ends.",
+      "principle": "Keep the label through the next visible action.",
+      "exclude": "Gallery setting, paintings, font, palette and narrator."
+    },
+    {
+      "id": "gap",
+      "source": "money",
+      "start": 4.45,
+      "end": 5.48,
+      "observation": "Two hands overlap at a small group of coins near centre at 5.20 s.",
+      "principle": "Make alignment readable by bringing two elements together around a small target.",
+      "exclude": "Hands, coins, question mark and historical setting."
+    },
+    {
+      "id": "tag",
+      "source": "fastener",
+      "start": 5.2,
+      "end": 7.95,
+      "observation": "A small name label is placed beside the inventor. A much larger foreground strip follows.",
+      "principle": "Anchor the identifier near the subject. Reserve a separate depth for the foreground.",
+      "exclude": "Sepia, portrait, wood, torn paper, dates and period lettering."
+    },
+    {
+      "id": "pool",
+      "source": "gallery",
+      "start": 12.4,
+      "end": 16.92,
+      "observation": "A warm pool concentrates near the top of the framed work as it fills more of the wall.",
+      "principle": "Keep illumination independently adjustable during the reveal.",
+      "exclude": "Wall, painting, frame, warm grade and lamp fixture."
+    }
+  ],
+  "script": [
+    {
+      "id": "a",
+      "text": "The second colour lands a hair too far to the right."
+    },
+    {
+      "id": "b",
+      "text": "Line up the two crosses and the print snaps into focus."
+    }
+  ],
+  "shots": [
+    {
+      "id": "offset",
+      "line": "a",
+      "frames": 66,
+      "apply": [
+        "persistent-label",
+        "tag",
+        "pool"
+      ],
+      "visual": "A doubled registration cross on paper, viewed straight down.",
+      "action": "A rubber roller lifts away to expose the cyan offset.",
+      "camera": "Locked overhead",
+      "lighting": "Soft side light across paper grain",
+      "typography": "Attach the colour name to the margin and hold through the lift.",
+      "sound": "Quiet room and a single paper peel",
+      "transition": "Match cut on the displaced crosses.",
+      "continuity": "Keep the cyan edge on the right.",
+      "review": "Both edges visible before the reveal ends.",
+      "parts": [
+        {
+          "asset": "paper",
+          "role": "surface",
+          "motion": "fixed",
+          "box": [
+            -108,
+            -192,
+            1296,
+            2304
+          ],
+          "depth": 0,
+          "bleed": true
+        },
+        {
+          "asset": "pool",
+          "role": "illumination",
+          "motion": "local gain follows the ink margin",
+          "box": [
+            0,
+            0,
+            1080,
+            1920
+          ],
+          "depth": 1
+        },
+        {
+          "asset": "black",
+          "role": "registration target",
+          "motion": "fixed",
+          "box": [
+            300,
+            720,
+            420,
+            420
+          ],
+          "depth": 2
+        },
+        {
+          "asset": "cyan",
+          "role": "ink",
+          "motion": "reveal behind moving roller",
+          "box": [
+            360,
+            720,
+            420,
+            420
+          ],
+          "depth": 3
+        },
+        {
+          "asset": "roller",
+          "role": "occluder",
+          "motion": "travel upward out of shot",
+          "box": [
+            40,
+            1270,
+            1000,
+            318
+          ],
+          "depth": 4,
+          "travel": [
+            0,
+            -1680
+          ],
+          "bleed": true
+        },
+        {
+          "asset": "caption",
+          "role": "orientation label",
+          "motion": "hold through peel",
+          "box": [
+            100,
+            1470,
+            520,
+            110
+          ],
+          "depth": 5
+        }
+      ],
+      "cues": [
+        {
+          "event": "paper peel",
+          "ms": 405
+        }
+      ]
+    },
+    {
+      "id": "register",
+      "line": "b",
+      "frames": 84,
+      "apply": [
+        "gap"
+      ],
+      "visual": "The cyan and black crosses share a centre as the plates lock.",
+      "action": "Opposing crosses meet and the offset colour plate aligns.",
+      "camera": "Locked until alignment",
+      "lighting": "Same side light",
+      "typography": "Keep type fixed to paper.",
+      "sound": "One mechanical click on contact",
+      "transition": "Hold the result",
+      "continuity": "Start with the prior cyan offset.",
+      "review": "Crosses coincide on frame 42 and stay together.",
+      "parts": [
+        {
+          "asset": "paper",
+          "role": "surface",
+          "motion": "fixed",
+          "box": [
+            -108,
+            -192,
+            1296,
+            2304
+          ],
+          "depth": 0,
+          "bleed": true
+        },
+        {
+          "asset": "pool",
+          "role": "illumination",
+          "motion": "local gain follows the ink margin",
+          "box": [
+            0,
+            0,
+            1080,
+            1920
+          ],
+          "depth": 1
+        },
+        {
+          "asset": "cyan",
+          "role": "plate",
+          "motion": "move left by 30 pixels through frame 42",
+          "box": [
+            360,
+            720,
+            420,
+            420
+          ],
+          "depth": 3,
+          "travel": [
+            -30,
+            0
+          ]
+        },
+        {
+          "asset": "black",
+          "role": "target",
+          "motion": "move right by 30 pixels through frame 42",
+          "box": [
+            300,
+            720,
+            420,
+            420
+          ],
+          "depth": 2,
+          "travel": [
+            30,
+            0
+          ]
+        },
+        {
+          "asset": "caption",
+          "role": "orientation label",
+          "motion": "hold through peel",
+          "box": [
+            100,
+            1470,
+            520,
+            110
+          ],
+          "depth": 5
+        }
+      ],
+      "cues": [
+        {
+          "event": "contact",
+          "ms": 1400
+        }
+      ]
+    }
+  ],
+  "artwork": {
+    "canvas": [
+      1080,
+      1920
+    ],
+    "assets": [
+      {
+        "id": "paper",
+        "mode": "background",
+        "design": "Top-down full-bleed photograph of unprinted cool white cotton stock with fine, irregular visible fibres.",
+        "look": "Contemporary macro product photography, restrained cool whites.",
+        "view": "Portrait 9 by 16. Parallel plane, uniform scale and grain edge to edge.",
+        "light": "Diffuse neutral fill from upper left. Keep exposure even for a separate light pass.",
+        "avoid": "hands, roller, markings, decorative edges, lettering, yellow stain and printed ink",
+        "check": "No clipped white highlights or baked-in spotlight. Inspect at 120%."
+      },
+      {
+        "id": "roller",
+        "mode": "cutout",
+        "design": "One horizontal matte slate rubber print roller with short steel axle caps, isolated, no handle.",
+        "look": "Contemporary product photography with fine rubber texture.",
+        "view": "Orthographic top view. Long axis horizontal. Whole silhouette in a roughly 3.15 to 1 content box.",
+        "light": "Broad neutral upper-left strip reflection and soft right shading.",
+        "avoid": "writing, logos, hands, floor, cast shadow, second roller and cropped tips",
+        "check": "Both caps visible. Check alpha against dark and white backgrounds."
+      },
+      {
+        "id": "black",
+        "mode": "code",
+        "design": "Draw a black vector registration cross and circle on transparent backing.",
+        "check": "Same geometry and radius. Verify centres coincide at local frame 42."
+      },
+      {
+        "id": "cyan",
+        "mode": "code",
+        "design": "Draw a cyan vector registration cross and circle on transparent backing.",
+        "check": "Same geometry and radius. Verify centres coincide at local frame 42."
+      },
+      {
+        "id": "pool",
+        "mode": "code",
+        "design": "Feather a neutral local exposure mask above ink, below labels.",
+        "check": "Preserve paper texture and avoid white clipping."
+      },
+      {
+        "id": "caption",
+        "mode": "text",
+        "design": "Typeset CYAN in editable dark sans on paper margin.",
+        "check": "No clipping and no drift from paper."
+      }
+    ]
+  }
+}

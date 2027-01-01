@@ -12,7 +12,21 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with: {persist-credentials: false}
       - run: |
-          pip install av==16.0.1 numpy==2.2.6 opencv-python-headless==4.12.0.88 scenedetect==0.6.6
+          pip install Pillow==11.3.0 av==16.0.1 numpy==2.2.6 opencv-python-headless==4.12.0.88 scenedetect==0.6.6
+          node direction/run.mjs direction/print.json studies/native results
+          node direction/art-test.mjs
+          python - <<'PY'
+          from direction.artcheck import inspect
+          from PIL import Image
+          request=dict(transparent=True,minimumContentPixels=[6,6])
+          asset=Image.new("RGBA",(12,12))
+          assert inspect(asset,request)==["empty"]
+          asset.paste((20,40,60,255),(2,2,10,10))
+          assert inspect(asset,request)==[]
+          asset.paste((10,220,10,128),(0,1,2,11))
+          assert len(inspect(asset,request))==2
+          print("PASS alpha, resolution and edge checks")
+          PY
           for src in money fastener gallery; do
             python direction/plates.py "references/$src.mp4" "results/$src" --sheet
           done

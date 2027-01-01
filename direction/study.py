@@ -24,6 +24,9 @@ for name in sorted(set(brief.get("sources",[])) | {c["source"] for c in brief.ge
         run(str(source))
         folder=Path("measurements")
         measure(source,folder)
+        if brief.get("layer_analysis",False):
+            from plates import study
+            study(source,folder/"layers")
         with av.open(str(source)) as media:
             has_audio=bool(media.streams.audio)
         provenance = "disabled" if not brief.get("speech", True) else "no-audio"
