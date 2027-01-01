@@ -1,0 +1,38 @@
+name: Shared vision lab
+on:
+  push:
+    branches: [launch/v1]
+    paths: ['vision/**','.github/workflows/vision.yml']
+  workflow_call:
+    inputs:
+      revision: {type: string, required: true}
+      config: {type: string, required: true}
+permissions:
+  contents: read
+jobs:
+  analyse:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with: {path: channel, persist-credentials: false}
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: gsmktm/CreatorEngine
+          ref: ${{ inputs.revision || github.sha }}
+          path: engine
+          sparse-checkout: |
+            vision
+            direction
+          persist-credentials: false
+      - run: |
+          python3 -m venv env
+          env/bin/pip install -q -r engine/vision/requirements.txt
+          env/bin/pip check
+          bash engine/vision/install.sh
+          env/bin/python - <<'PY'
+          import mediapipe,onnxruntime as ort
+          for model in ['foreground','depth']:
+              s=ort.InferenceSession('models/'+model+'.onnx',providers=['CPUExecutionProvider'])
+              print('MODEL',model,s.get_inputs()[0].shape,s.get_outputs()[0].shape)
+          PY
