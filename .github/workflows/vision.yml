@@ -43,5 +43,7 @@ jobs:
           if [ "$GITHUB_REPOSITORY" = gsmktm/CreatorEngine ] && [ "$EVENT" = push ]; then flags+=(--preview); fi
           env/bin/python engine/vision/test.py
           env/bin/python engine/vision/run.py "$CONFIG" "${{ matrix.source }}" "${flags[@]}"
+          PYTHONPATH=engine env/bin/python engine/vision/transfer.py results
+          cp -r transfers results/
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with: {name: "vision-review-${{ matrix.source }}", path: results/, if-no-files-found: error}

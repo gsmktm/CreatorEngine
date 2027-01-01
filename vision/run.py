@@ -41,7 +41,8 @@ def analyse(source):
     cuts=set(source.get("cuts",[]))
     marks={segment[2] for segment in windows}
     if 'full_length' in source:
-        windows=[[0,source['full_length'],None]]
+        if not marks or min(marks)<0 or max(marks)>=source['full_length']: raise ValueError('Invalid review mark')
+        windows=[[0,source['full_length'],min(marks)]]
     for a,b,mark in windows:
         if not 0<=a<=mark<b: raise ValueError('Bad window')
         for i in range(a,b):
