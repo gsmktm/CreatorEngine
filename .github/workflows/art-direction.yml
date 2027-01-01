@@ -1,0 +1,20 @@
+name: Art direction checks
+on:
+  push:
+    branches: [launch/v1]
+    paths: ['direction/plates.py','direction/art*.mjs','direction/print*.json','.github/workflows/art-direction.yml']
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with: {persist-credentials: false}
+      - run: |
+          pip install av==16.0.1 numpy==2.2.6 opencv-python-headless==4.12.0.88 scenedetect==0.6.6
+          for src in money fastener gallery; do
+            python direction/plates.py "references/$src.mp4" "results/$src" --sheet
+          done
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with: {name: layer-analysis, path: results/, if-no-files-found: error}
