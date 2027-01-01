@@ -1,0 +1,35 @@
+name: Extract scene controls
+on:
+  push:
+    branches: [launch/v1]
+    paths: ['transfer/controls.py','.github/workflows/scene-controls.yml']
+  workflow_call:
+    inputs:
+      revision: {type: string, required: true}
+      run_id: {type: string, required: true}
+permissions:
+  actions: read
+  contents: read
+jobs:
+  tracks:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: gsmktm/CreatorEngine
+          ref: ${{ inputs.revision || github.sha }}
+          path: engine
+          sparse-checkout: transfer
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.run_id || '53128279302' }}
+          pattern: vision-review-*
+          path: evidence
+      - run: |
+          pip install -q numpy==1.26.4 opencv-python-headless==4.11.0.86
+          python transfer/controls.py ../evidence
+        working-directory: engine
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with: {name: scene-controls, path: engine/controls/, if-no-files-found: error}
