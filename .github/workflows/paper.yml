@@ -1,7 +1,7 @@
 name: Paper theatre
 on:
   push:
-    branches: [dev/reference-lab, main]
+    branches: [dev/reference-lab]
     paths: ['rain/**', '.github/workflows/paper.yml']
   workflow_dispatch:
 permissions:

@@ -1,7 +1,7 @@
 name: Episode integration
 on:
   push:
-    branches: [dev/reference-lab, main]
+    branches: [dev/reference-lab]
     paths: ['film/**', 'episodes/**', '.github/workflows/episode.yml']
   workflow_dispatch:
 permissions:

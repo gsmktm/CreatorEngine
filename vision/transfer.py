@@ -3,6 +3,10 @@ import json, sys
 from pathlib import Path
 import numpy as np
 from stage_controls import points
+if __package__:
+    from .ik import solve
+else:
+    from ik import solve
 
 def angles(coords):
     d=np.diff(coords,axis=1)
@@ -13,8 +17,18 @@ def bake(samples):
     # Retain end poses and attenuate one-frame localization noise.
     smooth=coords.copy()
     smooth[1:-1]=(coords[:-2]+2*coords[1:-1]+coords[2:])/4
-    a,b=angles(smooth).T
     lengths=np.median(np.linalg.norm(np.diff(coords,axis=1),axis=2),axis=0)
+    # Keep projected lengths fixed. Solve toward the observed contact target.
+    # Use the original angles when correction would move the elbow too far.
+    fixes=0
+    for k,(pose,target) in enumerate(zip(smooth,coords)):
+        candidate=solve(pose[0],target[2],pose[1],lengths)
+        old=pose[0]+np.cumsum(np.diff(pose,axis=0)*lengths[:,None]/np.maximum(1e-6,np.linalg.norm(np.diff(pose,axis=0),axis=1)[:,None]),axis=0)
+        tip=lambda p:np.linalg.norm(p-target[2])
+        if tip(candidate[2])<tip(old[1]) and np.linalg.norm(candidate[1]-pose[1])<=min(10,.25*min(lengths)):
+            smooth[k]=candidate
+            fixes+=1
+    a,b=angles(smooth).T
     def keys(values): return [[i,float(v)] for i,v in enumerate(values)]
     parts=[
       dict(id="upper",anchor=[keys(smooth[:,0,0]),keys(smooth[:,0,1])],angle=keys(a)),
@@ -27,7 +41,7 @@ def bake(samples):
         assert np.allclose(np.linalg.norm(np.diff(actual,axis=0),axis=1),lengths)
         errors.append(float(np.linalg.norm(actual[-1]-coords[k,-1])))
     return dict(start=samples[0][0],end_exclusive=samples[-1][0]+1,source_seconds=[s[1] for s in samples],
-                parts=parts,median_tip_error_px=round(float(np.median(errors)),2),peak_tip_error_px=round(max(errors),2))
+                corrections=fixes,requires_review=True,parts=parts,median_tip_error_px=round(float(np.median(errors)),2),peak_tip_error_px=round(max(errors),2))
 
 def tracks(rows):
     groups={}

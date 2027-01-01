@@ -2,18 +2,10 @@
 import cv2, numpy as np
 import mediapipe as mp
 
-def solve(root,target,pole,lengths):
-    a,b=lengths
-    if min(a,b)<=0: raise ValueError("Nonpositive bone length")
-    delta=target-root
-    d=np.linalg.norm(delta)
-    axis=delta/d if d>1e-8 else np.array([1.,0.])
-    reach=np.clip(d,max(1e-7,abs(a-b)),a+b)
-    along=(a*a-b*b+reach*reach)/(2*reach)
-    normal=np.array([-axis[1],axis[0]])
-    sign=-1 if normal@(pole-root)<0 else 1
-    mid=root+along*axis+normal*sign*np.sqrt(max(0,a*a-along*along))
-    return np.array([root,mid,root+reach*axis])
+if __package__:
+    from .ik import solve
+else:
+    from ik import solve
 
 def transfer(pts,indices,ratios=(1,1)):
     triple=np.array([pts[i][:2] for i in indices])

@@ -1,0 +1,42 @@
+name: Replay joint tests
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/replay.yml']
+  workflow_dispatch:
+    inputs:
+      run:
+        type: string
+        required: true
+permissions:
+  actions: read
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.run || '53128279302' }}
+          pattern: vision-review-*
+          path: samples
+      - run: |
+          pip install -q numpy==1.26.4 Pillow==11.3.0
+          python -m vision.transfer samples
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          for file in Path('samples').rglob('joint-tracks.json'):
+              before=json.loads(file.read_text())
+              after=json.loads((Path('transfers')/file.parent.name/file.name).read_text())
+              assert len(after)==len(before)
+              for b,a in zip(before,after):
+                  assert (b['start'],b['chain'])==(a['start'],a['chain'])
+                  assert a['peak_tip_error_px']<=b['peak_tip_error_px']+.01
+              print('FIT',file.parent.name,len(before),*[sum(t['peak_tip_error_px']<=5 for t in tracks) for tracks in [before,after]])
+          PY
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with: {name: revised-tracks, path: transfers/}

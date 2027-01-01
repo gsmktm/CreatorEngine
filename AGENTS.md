@@ -2,7 +2,7 @@
 
 [Open the four timing reports and worked transfer](launch/ready/README.md) · [Launch on this branch](LAUNCH.md)
 
-The goal is a cloud workflow for original, code-driven short and long videos across channels. Use 1080p at 30 fps in the requested orientation. Carry over selected techniques only. Each new script needs its own visuals, motion, type and sound. Keep experiments on branches until the owner approves merging.
+The goal is a cloud workflow for original, code-driven short and long videos across channels. Use 1080p at 30 fps in the requested orientation. Carry over selected techniques only. Each new script needs its own visuals, motion, type and sound. The owner authorized development and tests on main. Use a separate channel repository for each independently owned production.
 
 Use the [frame audit and camera examples](workshop/README.md#direct-and-validate-a-shot) and [current review](launch/review/README.md) for aligned remakes. Test the crop against the landmark a viewer is meant to see. Measure the whole export after joining chunks.
 
@@ -18,7 +18,7 @@ Start with [AGENT-RUNBOOK.md](AGENT-RUNBOOK.md) for agent responsibilities, GitH
 
 For reference-directed projects read [.agents/skills/reference-direction/SKILL.md](.agents/skills/reference-direction/SKILL.md) and [STAGING.md](STAGING.md) before preparing the job.
 
-Read README.md, EDITING.md, STATE.md, library.json and the selected project before starting. Use GitHub for source, tests and checkpoints. Keep other repositories and main unchanged unless the owner explicitly asks. Work on one development branch. Never ask the creator to write code. Never include account credentials in files, chat handoffs or logs.
+Read README.md, EDITING.md, STATE.md, library.json and the selected project before starting. Use GitHub for source, tests and checkpoints. Protect unrelated projects and existing user edits. Never ask the creator to write code. Never include account credentials in files, chat handoffs or logs.
 
 ## Creative decisions from the owner
 
@@ -45,7 +45,7 @@ Respect previous explicit choices. Default to review. Automatic delivery require
 - Run the smallest relevant test first. Archive the job, engine revision, asset identifiers, resolved settings, review revision and measurements. Keep the same cloud output folder for edits. Avoid polling with an AI loop.
 - When review is selected, show the actual stills or clip. Only pass the displayed revision as approved after the creator agrees to that version. The revision is a consistency check, not proof of identity.
 - Verify dimensions, frame count, audio sync, contacts, legibility, source continuity and final playback. Report what was measured separately from creative approval. Record approved and rejected decisions with the exact scope, reviewer feedback, affected frame interval and next action.
-- Before ending a session, update the project state on its own branch. Include the last good commit, run and artifact links, remaining defects and next step. Keep technical diagnostics compact. The next agent should be able to resume from GitHub alone when source media is available.
+- Before ending a session, update the project state in its own project. Include the last good commit, run and artifact links, remaining defects and next step. Keep technical diagnostics compact. The next agent should be able to resume from GitHub alone when source media is available.
 
 ## Cloud execution
 
