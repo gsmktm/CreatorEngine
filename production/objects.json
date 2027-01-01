@@ -41,7 +41,8 @@
           0.649,
           0.47
         ],
-        "mirror": false
+        "mirror": false,
+        "isolate": true
       },
       "performers": []
     },
@@ -75,7 +76,8 @@
           1,
           0.917
         ],
-        "mirror": true
+        "mirror": true,
+        "isolate": true
       },
       "performers": [
         [
@@ -115,7 +117,8 @@
           0.86,
           0.667
         ],
-        "mirror": false
+        "mirror": false,
+        "isolate": true
       },
       "performers": [
         [

@@ -44,6 +44,7 @@ def run(file,mode,approved='',test=False):
     evidence=Path('results/scene-plan.json')
     data=json.loads(evidence.read_text()) if evidence.exists() else {}
     plan=[]
+    if not job['shots']: raise ValueError('Provide a shot plan or run study mode')
     n=0
     options=job['options']
     files={}
@@ -72,6 +73,8 @@ def run(file,mode,approved='',test=False):
     for c in job.get('audio',[]):
         if 'file' in c: files[c['file']]=sha(asset(c['file']))
     build=[sha(Path(__file__).with_name('scene.py')),sha(__file__),sha('engine/stage_controls.py'),sha('engine/vision/ik.py')]
+    for r in job.get('references',[]):
+        files['ref:'+r['id']]=sha(asset(r['video']))
     revision=digest([job,files,build])
     if mode=='final' and approved!=revision: raise ValueError('Review the current preview revision first')
     (out/'plan.json').write_text(json.dumps(dict(revision=revision,shots=plan,decisions=job,inputs=files),indent=2))
@@ -90,6 +93,11 @@ def run(file,mode,approved='',test=False):
             for i in [0,s['frames']//2,s['frames']-1]:
                 Image.fromarray(compose(s,i,w,h,options)).save(out/f'{key[:8]}-{i}.jpg',quality=93)
             continue
+        if path.exists():
+            with av.open(str(path)) as cached:
+                v=cached.streams.video[0]
+                if (v.width,v.height,v.frames,v.average_rate)!=(w,h,s['frames'],30):
+                    raise ValueError('Invalid cached segment')
         if path.exists():
             print('REUSE',s['id'])
             continue

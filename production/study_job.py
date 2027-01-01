@@ -54,6 +54,15 @@ def plans(project):
                           method='inspect occlusion and separate movable parts'))
             s['light_change']=float(np.ptp([r['luma'] for r in subset]))
             s['review_frames']=[r['frame'] for r in subset if r['review']]
+            s['asset_requests']=[]
+            for proposal in s['proposed_layers']:
+                front='track' in proposal
+                s['asset_requests'].append(dict(
+                    layer=proposal, source_frames=[s['first'],s['end_exclusive']],
+                    delivery='isolated RGBA with hidden overlap' if front else 'clean background extending past camera crop',
+                    light_evidence=s['light_median'], source_motion=s.get('median_shift'),
+                    agent_check='Identify subject, contact, occlusion and view. Split text or shadows before generation.' if front else 'Confirm horizon, perspective and areas exposed by motion.',
+                    status='requires semantic review'))
         report[name]=dict(summary=summary,coverage=n,segments=segments,chains=len(clips),
                            qualified=sum(c['eligible'] for c in clips))
     Path('results/scene-plan.json').write_text(json.dumps(report,indent=2))

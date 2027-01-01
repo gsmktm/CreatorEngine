@@ -73,7 +73,11 @@ def analyse(source):
                 cv2.imwrite(str(dest/f'depth-{i}.png'),np.uint8(depth*255))
                 depth_frame=i
             coef,field=light(img)
-            pose=rig.inspect(img)
+            # If the channel marks visible people, ignore prop-only frames.
+            allowed=source.get("performers")
+            active=None if allowed is None else {kind for a,b,kind in allowed if a<=i<b}
+            pose=rig.inspect(img) if active is None or active else []
+            if active is not None: pose=[p for p in pose if p['kind'] in active]
             row=dict(frame=i,time=frame.time,mask_source='model' if refresh else 'flow',area=float((mask>.5).mean()),
                      agreement=iou,camera=path,depth_frame=depth_frame,light_bgr=coef,quality=quality(img),delta=change,poses=pose)
             flags=[]
@@ -99,6 +103,13 @@ def analyse(source):
                     spec=source['art']
                     art=cv2.imread(str(resolve(spec['file'])),cv2.IMREAD_UNCHANGED)
                     asset=crop(art,spec.get('crop',[0,0,1,1]))
+                    if spec.get("isolate"):
+                        n,labels,stats,_=cv2.connectedComponentsWithStats(np.uint8(asset[:,:,3]>127))
+                        if n<2: raise ValueError("Empty component")
+                        keep=1+np.argmax(stats[1:,4])
+                        asset=asset.copy()
+                        asset[:,:,3]*=cv2.dilate(np.uint8(labels==keep),np.ones((5,5),np.uint8))
+                    if spec.get('mirror'): asset=cv2.flip(asset,1)
                     ref=crop(img,spec['ref'])
                     comparison,obj=compare_asset(ref,asset)
                     alpha=obj[:,:,3:]/255

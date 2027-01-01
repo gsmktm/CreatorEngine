@@ -59,11 +59,16 @@ def letter(draw,entry,t,w,h):
     size=int(w*entry['size'])
     for size in range(size,7,-1):
         face=font(entry['font'],size)
-        length=sum(face.getlength(c) for c in entry['text'])+gap*(len(entry['text'])-1)
+        length=(face.getlength(entry['text']) if not gap else sum(face.getlength(c) for c in entry['text'])+gap*(len(entry['text'])-1))
         if length<w*entry.get('max',.86): break
+    if length>w*entry.get('max',.86): raise ValueError('Label cannot fit')
     if align=='center': px-=length*.5
     if px<0 or px+length>w+1 or py-size<0 or py+size*.32>h: raise ValueError('Unsafe text '+entry['text'])
     p=ease(t/max(1,entry.get('enter',7)))
+    if abs(gap)<.001:
+        face=font(entry['font'],size)
+        draw.text((px,py+(1-p)*.012*h),entry['text'],font=face,anchor='ls',fill=(*ImageColor.getrgb(entry['ink']),round(255*p)))
+        return
     for c in entry['text']:
         draw.text((px,py+(1-p)*.012*h),c,font=face,anchor='ls',fill=(*ImageColor.getrgb(entry['ink']),round(255*p)))
         px+=face.getlength(c)+gap
