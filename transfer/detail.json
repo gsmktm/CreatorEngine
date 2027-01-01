@@ -1,0 +1,148 @@
+{
+  "hands": [
+    {
+      "id": "money",
+      "video": "references/money.mp4",
+      "span": [
+        136,
+        170
+      ],
+      "boxes": [
+        [
+          0,
+          0.15,
+          0.87,
+          0.619
+        ],
+        [
+          0.285,
+          0.277,
+          1,
+          0.83
+        ],
+        [
+          0,
+          0.1,
+          1,
+          0.79
+        ]
+      ],
+      "seed": {
+        "frame": 156,
+        "points": [
+          [
+            0.418,
+            0.426
+          ],
+          [
+            0.469,
+            0.451
+          ],
+          [
+            0.382,
+            0.454
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gallery",
+      "video": "references/gallery.mp4",
+      "span": [
+        1164,
+        1196
+      ],
+      "boxes": [
+        [
+          0,
+          0,
+          0.5,
+          0.45
+        ],
+        [
+          0.5,
+          0,
+          1,
+          0.45
+        ],
+        [
+          0,
+          0.54,
+          0.52,
+          1
+        ],
+        [
+          0.48,
+          0.54,
+          1,
+          1
+        ]
+      ]
+    }
+  ],
+  "compare": [
+    {
+      "id": "money",
+      "video": "references/money.mp4",
+      "art": {
+        "frame": 365,
+        "file": "vision/objects.png",
+        "crop": [
+          0,
+          0.19,
+          0.342,
+          0.79
+        ],
+        "ref": [
+          0.34,
+          0.292,
+          0.649,
+          0.47
+        ],
+        "mirror": false
+      }
+    },
+    {
+      "id": "fastener",
+      "video": "references/fastener.mp4",
+      "art": {
+        "frame": 883,
+        "file": "vision/objects.png",
+        "crop": [
+          0.293,
+          0,
+          0.676,
+          1
+        ],
+        "ref": [
+          0.47,
+          0.434,
+          1,
+          0.917
+        ],
+        "mirror": true
+      }
+    },
+    {
+      "id": "gallery",
+      "video": "references/gallery.mp4",
+      "art": {
+        "frame": 421,
+        "file": "vision/objects.png",
+        "crop": [
+          0.682,
+          0.06,
+          1,
+          0.97
+        ],
+        "ref": [
+          0.16,
+          0.14,
+          0.86,
+          0.667
+        ],
+        "mirror": false
+      }
+    }
+  ]
+}
