@@ -30,9 +30,13 @@ jobs:
           env/bin/pip install -q -r engine/vision/requirements.txt
           env/bin/pip check
           bash engine/vision/install.sh
-          env/bin/python - <<'PY'
-          import mediapipe,onnxruntime as ort
-          for model in ['foreground','depth']:
-              s=ort.InferenceSession('models/'+model+'.onnx',providers=['CPUExecutionProvider'])
-              print('MODEL',model,s.get_inputs()[0].shape,s.get_outputs()[0].shape)
-          PY
+          sha256sum -c engine/vision/weights.sha256
+      - env:
+          CONFIG: ${{ inputs.config || 'vision/studies.json' }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          flags=()
+          if [ "$GITHUB_REPOSITORY" = gsmktm/CreatorEngine ] && [ "$EVENT" = push ]; then flags+=(--preview); fi
+          env/bin/python engine/vision/run.py "$CONFIG" "${flags[@]}"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with: {name: vision-review, path: results/, if-no-files-found: error}
