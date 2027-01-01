@@ -1,5 +1,7 @@
 # CreatorEngine
 
+[Vision analysis, motion controls and generated artwork tests](launch/vision/README.md) · [Use the tools in another channel](launch/vision/GUIDE.md)
+
 Build a new video from a topic, script or references. Each channel owns its script, art direction, assets and decisions. The shared engine provides measurement, planning, editing and review tools.
 
 **[Start a project](LAUNCH.md)** · [Agent instructions](AGENTS.md) · [Reference study skill](.agents/skills/reference-direction/SKILL.md)

@@ -1,0 +1,17 @@
+name: Examine hand or asset crops
+on:
+  workflow_dispatch:
+    inputs:
+      config:
+        description: Channel JSON path
+        type: string
+        required: true
+        default: detail.json
+permissions:
+  contents: read
+jobs:
+  review:
+    uses: gsmktm/CreatorEngine/.github/workflows/regions.yml@ff319be92c8a2febd18098f217b7a8b02dcf2214
+    with:
+      revision: ff319be92c8a2febd18098f217b7a8b02dcf2214
+      config: ${{ inputs.config }}

@@ -1,0 +1,24 @@
+name: Review scene and artwork
+on:
+  workflow_dispatch:
+    inputs:
+      config:
+        description: Channel JSON path
+        type: string
+        required: true
+        default: review.json
+permissions:
+  contents: read
+  actions: read
+jobs:
+  review:
+    uses: gsmktm/CreatorEngine/.github/workflows/vision.yml@ff319be92c8a2febd18098f217b7a8b02dcf2214
+    with:
+      revision: ff319be92c8a2febd18098f217b7a8b02dcf2214
+      config: ${{ inputs.config }}
+  controls:
+    needs: review
+    uses: gsmktm/CreatorEngine/.github/workflows/scene-controls.yml@ff319be92c8a2febd18098f217b7a8b02dcf2214
+    with:
+      revision: ff319be92c8a2febd18098f217b7a8b02dcf2214
+      run_id: ${{ format('{0}', github.run_id) }}

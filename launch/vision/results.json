@@ -1,0 +1,150 @@
+{
+  "status": "draft",
+  "analysis_long_edge": 480,
+  "reference_run": 53128279302,
+  "measurements": [
+    {
+      "source": "gallery",
+      "frames": 1265,
+      "camera": 989,
+      "body": 367,
+      "hands": 0,
+      "masks": 279,
+      "depth": 142,
+      "reviewed_flags": {
+        "camera uncertain": 239,
+        "mask coverage": 116,
+        "mask drift": 42
+      },
+      "artwork": {
+        "box": [
+          35,
+          73,
+          415,
+          751
+        ],
+        "aspect_factor": 0.732,
+        "colour_gap": 53.99,
+        "signed_luma": 26.95,
+        "review": [
+          "aspect",
+          "exposure"
+        ]
+      },
+      "chain_candidates": 37,
+      "within_5px": 4
+    },
+    {
+      "source": "money",
+      "frames": 785,
+      "camera": 534,
+      "body": 222,
+      "hands": 0,
+      "masks": 193,
+      "depth": 109,
+      "reviewed_flags": {
+        "camera uncertain": 208,
+        "mask coverage": 183,
+        "mask drift": 31,
+        "repeated frame": 8
+      },
+      "artwork": {
+        "box": [
+          20,
+          52,
+          488,
+          510
+        ],
+        "aspect_factor": 1.068,
+        "colour_gap": 58.58,
+        "signed_luma": -40.76,
+        "review": [
+          "exposure"
+        ]
+      },
+      "chain_candidates": 50,
+      "within_5px": 13
+    },
+    {
+      "source": "fastener",
+      "frames": 1206,
+      "camera": 1133,
+      "body": 446,
+      "hands": 0,
+      "masks": 277,
+      "depth": 143,
+      "reviewed_flags": {
+        "camera uncertain": 28,
+        "mask coverage": 20,
+        "mask drift": 36,
+        "repeated frame": 23
+      },
+      "artwork": {
+        "box": [
+          0,
+          44,
+          544,
+          918
+        ],
+        "aspect_factor": 1.264,
+        "colour_gap": 91.93,
+        "signed_luma": -75.52,
+        "review": [
+          "aspect",
+          "exposure",
+          "colour or layout",
+          "edge contact"
+        ]
+      },
+      "chain_candidates": 54,
+      "within_5px": 8
+    }
+  ],
+  "recheck": [
+    {
+      "name": "money",
+      "box": [
+        20,
+        52,
+        488,
+        510
+      ],
+      "aspect_factor": 0.983,
+      "colour_gap": 46.05,
+      "signed_luma": -26.78,
+      "review": [
+        "exposure"
+      ]
+    },
+    {
+      "name": "fastener",
+      "box": [
+        44,
+        44,
+        512,
+        918
+      ],
+      "aspect_factor": 0.902,
+      "colour_gap": 42.84,
+      "signed_luma": 12.53,
+      "review": []
+    },
+    {
+      "name": "gallery",
+      "box": [
+        35,
+        73,
+        415,
+        751
+      ],
+      "aspect_factor": 0.74,
+      "colour_gap": 54.18,
+      "signed_luma": 27.3,
+      "review": [
+        "aspect",
+        "exposure",
+        "insufficient pixels for analysis crop"
+      ]
+    }
+  ]
+}

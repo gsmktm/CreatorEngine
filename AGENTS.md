@@ -10,6 +10,8 @@ Read the [shared workshop](workshop/README.md) and [failure log](launch/review/L
 
 Begin each project with [the direction workflow](direction/README.md) and the current reference selection. The four studies are optional evidence. Keep channel decisions scoped to that project.
 
+For automatic mask, joint, depth, camera and artwork tests see [the vision guide](launch/vision/GUIDE.md) and [review results](launch/vision/README.md). Use the source's own timebase. Inspect model errors before accepting controls.
+
 For a video with no behind-the-scenes explanation, use the [artwork procedure](direction/ARTWORK.md) and [three illustrated studies](launch/art/README.md). Split the scene by movement and occlusion before requesting a single image. Keep editable type and changing light out of generated art. Verify the intended foreground clearances, timing and aspect ratio.
 
 Start with [AGENT-RUNBOOK.md](AGENT-RUNBOOK.md) for agent responsibilities, GitHub jobs, release pins and recovery.
