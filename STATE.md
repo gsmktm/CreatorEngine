@@ -1,3 +1,7 @@
+## Current main integration
+
+The tested engine revision is [ce66e9c](https://github.com/gsmktm/CreatorEngine/commit/ce66e9c9bf89054efc955af6ed0413a013b00457). The [channel caller](examples/channel-production.yml) is pinned to that revision. [Results and remaining issues](launch/production/README.md) include the three-source run, correction, joint regression and no-reference test. Next, test a new channel brief with an independent agent and inspect its creative decisions. No previous example is a required look.
+
 [Reference control map and recipes](REFERENCE-CONTROLS.md) covers anchored strands, planar perspective, focus, directional streak, local reveals and fixed panel windows. These capabilities have no automatic style defaults.
 
 Start new reference-directed jobs with the [agent skill](.agents/skills/reference-direction/SKILL.md). The channel starter pins the shared workflow with planar rigs, fingertip targets, light and type cues, and sample offsets for audio editing.

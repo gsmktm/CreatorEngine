@@ -1,10 +1,14 @@
 # CreatorEngine
 
+[Give this to a new agent](launch/HANDOFF.md) · **[Start a production](launch/PRODUCTION.md)** · [Run on GitHub](https://github.com/gsmktm/CreatorEngine/actions/workflows/production.yml) · [Install in another channel](examples/channel-production.yml) · [Test evidence](launch/production/README.md)
+
+The current integration is on main. The agent directs the project and prepares assets. GitHub measures references, proposes visual layers, renders supported scenes, mixes audio and checks the export. Read [AGENTS.md](AGENTS.md) before authoring a job. Original channel decisions belong with the channel.
+
 [Vision analysis, motion controls and generated artwork tests](launch/vision/README.md) · [Use the tools in another channel](launch/vision/GUIDE.md)
 
 Build a new video from a topic, script or references. Each channel owns its script, art direction, assets and decisions. The shared engine provides measurement, planning, editing and review tools.
 
-**[Start a project](LAUNCH.md)** · [Agent instructions](AGENTS.md) · [Reference study skill](.agents/skills/reference-direction/SKILL.md)
+**[Detailed reference analysis](LAUNCH.md)** · [Agent instructions](AGENTS.md) · [Reference study skill](.agents/skills/reference-direction/SKILL.md)
 
 | Stage | Agent responsibility | GitHub output |
 |---|---|---|

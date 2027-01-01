@@ -1,5 +1,7 @@
 # Start a channel job
 
+Follow [the integrated production guide](launch/PRODUCTION.md) for new work on main. For a handoff, save the exact project path, engine pin, study results, approved transfer decisions and rejected examples, latest preview and known defects in the channel. Use the specialized workflows below when extra analysis or another renderer is needed.
+
 The creator supplies a topic, source clips or a script and any preferences. Read the current project brief, AGENTS.md and the [direction skill](.agents/skills/reference-direction/SKILL.md). Preserve the user's last instructions across agent changes. The four studies provide optional techniques. The owner rejected both older films.
 
 | Stage | Agent responsibility | GitHub responsibility | Evidence to save |

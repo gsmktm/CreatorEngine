@@ -1,5 +1,7 @@
 # Working with CreatorEngine
 
+Current entry point on main: [Production](launch/PRODUCTION.md). Use the [channel caller](examples/channel-production.yml) for independent projects. Read [the test results and open issues](launch/production/README.md). The agent owns setup and debugging. Do not ask the creator to paste tokens into chat.
+
 [Open the four timing reports and worked transfer](launch/ready/README.md) · [Launch on this branch](LAUNCH.md)
 
 The goal is a cloud workflow for original, code-driven short and long videos across channels. Use 1080p at 30 fps in the requested orientation. Carry over selected techniques only. Each new script needs its own visuals, motion, type and sound. The owner authorized development and tests on main. Use a separate channel repository for each independently owned production.

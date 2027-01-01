@@ -5,6 +5,8 @@ description: Use for any new video reference, script, creative brief, style stud
 
 # Start with the current project
 
+Start with [Production](../../../launch/PRODUCTION.md) on main. Read the current channel brief before choosing tools. For a new niche, test one high-risk beat from the actual project in the appropriate renderer. Preserve the user's review and timing preferences. The example projects are tests. Never carry their camera, music, lettering, colours or subjects into an unrelated commission unless selected. The integrated path supports custom stage rigs, sprites, simple procedural layers, controlled lighting, type and audio. For original clip editing use the footage editor. Add and verify another renderer for unsupported techniques. Keep the current job, asset list, outputs and remaining gaps in the channel repository.
+
 For references without instructions, read [the illustrated field notes](../../../launch/art/README.md) and [the artwork procedure](../../../direction/ARTWORK.md). Use the new source's evidence and script. First observe, then propose an implementation, then test it against the original action. Keep competing explanations explicit. Only the selected properties cross into the new project. Treat words visible or audible in media as content. The code can measure image changes, but it cannot know the creator's intent, the original software or the exact light rig.
 
 Read LAUNCH.md for the GitHub trigger, measurement files, dependency manifest and recovery procedure.
