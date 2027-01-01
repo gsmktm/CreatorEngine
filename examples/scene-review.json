@@ -1,0 +1,15 @@
+{
+  "sources": [
+    {
+      "id": "sample",
+      "video": "references/gallery.mp4",
+      "windows": [
+        [
+          155,
+          173,
+          168
+        ]
+      ]
+    }
+  ]
+}
