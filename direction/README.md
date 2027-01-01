@@ -1,5 +1,7 @@
 # Direct a new project
 
+For independent motion and exposure evidence, set `"layer_analysis": true` on fresh sources. See [artwork and layer planning](ARTWORK.md) for production requests and checks.
+
 Copy [the pinned caller](../examples/channel-study.yml) to the channel repository under .github/workflows/channel-study.yml. The agent owns the brief and file setup. Start with the channel's new evidence. Name source files references/a.mp4, references/b.mp4 and so on. Use short letters, digits, underscores or hyphens. A source can supply only one property. Keep every project's selection local.
 
 First pass example:

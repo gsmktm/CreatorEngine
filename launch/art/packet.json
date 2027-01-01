@@ -1,0 +1,1301 @@
+{
+  "project": "print-shop",
+  "canvas": [
+    1080,
+    1920
+  ],
+  "evidence": {
+    "persistent-label": {
+      "source": "gallery",
+      "start": 24.4,
+      "end": 25.5,
+      "observation": "The material label stays visible as the spoken word ends.",
+      "principle": "Keep the label through the next visible action.",
+      "exclude": "Gallery setting, paintings, font, palette and narrator.",
+      "frames": 33,
+      "tracked": 33,
+      "audioCandidates": [
+        24.47,
+        25.22,
+        25.305,
+        25.335,
+        25.36,
+        25.42,
+        25.435,
+        25.445,
+        25.465
+      ],
+      "candidateSpans": [
+        {
+          "first": 713,
+          "end_exclusive": 771,
+          "seconds": 23.766666666666666,
+          "accepted": 57,
+          "light_median": [
+            [
+              224,
+              163,
+              154
+            ],
+            [
+              222,
+              157,
+              152.5
+            ],
+            [
+              181.5,
+              125,
+              120
+            ]
+          ],
+          "light_range": [
+            [
+              80,
+              32,
+              38
+            ],
+            [
+              87,
+              49,
+              40
+            ],
+            [
+              94,
+              68,
+              52
+            ]
+          ],
+          "first_middle_last": [
+            713,
+            741,
+            770
+          ],
+          "residual_tracks": [
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              13,
+              23
+            ],
+            [
+              0,
+              15,
+              65
+            ]
+          ],
+          "median_shift": [
+            0.00328,
+            0.00001
+          ]
+        }
+      ]
+    },
+    "tag": {
+      "source": "fastener",
+      "start": 5.2,
+      "end": 7.95,
+      "observation": "A small name label is placed beside the inventor. A much larger foreground strip follows.",
+      "principle": "Anchor the identifier near the subject. Reserve a separate depth for the foreground.",
+      "exclude": "Sepia, portrait, wood, torn paper, dates and period lettering.",
+      "frames": 83,
+      "tracked": 36,
+      "audioCandidates": [
+        5.61,
+        5.63,
+        5.655,
+        6.02,
+        6.03,
+        6.675,
+        6.79,
+        7.05,
+        7.075
+      ],
+      "candidateSpans": [
+        {
+          "first": 143,
+          "end_exclusive": 170,
+          "seconds": 4.766666666666667,
+          "accepted": 26,
+          "light_median": [
+            [
+              34,
+              48,
+              44
+            ],
+            [
+              34,
+              39,
+              50
+            ],
+            [
+              29,
+              27,
+              20
+            ]
+          ],
+          "light_range": [
+            [
+              2,
+              6,
+              2
+            ],
+            [
+              6,
+              18,
+              5
+            ],
+            [
+              1,
+              2,
+              2
+            ]
+          ],
+          "first_middle_last": [
+            143,
+            156,
+            169
+          ],
+          "residual_tracks": [
+            [
+              0,
+              13,
+              0
+            ],
+            [
+              10,
+              33,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "median_shift": [
+            0,
+            0
+          ]
+        },
+        {
+          "first": 170,
+          "end_exclusive": 245,
+          "seconds": 5.666666666666667,
+          "accepted": 74,
+          "light_median": [
+            [
+              34,
+              59,
+              43
+            ],
+            [
+              36,
+              56,
+              56
+            ],
+            [
+              26,
+              23,
+              18
+            ]
+          ],
+          "light_range": [
+            [
+              5,
+              18,
+              1
+            ],
+            [
+              30,
+              27,
+              8
+            ],
+            [
+              8,
+              10,
+              2
+            ]
+          ],
+          "first_middle_last": [
+            170,
+            207,
+            244
+          ],
+          "residual_tracks": [
+            [
+              0,
+              7,
+              0
+            ],
+            [
+              22,
+              64,
+              21
+            ],
+            [
+              0,
+              6,
+              0
+            ]
+          ],
+          "median_shift": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "pool": {
+      "source": "gallery",
+      "start": 12.4,
+      "end": 16.92,
+      "observation": "A warm pool concentrates near the top of the framed work as it fills more of the wall.",
+      "principle": "Keep illumination independently adjustable during the reveal.",
+      "exclude": "Wall, painting, frame, warm grade and lamp fixture.",
+      "frames": 136,
+      "tracked": 135,
+      "audioCandidates": [
+        12.505,
+        12.94,
+        13.095,
+        13.34,
+        13.365,
+        13.395,
+        13.41,
+        13.445,
+        13.585,
+        13.83,
+        13.885,
+        13.985,
+        14,
+        14.015,
+        14.185,
+        14.56,
+        14.595,
+        14.82,
+        15.425,
+        15.46,
+        15.675,
+        15.695,
+        15.705,
+        15.775,
+        16.205,
+        16.305,
+        16.345,
+        16.425,
+        16.445,
+        16.455,
+        16.465,
+        16.485,
+        16.65,
+        16.66,
+        16.685,
+        16.695,
+        16.705
+      ],
+      "candidateSpans": [
+        {
+          "first": 367,
+          "end_exclusive": 427,
+          "seconds": 12.233333333333333,
+          "accepted": 57,
+          "light_median": [
+            [
+              47,
+              121,
+              46.5
+            ],
+            [
+              68,
+              92,
+              74
+            ],
+            [
+              46,
+              66,
+              53
+            ]
+          ],
+          "light_range": [
+            [
+              22,
+              45,
+              77
+            ],
+            [
+              25,
+              47,
+              58
+            ],
+            [
+              38,
+              30,
+              31
+            ]
+          ],
+          "first_middle_last": [
+            367,
+            396,
+            426
+          ],
+          "residual_tracks": [
+            [
+              17,
+              93,
+              96
+            ],
+            [
+              4,
+              1,
+              6
+            ],
+            [
+              55,
+              47,
+              89
+            ]
+          ],
+          "median_shift": [
+            -0.00156,
+            -0.00207
+          ]
+        },
+        {
+          "first": 427,
+          "end_exclusive": 550,
+          "seconds": 14.233333333333333,
+          "accepted": 122,
+          "light_median": [
+            [
+              68,
+              142,
+              64
+            ],
+            [
+              83,
+              109,
+              74
+            ],
+            [
+              54,
+              67,
+              61
+            ]
+          ],
+          "light_range": [
+            [
+              49,
+              91,
+              45
+            ],
+            [
+              40,
+              96,
+              39
+            ],
+            [
+              13,
+              15,
+              9
+            ]
+          ],
+          "first_middle_last": [
+            427,
+            488,
+            549
+          ],
+          "residual_tracks": [
+            [
+              4,
+              7,
+              2
+            ],
+            [
+              6,
+              6,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "median_shift": [
+            0.000315,
+            -0.00011
+          ]
+        }
+      ]
+    },
+    "gap": {
+      "source": "money",
+      "start": 4.45,
+      "end": 5.48,
+      "observation": "Two hands overlap at a small group of coins near centre at 5.20 s.",
+      "principle": "Make alignment readable by bringing two elements together around a small target.",
+      "exclude": "Hands, coins, question mark and historical setting.",
+      "frames": 31,
+      "tracked": 21,
+      "audioCandidates": [
+        4.505,
+        4.795,
+        5.115,
+        5.195,
+        5.22,
+        5.335,
+        5.345
+      ],
+      "candidateSpans": [
+        {
+          "first": 128,
+          "end_exclusive": 173,
+          "seconds": 4.266666666666667,
+          "accepted": 44,
+          "light_median": [
+            [
+              51,
+              51,
+              76
+            ],
+            [
+              91,
+              104,
+              85
+            ],
+            [
+              83,
+              71,
+              70
+            ]
+          ],
+          "light_range": [
+            [
+              4,
+              2,
+              2
+            ],
+            [
+              3,
+              5,
+              11
+            ],
+            [
+              2,
+              2,
+              7
+            ]
+          ],
+          "first_middle_last": [
+            128,
+            150,
+            172
+          ],
+          "residual_tracks": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              21,
+              22
+            ],
+            [
+              0,
+              0,
+              2
+            ]
+          ],
+          "median_shift": [
+            -0.000005,
+            0
+          ]
+        }
+      ]
+    }
+  },
+  "jobs": [
+    {
+      "id": "paper",
+      "mode": "background",
+      "design": "Top-down full-bleed photograph of unprinted cool white cotton stock with fine, irregular visible fibres.",
+      "check": "No clipped white highlights or baked-in spotlight. Inspect at 120%.",
+      "request": {
+        "minimumContentPixels": [
+          1296,
+          2304
+        ],
+        "transparent": false,
+        "prompt": "Top-down full-bleed photograph of unprinted cool white cotton stock with fine, irregular visible fibres. Contemporary macro product photography, restrained cool whites. Portrait 9 by 16. Parallel plane, uniform scale and grain edge to edge. Diffuse neutral fill from upper left. Keep exposure even for a separate light pass. Empty continuous background plate. Fill the overscan. Leave the planned foreground area clear. Exclude hands, roller, markings, decorative edges, lettering, yellow stain and printed ink. Keep captions and graphic overlays separate."
+      },
+      "layout": [
+        {
+          "shot": "offset",
+          "role": "surface",
+          "motion": "fixed",
+          "box": [
+            -108,
+            -192,
+            1296,
+            2304
+          ],
+          "depth": 0,
+          "pivot": [
+            540,
+            960
+          ],
+          "end": [
+            540,
+            960
+          ],
+          "bounds": [
+            -108,
+            -192,
+            1296,
+            2304
+          ],
+          "bleed": true,
+          "scale": 1,
+          "start": 0,
+          "endExclusive": 66,
+          "camera": "Locked overhead",
+          "light": "Soft side light across paper grain",
+          "continuity": "Keep the cyan edge on the right.",
+          "review": "Both edges visible before the reveal ends.",
+          "evidence": [
+            {
+              "id": "persistent-label",
+              "source": "gallery",
+              "seconds": [
+                24.4,
+                25.5
+              ],
+              "transfer": "Keep the label through the next visible action.",
+              "exclude": "Gallery setting, paintings, font, palette and narrator."
+            },
+            {
+              "id": "tag",
+              "source": "fastener",
+              "seconds": [
+                5.2,
+                7.95
+              ],
+              "transfer": "Anchor the identifier near the subject. Reserve a separate depth for the foreground.",
+              "exclude": "Sepia, portrait, wood, torn paper, dates and period lettering."
+            },
+            {
+              "id": "pool",
+              "source": "gallery",
+              "seconds": [
+                12.4,
+                16.92
+              ],
+              "transfer": "Keep illumination independently adjustable during the reveal.",
+              "exclude": "Wall, painting, frame, warm grade and lamp fixture."
+            }
+          ]
+        },
+        {
+          "shot": "register",
+          "role": "surface",
+          "motion": "fixed",
+          "box": [
+            -108,
+            -192,
+            1296,
+            2304
+          ],
+          "depth": 0,
+          "pivot": [
+            540,
+            960
+          ],
+          "end": [
+            540,
+            960
+          ],
+          "bounds": [
+            -108,
+            -192,
+            1296,
+            2304
+          ],
+          "bleed": true,
+          "scale": 1,
+          "start": 66,
+          "endExclusive": 150,
+          "camera": "Locked until alignment",
+          "light": "Same side light",
+          "continuity": "Start with the prior cyan offset.",
+          "review": "Crosses coincide on frame 42 and stay together.",
+          "evidence": [
+            {
+              "id": "gap",
+              "source": "money",
+              "seconds": [
+                4.45,
+                5.48
+              ],
+              "transfer": "Make alignment readable by bringing two elements together around a small target.",
+              "exclude": "Hands, coins, question mark and historical setting."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pool",
+      "mode": "code",
+      "design": "Feather a neutral local exposure mask above ink, below labels.",
+      "check": "Preserve paper texture and avoid white clipping.",
+      "request": null,
+      "layout": [
+        {
+          "shot": "offset",
+          "role": "illumination",
+          "motion": "local gain follows the ink margin",
+          "box": [
+            0,
+            0,
+            1080,
+            1920
+          ],
+          "depth": 1,
+          "pivot": [
+            540,
+            960
+          ],
+          "end": [
+            540,
+            960
+          ],
+          "bounds": [
+            0,
+            0,
+            1080,
+            1920
+          ],
+          "bleed": false,
+          "scale": 1,
+          "start": 0,
+          "endExclusive": 66,
+          "camera": "Locked overhead",
+          "light": "Soft side light across paper grain",
+          "continuity": "Keep the cyan edge on the right.",
+          "review": "Both edges visible before the reveal ends.",
+          "evidence": [
+            {
+              "id": "persistent-label",
+              "source": "gallery",
+              "seconds": [
+                24.4,
+                25.5
+              ],
+              "transfer": "Keep the label through the next visible action.",
+              "exclude": "Gallery setting, paintings, font, palette and narrator."
+            },
+            {
+              "id": "tag",
+              "source": "fastener",
+              "seconds": [
+                5.2,
+                7.95
+              ],
+              "transfer": "Anchor the identifier near the subject. Reserve a separate depth for the foreground.",
+              "exclude": "Sepia, portrait, wood, torn paper, dates and period lettering."
+            },
+            {
+              "id": "pool",
+              "source": "gallery",
+              "seconds": [
+                12.4,
+                16.92
+              ],
+              "transfer": "Keep illumination independently adjustable during the reveal.",
+              "exclude": "Wall, painting, frame, warm grade and lamp fixture."
+            }
+          ]
+        },
+        {
+          "shot": "register",
+          "role": "illumination",
+          "motion": "local gain follows the ink margin",
+          "box": [
+            0,
+            0,
+            1080,
+            1920
+          ],
+          "depth": 1,
+          "pivot": [
+            540,
+            960
+          ],
+          "end": [
+            540,
+            960
+          ],
+          "bounds": [
+            0,
+            0,
+            1080,
+            1920
+          ],
+          "bleed": false,
+          "scale": 1,
+          "start": 66,
+          "endExclusive": 150,
+          "camera": "Locked until alignment",
+          "light": "Same side light",
+          "continuity": "Start with the prior cyan offset.",
+          "review": "Crosses coincide on frame 42 and stay together.",
+          "evidence": [
+            {
+              "id": "gap",
+              "source": "money",
+              "seconds": [
+                4.45,
+                5.48
+              ],
+              "transfer": "Make alignment readable by bringing two elements together around a small target.",
+              "exclude": "Hands, coins, question mark and historical setting."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "black",
+      "mode": "code",
+      "design": "Draw a black vector registration cross and circle on transparent backing.",
+      "check": "Same geometry and radius. Verify centres coincide at local frame 42.",
+      "request": null,
+      "layout": [
+        {
+          "shot": "offset",
+          "role": "registration target",
+          "motion": "fixed",
+          "box": [
+            300,
+            720,
+            420,
+            420
+          ],
+          "depth": 2,
+          "pivot": [
+            510,
+            930
+          ],
+          "end": [
+            510,
+            930
+          ],
+          "bounds": [
+            300,
+            720,
+            420,
+            420
+          ],
+          "bleed": false,
+          "scale": 1,
+          "start": 0,
+          "endExclusive": 66,
+          "camera": "Locked overhead",
+          "light": "Soft side light across paper grain",
+          "continuity": "Keep the cyan edge on the right.",
+          "review": "Both edges visible before the reveal ends.",
+          "evidence": [
+            {
+              "id": "persistent-label",
+              "source": "gallery",
+              "seconds": [
+                24.4,
+                25.5
+              ],
+              "transfer": "Keep the label through the next visible action.",
+              "exclude": "Gallery setting, paintings, font, palette and narrator."
+            },
+            {
+              "id": "tag",
+              "source": "fastener",
+              "seconds": [
+                5.2,
+                7.95
+              ],
+              "transfer": "Anchor the identifier near the subject. Reserve a separate depth for the foreground.",
+              "exclude": "Sepia, portrait, wood, torn paper, dates and period lettering."
+            },
+            {
+              "id": "pool",
+              "source": "gallery",
+              "seconds": [
+                12.4,
+                16.92
+              ],
+              "transfer": "Keep illumination independently adjustable during the reveal.",
+              "exclude": "Wall, painting, frame, warm grade and lamp fixture."
+            }
+          ]
+        },
+        {
+          "shot": "register",
+          "role": "target",
+          "motion": "move right by 30 pixels through frame 42",
+          "box": [
+            300,
+            720,
+            420,
+            420
+          ],
+          "depth": 2,
+          "pivot": [
+            510,
+            930
+          ],
+          "end": [
+            540,
+            930
+          ],
+          "bounds": [
+            330,
+            720,
+            420,
+            420
+          ],
+          "bleed": false,
+          "scale": 1,
+          "start": 66,
+          "endExclusive": 150,
+          "camera": "Locked until alignment",
+          "light": "Same side light",
+          "continuity": "Start with the prior cyan offset.",
+          "review": "Crosses coincide on frame 42 and stay together.",
+          "evidence": [
+            {
+              "id": "gap",
+              "source": "money",
+              "seconds": [
+                4.45,
+                5.48
+              ],
+              "transfer": "Make alignment readable by bringing two elements together around a small target.",
+              "exclude": "Hands, coins, question mark and historical setting."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cyan",
+      "mode": "code",
+      "design": "Draw a cyan vector registration cross and circle on transparent backing.",
+      "check": "Same geometry and radius. Verify centres coincide at local frame 42.",
+      "request": null,
+      "layout": [
+        {
+          "shot": "offset",
+          "role": "ink",
+          "motion": "reveal behind moving roller",
+          "box": [
+            360,
+            720,
+            420,
+            420
+          ],
+          "depth": 3,
+          "pivot": [
+            570,
+            930
+          ],
+          "end": [
+            570,
+            930
+          ],
+          "bounds": [
+            360,
+            720,
+            420,
+            420
+          ],
+          "bleed": false,
+          "scale": 1,
+          "start": 0,
+          "endExclusive": 66,
+          "camera": "Locked overhead",
+          "light": "Soft side light across paper grain",
+          "continuity": "Keep the cyan edge on the right.",
+          "review": "Both edges visible before the reveal ends.",
+          "evidence": [
+            {
+              "id": "persistent-label",
+              "source": "gallery",
+              "seconds": [
+                24.4,
+                25.5
+              ],
+              "transfer": "Keep the label through the next visible action.",
+              "exclude": "Gallery setting, paintings, font, palette and narrator."
+            },
+            {
+              "id": "tag",
+              "source": "fastener",
+              "seconds": [
+                5.2,
+                7.95
+              ],
+              "transfer": "Anchor the identifier near the subject. Reserve a separate depth for the foreground.",
+              "exclude": "Sepia, portrait, wood, torn paper, dates and period lettering."
+            },
+            {
+              "id": "pool",
+              "source": "gallery",
+              "seconds": [
+                12.4,
+                16.92
+              ],
+              "transfer": "Keep illumination independently adjustable during the reveal.",
+              "exclude": "Wall, painting, frame, warm grade and lamp fixture."
+            }
+          ]
+        },
+        {
+          "shot": "register",
+          "role": "plate",
+          "motion": "move left by 30 pixels through frame 42",
+          "box": [
+            360,
+            720,
+            420,
+            420
+          ],
+          "depth": 3,
+          "pivot": [
+            570,
+            930
+          ],
+          "end": [
+            540,
+            930
+          ],
+          "bounds": [
+            330,
+            720,
+            420,
+            420
+          ],
+          "bleed": false,
+          "scale": 1,
+          "start": 66,
+          "endExclusive": 150,
+          "camera": "Locked until alignment",
+          "light": "Same side light",
+          "continuity": "Start with the prior cyan offset.",
+          "review": "Crosses coincide on frame 42 and stay together.",
+          "evidence": [
+            {
+              "id": "gap",
+              "source": "money",
+              "seconds": [
+                4.45,
+                5.48
+              ],
+              "transfer": "Make alignment readable by bringing two elements together around a small target.",
+              "exclude": "Hands, coins, question mark and historical setting."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "roller",
+      "mode": "cutout",
+      "design": "One horizontal matte slate rubber print roller with short steel axle caps, isolated, no handle.",
+      "check": "Both caps visible. Check alpha against dark and white backgrounds.",
+      "request": {
+        "minimumContentPixels": [
+          1000,
+          318
+        ],
+        "transparent": true,
+        "prompt": "One horizontal matte slate rubber print roller with short steel axle caps, isolated, no handle. Contemporary product photography with fine rubber texture. Orthographic top view. Long axis horizontal. Whole silhouette in a roughly 3.15 to 1 content box. Broad neutral upper-left strip reflection and soft right shading. One complete isolated element on transparent alpha. Keep all contours and hidden joint overlap. No cast shadow, ground or green backing. Exclude writing, logos, hands, floor, cast shadow, second roller and cropped tips. Keep captions and graphic overlays separate."
+      },
+      "layout": [
+        {
+          "shot": "offset",
+          "role": "occluder",
+          "motion": "travel upward out of shot",
+          "box": [
+            40,
+            1270,
+            1000,
+            318
+          ],
+          "depth": 4,
+          "pivot": [
+            540,
+            1429
+          ],
+          "end": [
+            540,
+            -251
+          ],
+          "bounds": [
+            40,
+            -410,
+            1000,
+            318
+          ],
+          "bleed": true,
+          "scale": 1,
+          "start": 0,
+          "endExclusive": 66,
+          "camera": "Locked overhead",
+          "light": "Soft side light across paper grain",
+          "continuity": "Keep the cyan edge on the right.",
+          "review": "Both edges visible before the reveal ends.",
+          "evidence": [
+            {
+              "id": "persistent-label",
+              "source": "gallery",
+              "seconds": [
+                24.4,
+                25.5
+              ],
+              "transfer": "Keep the label through the next visible action.",
+              "exclude": "Gallery setting, paintings, font, palette and narrator."
+            },
+            {
+              "id": "tag",
+              "source": "fastener",
+              "seconds": [
+                5.2,
+                7.95
+              ],
+              "transfer": "Anchor the identifier near the subject. Reserve a separate depth for the foreground.",
+              "exclude": "Sepia, portrait, wood, torn paper, dates and period lettering."
+            },
+            {
+              "id": "pool",
+              "source": "gallery",
+              "seconds": [
+                12.4,
+                16.92
+              ],
+              "transfer": "Keep illumination independently adjustable during the reveal.",
+              "exclude": "Wall, painting, frame, warm grade and lamp fixture."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "caption",
+      "mode": "text",
+      "design": "Typeset CYAN in editable dark sans on paper margin.",
+      "check": "No clipping and no drift from paper.",
+      "request": null,
+      "layout": [
+        {
+          "shot": "offset",
+          "role": "orientation label",
+          "motion": "hold through peel",
+          "box": [
+            100,
+            1470,
+            520,
+            110
+          ],
+          "depth": 5,
+          "pivot": [
+            360,
+            1525
+          ],
+          "end": [
+            360,
+            1525
+          ],
+          "bounds": [
+            100,
+            1470,
+            520,
+            110
+          ],
+          "bleed": false,
+          "scale": 1,
+          "start": 0,
+          "endExclusive": 66,
+          "camera": "Locked overhead",
+          "light": "Soft side light across paper grain",
+          "continuity": "Keep the cyan edge on the right.",
+          "review": "Both edges visible before the reveal ends.",
+          "evidence": [
+            {
+              "id": "persistent-label",
+              "source": "gallery",
+              "seconds": [
+                24.4,
+                25.5
+              ],
+              "transfer": "Keep the label through the next visible action.",
+              "exclude": "Gallery setting, paintings, font, palette and narrator."
+            },
+            {
+              "id": "tag",
+              "source": "fastener",
+              "seconds": [
+                5.2,
+                7.95
+              ],
+              "transfer": "Anchor the identifier near the subject. Reserve a separate depth for the foreground.",
+              "exclude": "Sepia, portrait, wood, torn paper, dates and period lettering."
+            },
+            {
+              "id": "pool",
+              "source": "gallery",
+              "seconds": [
+                12.4,
+                16.92
+              ],
+              "transfer": "Keep illumination independently adjustable during the reveal.",
+              "exclude": "Wall, painting, frame, warm grade and lamp fixture."
+            }
+          ]
+        },
+        {
+          "shot": "register",
+          "role": "orientation label",
+          "motion": "hold through peel",
+          "box": [
+            100,
+            1470,
+            520,
+            110
+          ],
+          "depth": 5,
+          "pivot": [
+            360,
+            1525
+          ],
+          "end": [
+            360,
+            1525
+          ],
+          "bounds": [
+            100,
+            1470,
+            520,
+            110
+          ],
+          "bleed": false,
+          "scale": 1,
+          "start": 66,
+          "endExclusive": 150,
+          "camera": "Locked until alignment",
+          "light": "Same side light",
+          "continuity": "Start with the prior cyan offset.",
+          "review": "Crosses coincide on frame 42 and stay together.",
+          "evidence": [
+            {
+              "id": "gap",
+              "source": "money",
+              "seconds": [
+                4.45,
+                5.48
+              ],
+              "transfer": "Make alignment readable by bringing two elements together around a small target.",
+              "exclude": "Hands, coins, question mark and historical setting."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "shots": [
+    {
+      "id": "offset",
+      "script": "The second colour lands a hair too far to the right.",
+      "action": "A rubber roller lifts away to expose the cyan offset.",
+      "transition": "Match cut on the displaced crosses.",
+      "typography": "Attach the colour name to the margin and hold through the lift.",
+      "sound": "Quiet room and a single paper peel",
+      "cues": [
+        {
+          "event": "paper peel",
+          "ms": 405,
+          "start": 12,
+          "sample_offset": 240
+        }
+      ],
+      "backToFront": [
+        {
+          "id": "paper",
+          "depth": 0
+        },
+        {
+          "id": "pool",
+          "depth": 1
+        },
+        {
+          "id": "black",
+          "depth": 2
+        },
+        {
+          "id": "cyan",
+          "depth": 3
+        },
+        {
+          "id": "roller",
+          "depth": 4
+        },
+        {
+          "id": "caption",
+          "depth": 5
+        }
+      ]
+    },
+    {
+      "id": "register",
+      "script": "Line up the two crosses and the print snaps into focus.",
+      "action": "Opposing crosses meet and the offset colour plate aligns.",
+      "transition": "Hold the result",
+      "typography": "Keep type fixed to paper.",
+      "sound": "One mechanical click on contact",
+      "cues": [
+        {
+          "event": "contact",
+          "ms": 1400,
+          "start": 108,
+          "sample_offset": 0
+        }
+      ],
+      "backToFront": [
+        {
+          "id": "paper",
+          "depth": 0
+        },
+        {
+          "id": "pool",
+          "depth": 1
+        },
+        {
+          "id": "black",
+          "depth": 2
+        },
+        {
+          "id": "cyan",
+          "depth": 3
+        },
+        {
+          "id": "caption",
+          "depth": 5
+        }
+      ]
+    }
+  ]
+}
