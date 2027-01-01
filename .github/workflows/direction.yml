@@ -148,6 +148,11 @@ jobs:
             done
           fi
           node engine/direction/run.mjs "channel/$BRIEF" "$root" reports
+      - name: Check submitted artwork when supplied
+        if: hashFiles('channel/artwork/*.png') != '' && hashFiles('reports/artwork.json') != ''
+        run: |
+          pip install Pillow==11.3.0 numpy==2.2.6
+          python engine/direction/artcheck.py reports/artwork.json channel/artwork
       - name: Validate study coverage and inspect requested timing samples
         if: needs.intake.outputs.archive == 'false'
         run: |

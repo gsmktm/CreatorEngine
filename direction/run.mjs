@@ -21,7 +21,7 @@ for (const source of [...(brief.sources??[]),...(brief.choices??[]).map(c=>c.sou
   const read = name => existsSync(join(dir,name)) ? JSON.parse(readFileSync(join(dir,name))) : []
   const origin = join(dir,"speech-origin.txt")
   const speechOrigin = existsSync(origin) ? readFileSync(origin,"utf8").trim() : "archive or legacy"
-  sources.set(source,{speechOrigin,segments:read("segments.json"),speech:read("speech.json"),frames,duration:summary.end_seconds,hash:createHash("sha256").update(raw).digest("hex"),
+  sources.set(source,{layers:read("layers/layers.json"),speechOrigin,segments:read("segments.json"),speech:read("speech.json"),frames,duration:summary.end_seconds,hash:createHash("sha256").update(raw).digest("hex"),
       type:JSON.parse(readFileSync(join(dir,"type-runs.json")))})
 }
 const plan=brief.study_only ? {project:brief.project,review:[...sources].map(([source,s])=>({
@@ -34,6 +34,8 @@ for (const shot of plan.shots??[]) {
     const study=sources.get(choice.source)
     const overlaps=event=>event.start<choice.end && event.end>choice.start
     choice.measured.segments=study.segments.filter(overlaps)
+    choice.measured.layers=study.layers.filter(l=>study.frames[l.first].seconds<choice.end &&
+      (study.frames[l.end_exclusive]?.seconds??study.duration)>choice.start)
     choice.measured.speech=study.speech.filter(overlaps)
   }
 }

@@ -32,7 +32,7 @@ export function artwork(brief,plan) {
       if(!part.bleed) for(const [l,t,a,b] of [box,bounds]) need(l>=0&&t>=0&&l+a<=width&&t+b<=height,'Unexpected crop '+id)
       return {...u,box,depth,pivot,end,bounds,bleed:!!part.bleed,scale,start:s.start,endExclusive:s.endExclusive,
         camera:s.camera,light:s.lighting,continuity:s.continuity,review:s.review,
-        evidence:s.selected.map(c=>({source:c.source,seconds:[c.start,c.end],transfer:c.principle,exclude:c.exclude}))}
+        evidence:s.selected.map(c=>({id:c.id,source:c.source,seconds:[c.start,c.end],transfer:c.principle,exclude:c.exclude}))}
     })
     let request=null
     if(generate){
@@ -43,5 +43,10 @@ export function artwork(brief,plan) {
     }
     jobs.push({id,mode:spec.mode,design:spec.design,check:spec.check,request,layout})
   }
-  return {project:plan.project,canvas:config.canvas,jobs,shots:plan.shots.map(s=>({id:s.id,script:s.script,action:s.action,transition:s.transition,typography:s.typography,sound:s.sound,cues:s.cues,backToFront:jobs.filter(j=>j.layout.some(l=>l.shot===s.id)).map(j=>({id:j.id,depth:j.layout.find(l=>l.shot===s.id).depth})).sort((a,b)=>a.depth-b.depth)}))}
+  const evidence=Object.fromEntries(plan.shots.flatMap(s=>s.selected.map(c=>[c.id,{
+    source:c.source,start:c.start,end:c.end,observation:c.observation,principle:c.principle,exclude:c.exclude,
+    frames:c.measured.frames,tracked:c.measured.tracked,audioCandidates:c.measured.transients,
+    candidateSpans:c.measured.layers??[]
+  }])))
+  return {project:plan.project,canvas:config.canvas,evidence,jobs,shots:plan.shots.map(s=>({id:s.id,script:s.script,action:s.action,transition:s.transition,typography:s.typography,sound:s.sound,cues:s.cues,backToFront:jobs.filter(j=>j.layout.some(l=>l.shot===s.id)).map(j=>({id:j.id,depth:j.layout.find(l=>l.shot===s.id).depth})).sort((a,b)=>a.depth-b.depth)}))}
 }

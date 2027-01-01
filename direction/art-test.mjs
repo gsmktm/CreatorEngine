@@ -17,5 +17,7 @@ const bad=structuredClone(plan)
 bad.shots[1].parts.find(p=>p.asset==='cyan').travel=[-9999,0]
 assert.throws(()=>artwork(brief,bad),/crop/)
 assert.throws(()=>artwork({...brief,artwork:{...brief.artwork,assets:[]}},plan),/Missing asset/)
+assert.equal(Object.keys(packet.evidence).length,4)
+for(const e of Object.values(packet.evidence)) assert.ok(e.candidateSpans.length>0)
 console.log('PASS geometry, cue, routing, isolation, missing assets, unexpected crops')
 console.log('PACKET',Buffer.from(JSON.stringify(packet)).toString('base64'))
