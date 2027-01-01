@@ -1,0 +1,165 @@
+{
+  "id": "Rhythm",
+  "canvas": [
+    1920,
+    1080
+  ],
+  "options": {
+    "effects": true,
+    "captions": false
+  },
+  "shots": [
+    {
+      "id": "tap",
+      "intent": "A two-link percussion arm strikes the pad twice.",
+      "frames": 72,
+      "palette": [
+        "#170e35",
+        "#4a2d76"
+      ],
+      "light": [
+        [
+          0,
+          0.5,
+          0.4,
+          0.3
+        ],
+        [
+          50,
+          0.6,
+          0.5,
+          0.5
+        ]
+      ],
+      "tint": [
+        86,
+        42,
+        60
+      ],
+      "layers": [
+        {
+          "kind": "disc",
+          "path": [
+            [
+              0,
+              0.61,
+              0.71,
+              0.12,
+              0
+            ]
+          ],
+          "fill": "#ffbd46",
+          "ink": "#ffe4b8"
+        },
+        {
+          "kind": "arm",
+          "path": [
+            [
+              0,
+              0.48,
+              0.27
+            ],
+            [
+              17,
+              0.61,
+              0.71
+            ],
+            [
+              29,
+              0.49,
+              0.34
+            ],
+            [
+              46,
+              0.61,
+              0.71
+            ],
+            [
+              71,
+              0.49,
+              0.27
+            ]
+          ],
+          "root": [
+            0.26,
+            0.65
+          ],
+          "pole": [
+            0.37,
+            0.04
+          ],
+          "lengths": [
+            0.22,
+            0.22
+          ],
+          "ink": "#fff4dc",
+          "accent": "#42efcb",
+          "contacts": [
+            17,
+            46
+          ]
+        }
+      ],
+      "type": [
+        {
+          "text": "OFFBEAT",
+          "at": [
+            0.5,
+            0.185
+          ],
+          "size": 0.062,
+          "font": "Sans-Bold",
+          "ink": "#fff4dc",
+          "align": "center",
+          "tracking": 0.008
+        },
+        {
+          "text": "02   /   SYNCOPATION",
+          "at": [
+            0.5,
+            0.92
+          ],
+          "size": 0.021,
+          "font": "SansMono",
+          "ink": "#42efcb",
+          "align": "center",
+          "tracking": 0.003
+        }
+      ]
+    }
+  ],
+  "audio": [
+    {
+      "at": 17,
+      "seconds": 0.38,
+      "gain": 0.4,
+      "decay": 14,
+      "partials": [
+        [
+          180,
+          0.65
+        ],
+        [
+          544,
+          0.21
+        ]
+      ]
+    },
+    {
+      "at": 46,
+      "seconds": 0.38,
+      "gain": 0.4,
+      "decay": 14,
+      "partials": [
+        [
+          260,
+          0.65
+        ],
+        [
+          544,
+          0.21
+        ]
+      ]
+    }
+  ]
+}
