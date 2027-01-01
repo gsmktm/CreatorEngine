@@ -38,6 +38,10 @@ def analyse(source):
     dest.mkdir(parents=True)
     windows=source['windows']
     targets={}
+    cuts=set(source.get("cuts",[]))
+    marks={segment[2] for segment in windows}
+    if 'full_length' in source:
+        windows=[[0,source['full_length'],None]]
     for a,b,mark in windows:
         if not 0<=a<=mark<b: raise ValueError('Bad window')
         for i in range(a,b):
@@ -55,15 +59,15 @@ def analyse(source):
             s=480/max(frame.width,frame.height)
             img=frame.reformat(width=round(s*frame.width),height=round(s*frame.height),format='bgr24').to_ndarray()
             g=cv2.cvtColor(img,cv2.COLOR_BGR2GRAY)
-            first=i==start
+            first=i==start or i in cuts
             change=None if first else float(cv2.absdiff(g,prev).mean())
             reset=first or change>36
             path=None if reset else camera(prev,g,mask)
             warped=None if reset else propagate(prev,g,mask)
-            refresh=reset or (i-start)%5==0 or i==mark
+            refresh=reset or (i-start)%5==0 or i in marks
             mask=maps.predict(img) if refresh else warped
             iou=overlap(warped>.5,mask>.5) if refresh and not reset else None
-            if reset or (i-start)%12==0 or i==mark:
+            if reset or (i-start)%12==0 or i in marks:
                 depth=maps.predict(img,True)
                 cv2.imwrite(str(dest/f'depth-{i}.png'),np.uint8(depth*255))
                 depth_frame=i
@@ -80,7 +84,7 @@ def analyse(source):
             row['review']=flags
             rows.append(row)
             cv2.imwrite(str(dest/f'mask-{i}.png'),np.uint8(mask*255))
-            if i==mark:
+            if i in marks:
                 bg,parallax=planes(img,mask,depth,8)
                 cv2.imwrite(str(dest/f'fill-{i}.png'),bg)
                 cv2.imwrite(str(dest/f'light-{i}.png'),field)
@@ -117,6 +121,7 @@ if __name__=='__main__':
     config=json.loads(resolve(sys.argv[1]).read_text())
     maps=Maps()
     rig=Skeleton()
-    results=[analyse(s) for s in config['sources']]
+    only=sys.argv[2]
+    results=[analyse(s) for s in config["sources"] if only=="all" or s["id"]==only]
     assert results
     Path('results/summary.json').write_text(json.dumps(results,indent=2))

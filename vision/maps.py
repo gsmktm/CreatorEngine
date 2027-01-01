@@ -10,7 +10,8 @@ class Maps:
     def predict(self,img,depth=False):
         model=self.depth if depth else self.foreground
         h,w=img.shape[:2]
-        size=tuple(max(28,14*round(322*v/max(w,h))) for v in (w,h)) if depth else (320,320)
+        size=tuple(max(28,14*round(23*v/max(w,h))) for v in (w,h)) if depth else (320,320)
+        assert max(size)<=322
         rgb=cv2.resize(img,size)[:,:,::-1].astype(np.float32)
         rgb/=255 if depth else max(1,float(rgb.max()))
         x=(rgb-np.float32([.485,.456,.406]))/np.float32([.229,.224,.225])
