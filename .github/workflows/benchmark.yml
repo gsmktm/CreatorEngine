@@ -20,6 +20,7 @@ jobs:
           export PYTHONPATH=$PWD
           python editorial/brief.py
           python editorial/movie.py
+          python editorial/verify.py
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: editorial-review

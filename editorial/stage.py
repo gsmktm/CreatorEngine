@@ -51,6 +51,6 @@ def leaf(x,phase):
     h,w=x.shape[:2]
     bend=math.sin(phase*math.pi)
     end=w*math.cos(phase*math.pi)
-    corners=np.float32([[w,h*.13],[w+end,h*.13-.13*h*bend],[w+end,h*.87+.13*h*bend],[w,h*.87]])
+    corners=np.float32([[w,0],[w+end,-.13*h*bend],[w+end,h+.13*h*bend],[w,h]])
     m=c.getPerspectiveTransform(np.float32([[0,0],[w,0],[w,h],[0,h]]),corners)
     return c.warpPerspective(c.convertScaleAbs(x,alpha=1-bend*.25),m,(2*w,h))
