@@ -16,4 +16,7 @@ jobs:
           pip install -q Pillow==11.3.0 numpy==1.26.4 opencv-python-headless==4.11.0.86 imageio-ffmpeg==0.6.0
           ln -s "$(python -c 'import imageio_ffmpeg;print(imageio_ffmpeg.get_ffmpeg_exe())')" "$RUNNER_TEMP/ffmpeg"
           export PATH="$RUNNER_TEMP:$PATH"
-          python editorial/source.py
+          pip install -q scipy==1.15.3 kokoro-onnx==0.4.9
+          export PYTHONPATH=$PWD
+          python editorial/brief.py
+          python -c "from PIL import Image; print('CLOCK',Image.open('editorial/art.png').getextrema())"
