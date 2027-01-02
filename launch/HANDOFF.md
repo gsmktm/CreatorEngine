@@ -1,5 +1,14 @@
 # Start with a new agent
 
+## Evidence needed before a full render
+
+Use one representative passage from the **new channel**. Pick the most difficult combination of story, movement, type and sound. Write down source timecodes and what should survive the change of subject. Give each cue an observable outcome. If the user specifies no properties, inspect the whole edit and recommend the important ones.
+
+1. Record an action and its consequence for each script beat. Specify camera, occlusion, focus and exit. For lettering, plan the first readable frame relative to the new recording. For a silent project, use visible action as the clock.
+2. Check the renderer can actually do it. Use Production for its supported controls. For custom composites see [the editorial experiment](editorial/README.md). It requires authored code. Fill missing capabilities before spending a full render. Keep channel artwork and styling separate.
+3. Compare the decoded result against the reference on the same clock. Listen for intelligibility, repeated effects and clipped endings. Inspect the hardest transition at frame scale. Report observed differences, unmeasured claims and any reference media in the output. Show the result for approval unless the user has waived review.
+4. Keep the smallest transferable fix, its test and limitations. A passing technical run establishes only the checks actually performed.
+
 Send this message alongside the new project's topic, script or reference. Authorize the agent using your GitHub connection. Keep token values out of chat, source files and artifacts.
 
 > Use https://github.com/gsmktm/CreatorEngine on main as the shared engine. Read AGENTS.md, launch/PRODUCTION.md and the reference-direction skill. Set up and operate the workflow in my channel repository. Use my current references and instructions to select the creative approach. A reference can supply one property. The old examples are test cases. Identify important motion, light, edits, text and sound cues. Tell me what is uncertain. Plan each beat, choose the appropriate renderer, prepare original assets and use GitHub for analysis, previews and checks. Save the job and handoff with the channel. Show me a preview before final delivery unless I request another review mode. Report defects honestly and fix the affected shots.

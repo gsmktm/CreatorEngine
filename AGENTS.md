@@ -1,5 +1,7 @@
 # Working with CreatorEngine
 
+Start with the [editorial evidence check](launch/HANDOFF.md). Keep technical checks separate from creative claims. The [custom editorial route](launch/editorial/README.md) has different capabilities from Production.
+
 Current entry point on main: [Production](launch/PRODUCTION.md). Use the [channel caller](examples/channel-production.yml) for independent projects. Read [the test results and open issues](launch/production/README.md). The agent owns setup and debugging. Do not ask the creator to paste tokens into chat.
 
 [Open the four timing reports and worked transfer](launch/ready/README.md) · [Launch on this branch](LAUNCH.md)

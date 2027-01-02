@@ -1,5 +1,7 @@
 # CreatorEngine
 
+**Capability boundary.** Production is a directed renderer. The 162-frame Objects test demonstrates asset loading, timing and cache reuse. Its three product cards and synthesized cues do not demonstrate reference fidelity, narration, music or editorial quality. The [ten-second comparison](launch/editorial/README.md) tests a separate hand-authored route. Neither result establishes automatic production for a new niche or long-form readiness.
+
 [Give this to a new agent](launch/HANDOFF.md) · **[Start a production](launch/PRODUCTION.md)** · [Run on GitHub](https://github.com/gsmktm/CreatorEngine/actions/workflows/production.yml) · [Install in another channel](examples/channel-production.yml) · [Test evidence](launch/production/README.md)
 
 The current integration is on main. The agent directs the project and prepares assets. GitHub measures references, proposes visual layers, renders supported scenes, mixes audio and checks the export. Read [AGENTS.md](AGENTS.md) before authoring a job. Original channel decisions belong with the channel.
