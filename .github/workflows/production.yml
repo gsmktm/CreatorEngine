@@ -65,7 +65,7 @@ jobs:
           python3 -m venv env
           source env/bin/activate
           pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
-          pip install -q numpy==1.26.4 Pillow==11.3.0 scipy==1.15.3 opencv-python-headless==4.11.0.86 imageio-ffmpeg==0.6.0 kokoro-onnx==0.4.9
+          pip install -q numpy==2.2.6 Pillow==11.3.0 scipy==1.15.3 opencv-python-headless==4.12.0.88 imageio-ffmpeg==0.6.0 kokoro-onnx==0.4.9
           ln -s "$(python -c 'import imageio_ffmpeg;print(imageio_ffmpeg.get_ffmpeg_exe())')" "$PWD/env/bin/ffmpeg"
           python -u engine/directed/run.py "$JOB"
       - id: inputs
