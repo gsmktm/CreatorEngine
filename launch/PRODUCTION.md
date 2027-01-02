@@ -1,5 +1,7 @@
 # Make a new production
 
+For a new spoken story, use [directed-v1](../directed/README.md) inside Production. Keep the previous benchmark scripts out of the channel. The agent authors new JSON and artwork. GitHub extracts the profile, speaks the lines, estimates words, schedules layers and cuts, caches shots and exports the evidence. Inspect generated timings before relying on them. [Test A](test-a/README.md) is an experiment awaiting review. Do not treat its history look as a default.
+
 The creator can speak normally. The agent writes the job, opens the preview and reports results. This workflow takes a directed job or a reference study. It cannot infer a complete story, choose every object or guarantee quality from a link alone.
 
 ## First conversation

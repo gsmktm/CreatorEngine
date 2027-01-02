@@ -1,5 +1,7 @@
 # Start with a new agent
 
+For a new spoken story, use [directed-v1](../directed/README.md) inside Production. Keep the previous benchmark scripts out of the channel. The agent authors new JSON and artwork. GitHub extracts the profile, speaks the lines, estimates words, schedules layers and cuts, caches shots and exports the evidence. Inspect generated timings before relying on them. [Test A](test-a/README.md) is an experiment awaiting review. Do not treat its history look as a default.
+
 ## Evidence needed before a full render
 
 Use one representative passage from the **new channel**. Pick the most difficult combination of story, movement, type and sound. Write down source timecodes and what should survive the change of subject. Give each cue an observable outcome. If the user specifies no properties, inspect the whole edit and recommend the important ones.

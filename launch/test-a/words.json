@@ -1,0 +1,415 @@
+[
+  [
+    {
+      "word": "WHAT",
+      "frame": 2,
+      "confidence": 1
+    },
+    {
+      "word": "MAKES",
+      "frame": 8,
+      "confidence": 0.966
+    },
+    {
+      "word": "A",
+      "frame": 17,
+      "confidence": 0.972
+    },
+    {
+      "word": "SAFETY",
+      "frame": 20,
+      "confidence": 0.97
+    },
+    {
+      "word": "PIN",
+      "frame": 36,
+      "confidence": 0.671
+    },
+    {
+      "word": "SAFE",
+      "frame": 45,
+      "confidence": 0.998
+    }
+  ],
+  [
+    {
+      "word": "A",
+      "frame": 66,
+      "confidence": 0.998
+    },
+    {
+      "word": "STRAIGHT",
+      "frame": 68,
+      "confidence": 0.96
+    },
+    {
+      "word": "PIN",
+      "frame": 82,
+      "confidence": 0.99
+    },
+    {
+      "word": "HOLDS",
+      "frame": 93,
+      "confidence": 0.992
+    },
+    {
+      "word": "FABRIC",
+      "frame": 105,
+      "confidence": 0.969
+    },
+    {
+      "word": "BUT",
+      "frame": 133,
+      "confidence": 1
+    },
+    {
+      "word": "LEAVES",
+      "frame": 140,
+      "confidence": 0.972
+    },
+    {
+      "word": "ITS",
+      "frame": 152,
+      "confidence": 0.993
+    },
+    {
+      "word": "POINT",
+      "frame": 158,
+      "confidence": 0.997
+    },
+    {
+      "word": "EXPOSED",
+      "frame": 169,
+      "confidence": 0.978
+    }
+  ],
+  [
+    {
+      "word": "IN",
+      "frame": 200,
+      "confidence": 0.995
+    },
+    {
+      "word": "EIGHTEEN",
+      "frame": 206,
+      "confidence": 0.988
+    },
+    {
+      "word": "FORTY",
+      "frame": 219,
+      "confidence": 0.96
+    },
+    {
+      "word": "NINE",
+      "frame": 230,
+      "confidence": 0.996
+    },
+    {
+      "word": "WALTER",
+      "frame": 257,
+      "confidence": 0.965
+    },
+    {
+      "word": "HUNT",
+      "frame": 272,
+      "confidence": 0.998
+    },
+    {
+      "word": "TOOK",
+      "frame": 283,
+      "confidence": 1
+    },
+    {
+      "word": "A",
+      "frame": 289,
+      "confidence": 0.996
+    },
+    {
+      "word": "PIECE",
+      "frame": 292,
+      "confidence": 1
+    },
+    {
+      "word": "OF",
+      "frame": 300,
+      "confidence": 0.999
+    },
+    {
+      "word": "WIRE",
+      "frame": 305,
+      "confidence": 0.974
+    }
+  ],
+  [
+    {
+      "word": "HE",
+      "frame": 325,
+      "confidence": 0.979
+    },
+    {
+      "word": "BENT",
+      "frame": 330,
+      "confidence": 1
+    },
+    {
+      "word": "ONE",
+      "frame": 342,
+      "confidence": 1
+    },
+    {
+      "word": "END",
+      "frame": 348,
+      "confidence": 0.995
+    },
+    {
+      "word": "INTO",
+      "frame": 355,
+      "confidence": 1
+    },
+    {
+      "word": "A",
+      "frame": 363,
+      "confidence": 0.997
+    },
+    {
+      "word": "TINY",
+      "frame": 368,
+      "confidence": 0.954
+    },
+    {
+      "word": "COIL",
+      "frame": 383,
+      "confidence": 1
+    }
+  ],
+  [
+    {
+      "word": "THAT",
+      "frame": 402,
+      "confidence": 0.991
+    },
+    {
+      "word": "COIL",
+      "frame": 410,
+      "confidence": 0.899
+    },
+    {
+      "word": "ACTS",
+      "frame": 427,
+      "confidence": 0.887
+    },
+    {
+      "word": "LIKE",
+      "frame": 433,
+      "confidence": 0.982
+    },
+    {
+      "word": "A",
+      "frame": 439,
+      "confidence": 0.995
+    },
+    {
+      "word": "SPRING",
+      "frame": 441,
+      "confidence": 0.98
+    }
+  ],
+  [
+    {
+      "word": "SQUEEZE",
+      "frame": 464,
+      "confidence": 0.999
+    },
+    {
+      "word": "THE",
+      "frame": 478,
+      "confidence": 0.991
+    },
+    {
+      "word": "WIRE",
+      "frame": 483,
+      "confidence": 0.998
+    },
+    {
+      "word": "AND",
+      "frame": 509,
+      "confidence": 0.97
+    },
+    {
+      "word": "THE",
+      "frame": 512,
+      "confidence": 0.999
+    },
+    {
+      "word": "POINT",
+      "frame": 516,
+      "confidence": 1
+    },
+    {
+      "word": "SLIPS",
+      "frame": 527,
+      "confidence": 0.998
+    },
+    {
+      "word": "INSIDE",
+      "frame": 540,
+      "confidence": 0.972
+    },
+    {
+      "word": "A",
+      "frame": 554,
+      "confidence": 0.997
+    },
+    {
+      "word": "CLASP",
+      "frame": 557,
+      "confidence": 0.963
+    }
+  ],
+  [
+    {
+      "word": "LET",
+      "frame": 581,
+      "confidence": 1
+    },
+    {
+      "word": "GO",
+      "frame": 589,
+      "confidence": 0.999
+    },
+    {
+      "word": "SPRING",
+      "frame": 608,
+      "confidence": 0.946
+    },
+    {
+      "word": "TENSION",
+      "frame": 621,
+      "confidence": 0.957
+    },
+    {
+      "word": "KEEPS",
+      "frame": 636,
+      "confidence": 0.993
+    },
+    {
+      "word": "IT",
+      "frame": 647,
+      "confidence": 0.999
+    },
+    {
+      "word": "THERE",
+      "frame": 651,
+      "confidence": 0.82
+    }
+  ],
+  [
+    {
+      "word": "HUNT",
+      "frame": 667,
+      "confidence": 0.794
+    },
+    {
+      "word": "SOLD",
+      "frame": 677,
+      "confidence": 0.983
+    },
+    {
+      "word": "THE",
+      "frame": 688,
+      "confidence": 0.997
+    },
+    {
+      "word": "RIGHTS",
+      "frame": 692,
+      "confidence": 0.958
+    },
+    {
+      "word": "FOR",
+      "frame": 702,
+      "confidence": 0.971
+    },
+    {
+      "word": "FOUR",
+      "frame": 711,
+      "confidence": 0.982
+    },
+    {
+      "word": "HUNDRED",
+      "frame": 722,
+      "confidence": 0.974
+    },
+    {
+      "word": "DOLLARS",
+      "frame": 732,
+      "confidence": 0.995
+    }
+  ],
+  [
+    {
+      "word": "THE",
+      "frame": 755,
+      "confidence": 0.978
+    },
+    {
+      "word": "SHARP",
+      "frame": 761,
+      "confidence": 0.957
+    },
+    {
+      "word": "POINT",
+      "frame": 774,
+      "confidence": 1
+    },
+    {
+      "word": "NEVER",
+      "frame": 789,
+      "confidence": 0.898
+    },
+    {
+      "word": "WENT",
+      "frame": 800,
+      "confidence": 1
+    },
+    {
+      "word": "AWAY",
+      "frame": 807,
+      "confidence": 1
+    },
+    {
+      "word": "HE",
+      "frame": 834,
+      "confidence": 0.918
+    },
+    {
+      "word": "SIMPLY",
+      "frame": 839,
+      "confidence": 1
+    },
+    {
+      "word": "GAVE",
+      "frame": 850,
+      "confidence": 0.939
+    },
+    {
+      "word": "IT",
+      "frame": 859,
+      "confidence": 1
+    },
+    {
+      "word": "SOMEWHERE",
+      "frame": 864,
+      "confidence": 0.992
+    },
+    {
+      "word": "TO",
+      "frame": 877,
+      "confidence": 1
+    },
+    {
+      "word": "HIDE",
+      "frame": 881,
+      "confidence": 0.874
+    }
+  ]
+]

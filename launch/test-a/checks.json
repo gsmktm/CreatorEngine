@@ -1,0 +1,54 @@
+{
+  "revision": "feb8d0a4996dc8e11cc1284c1dd7e83a9cd54d144145538bd2d94a11828f5526",
+  "engine": "672e679ee97d825df2063bfab3edb8707d28936cb526582bd6ed8eb8be875d02",
+  "shots": [
+    {
+      "id": "snag",
+      "key": "a9b6249f5933665e2ad17707be80122be0783e378e4c4f993f2ef9e1771c9e07",
+      "reused": true
+    },
+    {
+      "id": "point",
+      "key": "4ff4615f9b791b9695a8af6f284703383c4f9b33a0117796e566313d4e8a4725",
+      "reused": true
+    },
+    {
+      "id": "material",
+      "key": "7955584d8ae357f95d4d124853d7a9f1f1b44f9bd85e17bacd6007c7fcc0007a",
+      "reused": true
+    },
+    {
+      "id": "bend",
+      "key": "81cc703cd4e5f65d733a1d0135ae86cb3842b14bef195208b2504c5adbb0cc77",
+      "reused": false
+    },
+    {
+      "id": "spring",
+      "key": "eadd5d8944222690ec71d1fcec1e98d220317531bad0b0c46d58813d26f5c44c",
+      "reused": true
+    },
+    {
+      "id": "catch",
+      "key": "e442fc77baf258fd2cb40ea3fe65b4d0df79a0ff5f3adf3f187e5ff5f5857475",
+      "reused": true
+    },
+    {
+      "id": "tension",
+      "key": "8e465dae5ffe2eae0f5344d9dd7ede35db260e2a9a0ff0f4119f6b08c0620b9a",
+      "reused": true
+    },
+    {
+      "id": "sale",
+      "key": "f907e135529f6bafac0025287f7be192ecb0b0e6fa5d53cbda4047388584998a",
+      "reused": true
+    },
+    {
+      "id": "payoff",
+      "key": "7cb172281fa70a4bfd217d6d502383d29e20b7bab3730a1b8c7e38d7d0e52a6a",
+      "reused": true
+    }
+  ],
+  "lufs": "-14.37",
+  "peak": "-1.44",
+  "frames": 900
+}

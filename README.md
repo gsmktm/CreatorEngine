@@ -1,5 +1,7 @@
 # CreatorEngine
 
+For a new spoken story, use [directed-v1](directed/README.md) inside Production. Keep the previous benchmark scripts out of the channel. The agent authors new JSON and artwork. GitHub extracts the profile, speaks the lines, estimates words, schedules layers and cuts, caches shots and exports the evidence. Inspect generated timings before relying on them. [Test A](launch/test-a/README.md) is an experiment awaiting review. Do not treat its history look as a default.
+
 **Capability boundary.** Production is a directed renderer. The 162-frame Objects test demonstrates asset loading, timing and cache reuse. Its three product cards and synthesized cues do not demonstrate reference fidelity, narration, music or editorial quality. The [ten-second comparison](launch/editorial/README.md) tests a separate hand-authored route. Neither result establishes automatic production for a new niche or long-form readiness.
 
 [Give this to a new agent](launch/HANDOFF.md) · **[Start a production](launch/PRODUCTION.md)** · [Run on GitHub](https://github.com/gsmktm/CreatorEngine/actions/workflows/production.yml) · [Install in another channel](examples/channel-production.yml) · [Test evidence](launch/production/README.md)

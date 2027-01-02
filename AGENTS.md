@@ -1,5 +1,7 @@
 # Working with CreatorEngine
 
+For a new spoken story, use [directed-v1](directed/README.md) inside Production. Keep the previous benchmark scripts out of the channel. The agent authors new JSON and artwork. GitHub extracts the profile, speaks the lines, estimates words, schedules layers and cuts, caches shots and exports the evidence. Inspect generated timings before relying on them. [Test A](launch/test-a/README.md) is an experiment awaiting review. Do not treat its history look as a default.
+
 Start with the [editorial evidence check](launch/HANDOFF.md). Keep technical checks separate from creative claims. The [custom editorial route](launch/editorial/README.md) has different capabilities from Production.
 
 Current entry point on main: [Production](launch/PRODUCTION.md). Use the [channel caller](examples/channel-production.yml) for independent projects. Read [the test results and open issues](launch/production/README.md). The agent owns setup and debugging. Do not ask the creator to paste tokens into chat.
