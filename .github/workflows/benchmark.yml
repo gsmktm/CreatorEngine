@@ -19,4 +19,12 @@ jobs:
           pip install -q scipy==1.15.3 kokoro-onnx==0.4.9
           export PYTHONPATH=$PWD
           python editorial/brief.py
-          python -c "from PIL import Image; print('CLOCK',Image.open('editorial/art.png').getextrema())"
+          python editorial/movie.py
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: editorial-review
+          path: |
+            proof.mp4
+            compare.mp4
+            *.csv
+          if-no-files-found: error
