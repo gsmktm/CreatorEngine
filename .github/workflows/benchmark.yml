@@ -1,0 +1,19 @@
+name: Editorial benchmark
+on:
+  push:
+    branches: [main]
+    paths: ['editorial/**','.github/workflows/benchmark.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with: {persist-credentials: false}
+      - run: |
+          pip install -q Pillow==11.3.0 numpy==1.26.4 opencv-python-headless==4.11.0.86 imageio-ffmpeg==0.6.0
+          ln -s "$(python -c 'import imageio_ffmpeg;print(imageio_ffmpeg.get_ffmpeg_exe())')" "$RUNNER_TEMP/ffmpeg"
+          export PATH="$RUNNER_TEMP:$PATH"
+          python editorial/source.py
